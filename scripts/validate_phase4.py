@@ -4615,8 +4615,8 @@ def test_pose_c1():
     localizar(ps, sb)
     check("D4: localizar na fita de novo devolve a pose", ps.pose_valida() is not None)
 
-    # D5: rodas paradas, pose andando sozinha
-    ps, sb, est = nova()
+    # D5: rodas paradas, pose andando sozinha (sem fusão; com fusão, 27/11 abaixo)
+    ps, sb, est = nova(fusao=False)
     localizar(ps, sb)
     for k in range(20):                                       # tremor parado, como na fita em 18/11
         volta(sb, FITA[0] + (0.03, -0.025, 0.0, 0.035, -0.01)[k % 5], FITA[1] + (0.02 if k % 3 else -0.02),
@@ -4624,8 +4624,83 @@ def test_pose_c1():
     check("D5: parado, o tremor de ±3 cm não dispara o vigia", ps.pose_valida() is not None, ps.motivo())
     for k in range(12):
         volta(sb, FITA[0] + 0.02 * (k + 1), FITA[1] + 0.0, FITA[2] + 1.0)   # escorrega 24 cm
-    check("D5: a pose andou > 10 cm com as rodas paradas → não vale",
+    check("D5 (sem fusão): a pose andou > 10 cm com as rodas paradas → não vale",
           ps.pose_valida() is None and ps.vigias["rodas_paradas"] == 1, ps.motivo())
+
+    # 27/11 PARADO É PARADO (Etapa B, pessoas andando perto da base): com o
+    # robô parado (sem tique, BNO firme) o C1 escorregou 8–10 cm em 17–95 s, a
+    # fusão ia junto e 4 de 6 paradas perderam a pose. Com fusão: congela e só anota.
+    k_t = S.ROBOT_WHEEL_CIRCUMFERENCE_M / S.TICKS_PER_REVOLUTION
+    ps, sb, est = nova()
+    localizar(ps, sb)
+    for _ in range(35):                                       # 4,9 s parado
+        volta(sb, FITA[0] + 0.01, FITA[1], FITA[2] + 1.0)
+    p0 = ps.pose_valida()
+    for k in range(40):                                       # escorrega 24 cm devagar
+        volta(sb, FITA[0] + 0.01 + 0.005 * (k + 1), FITA[1] - 0.0033 * (k + 1), FITA[2] + 1.0)
+    p1 = ps.pose_valida()
+    check("27/11 parado é parado: o C1 escorrega 24 cm com o robô parado → a pose CONTINUA valendo",
+          p1 is not None and ps.vigias["rodas_paradas"] == 0, f"{ps.motivo()} {ps.vigias}")
+    check("27/11: ...e a pose fica onde o robô parou (< 1 cm), não vai atrás do C1",
+          p0 is not None and p1 is not None and math.hypot(p1.x_m - p0.x_m, p1.y_m - p0.y_m) < 0.01,
+          f"{p0} → {p1}")
+    check("27/11: ...e o vigia só anota, uma vez (parado_anotado = 1)",
+          ps.vigias["parado_anotado"] == 1, str(ps.vigias))
+    for _ in range(30):                                       # 4,2 s com o C1 a 36 cm
+        volta(sb, FITA[0] + 0.30, FITA[1] - 0.20, FITA[2] + 1.0)
+    check("27/11: parado, o C1 a 36 cm por 4 s não invalida (a discordância só conta andando)",
+          ps.pose_valida() is not None and ps.vigias["fusao"] == 0, f"{ps.motivo()} {ps.vigias}")
+    for _ in range(40):                                       # 5,6 s sem encaixe
+        volta(sb, FITA[0], FITA[1], FITA[2], enc=0.5, perdido=True)
+    check("27/11: parado, 5,6 s sem encaixe (alguém colado no robô) → ainda vale",
+          ps.pose_valida() is not None and ps.vigias["perdido"] == 0, f"{ps.motivo()} {ps.vigias}")
+    for _ in range(30):                                       # andou 30 cm; o C1 continua longe
+        est["ticks"] += 0.01 / k_t
+        volta(sb, FITA[0] + 0.30, FITA[1] - 0.20, FITA[2] + 1.0)
+    check("27/11: ao andar, tudo volta a contar: C1 longe 3 s → não vale (discordância)",
+          ps.pose_valida() is None and ps.vigias["fusao"] == 1, f"{ps.motivo()} {ps.vigias}")
+
+    # Andando, sem encaixe 3 s ainda invalida (o prazo de 26/11 continua valendo)
+    ps, sb, est = nova()
+    localizar(ps, sb)
+    for _ in range(35):                                       # parado 4,9 s, congelou
+        volta(sb, FITA[0], FITA[1], FITA[2] + 1.0)
+    for _ in range(25):                                       # andando, 3,5 s sem encaixe
+        est["ticks"] += 0.3
+        volta(sb, FITA[0], FITA[1], FITA[2], enc=0.5, perdido=True)
+    check("27/11: depois de parado, ANDANDO 3,5 s sem encaixe → não vale (se perdeu)",
+          ps.pose_valida() is None and ps.vigias["perdido"] == 1, f"{ps.motivo()} {ps.vigias}")
+
+    # A frenagem que os Hall não contam: nos primeiros ~3 s parado o C1 ainda
+    # anda 2–5,5 cm à frente (chegadas ao P1, 27/11) — ali o certo é o C1.
+    ps, sb, est = nova()
+    localizar(ps, sb)
+    ux, uy = math.cos(math.radians(FITA[2])), math.sin(math.radians(FITA[2]))
+    for i in range(10):                                       # 30 cm andando
+        est["ticks"] += 0.03 / k_t
+        volta(sb, FITA[0] + 0.03 * (i + 1) * ux, FITA[1] + 0.03 * (i + 1) * uy, FITA[2] + 1.0)
+    for i in range(50):                                       # para; o C1 assenta +6 cm em 2,8 s
+        a = 0.30 + min(0.06, 0.003 * (i + 1))
+        volta(sb, FITA[0] + a * ux, FITA[1] + a * uy, FITA[2] + 1.0)
+    p = ps.pose_valida()
+    fr = None if p is None else (p.x_m - FITA[0]) * ux + (p.y_m - FITA[1]) * uy
+    check("27/11: nos primeiros 4 s parado a fusão ainda segue o C1 (assenta os 6 cm da frenagem)",
+          fr is not None and fr > 0.34, f"frente {fr}")
+
+    # BNO girou sem tique (alguém virou o robô no ar): não é "parado" → regra antiga
+    ps, sb, est = nova()
+    localizar(ps, sb)
+    for _ in range(35):
+        volta(sb, FITA[0], FITA[1], FITA[2] + 1.0)
+    r = FITA[2] + 1.0
+    for _ in range(10):                                       # 15° sem nenhum tique
+        est["yaw"] -= 1.5
+        r += 1.5
+        volta(sb, FITA[0], FITA[1], r)
+    for k in range(12):                                       # e a pose escorrega 24 cm
+        volta(sb, FITA[0] + 0.02 * (k + 1), FITA[1], r)
+    check("27/11: o BNO girou 15° sem tique (virado no ar) → a pose andando sozinha invalida",
+          ps.pose_valida() is None and ps.vigias["rodas_paradas"] == 1, f"{ps.motivo()} {ps.vigias}")
 
     # 18/11 (3 missões canceladas no 1º giro): giro lento com pulsos e a pose
     # balançando ~11 cm. Rodas param por < 0,5 s entre os pulsos → não é parada.
@@ -5048,6 +5123,19 @@ def test_fusao_c1():
               boa.get("encaixe") == "0.85" and boa.get("perdido") == "0"
               and ult.get("encaixe") == "0.583" and ult.get("perdido") == "1"
               and ult.get("aceita") == "0" and ult.get("dif_cm") == "", str(ult))
+    with tempfile.TemporaryDirectory() as td:
+        ps, sb, est = nova(traco_dir=td)
+        for _ in range(35):                                   # 4,9 s parado
+            volta(sb, est, FITA[0], FITA[1])
+        ps._traco.close()
+        arqs = [a for a in os.listdir(td) if a.startswith("fusao_")]
+        linhas = open(os.path.join(td, arqs[0]), encoding="utf-8").read().splitlines() if arqs else []
+        cab = linhas[0].split(",") if linhas else []
+        pri = dict(zip(cab, linhas[1].split(","))) if len(linhas) > 2 else {}
+        ult = dict(zip(cab, linhas[-1].split(","))) if len(linhas) > 2 else {}
+        check("27/11: o traço marca as voltas com o robô parado de verdade (parado=1 só depois de 4 s)",
+              cab[-1:] == ["parado"] and pri.get("parado") == "0" and ult.get("parado") == "1",
+              f"{pri} {ult}")
 
     # 9. o sentido no motor_driver (só anotação)
     from core.motor_driver import MotorDriver

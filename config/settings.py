@@ -654,6 +654,16 @@ C1_FUSAO_PREVISAO = (os.environ.get("FROTA_C1_PREVISAO", "1") or "1").strip() !=
 C1_FUSAO_SEM_ENCAIXE_S    = 3.0
 C1_FUSAO_DISCORDA_S       = 3.0    # rejeitando há 3 s seguidos → não vale (como D4).
                                    # Replay: desvio do C1 de 2,0 s; o robô empurrado à mão, 3,2 s
+# PARADO É PARADO (27/11, Etapa B com pessoas andando: 4 de 6 paradas na base
+# perderam a pose). Rodas sem tique há C1_VIGIA_PARADO_S e o BNO sem girar
+# mais que isto = o robô não saiu do lugar: a fusão congela (não segue o C1),
+# o vigia das rodas paradas só anota e o C1 sem encaixe não vence o prazo. O
+# C1 tinha escorregado 8–10 cm em 17–95 s, encaixe bom, e a fusão ia junto.
+C1_PARADO_GIRO_DEG        = 3.0
+# Só congela depois disto parado: nas chegadas ao P1 o C1 ainda anda 2–5,5 cm
+# para a frente nos primeiros ~3 s sem tique (frenagem que os Hall não contam);
+# ali o certo é o C1, e a fusão precisa ir atrás antes de congelar.
+C1_PARADO_CONGELA_S       = 4.0
 
 # ─── ÁREAS PROIBIDAS E POIs (Fase 4) — desenhados pelo OPERADOR ─────────
 # Decidido em 29/09/2026: o operador desenha no dashboard (/mapa, com login)

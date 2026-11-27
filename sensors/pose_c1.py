@@ -21,6 +21,9 @@ vigias que só o C1 precisa. Decidido com o professor em 18/11/2026 (página
         C1_VIGIA_RODAS_SEM_POSE_M  → não vale (como D4).
       No giro no lugar as rodas também contam; a parte do giro (BNO × meia
       bitola) sai da conta antes. Bitola folgada = menos alarme falso.
+      Com fusão (27/11, "parado é parado"): rodas sem tique + BNO sem girar →
+      a fusão congela, a pose andando sozinha só é anotada e o C1 sem encaixe
+      não vence o prazo. Ao andar de novo, tudo volta a contar.
   D6  vigia do giro: em C1_VIGIA_GIRO_JANELA_S, o rumo do C1 e o do BNO não
       podem divergir mais que C1_VIGIA_GIRO_DEG → não vale (como D4).
   D8  o encaixe de cada volta só é anotado (health), não muda a velocidade.
@@ -79,6 +82,13 @@ class C1PoseSource:
         self.giro_janela_s = c.C1_VIGIA_GIRO_JANELA_S
         self._sentido_fn = sentido_fn        # () → (±1, ±1): sentido do último comando de cada roda
         self.fusao = bool(c.C1_FUSAO)
+        # PARADO É PARADO (27/11): com fusão, rodas sem tique + BNO sem girar →
+        # a fusão não segue o C1 e o vigia das rodas paradas só anota.
+        self.parado_giro_deg = getattr(c, "C1_PARADO_GIRO_DEG", 3.0)
+        self.parado_congela_s = getattr(c, "C1_PARADO_CONGELA_S", 4.0)
+        self._parado = False                 # True = parado de verdade (só com fusão)
+        self._yaw_parado = None              # yaw do BNO quando as rodas pararam
+        self._parado_avisou = False
         # Com fusão, o salto do C1 cru não invalida: o portão da fusão o rejeita
         # e a discordância de C1_FUSAO_DISCORDA_S invalida (18/11, missão 18:25).
         validator.salto_invalida = not self.fusao
@@ -93,7 +103,7 @@ class C1PoseSource:
         self._f_rej_t0 = None
         self.f_sem_encaixe_s = getattr(c, "C1_FUSAO_SEM_ENCAIXE_S", self.f_discorda_s)
         self._f_ruim_t0 = None               # desde quando o C1 está sem encaixe (perdido)
-        self.f_conta = {"aceitas": 0, "rejeitadas": 0, "sem_encaixe": 0}
+        self.f_conta = {"aceitas": 0, "rejeitadas": 0, "sem_encaixe": 0, "parado": 0}
         self.f_dif_m = None                  # |C1 − fusão| na última volta
         self._traco_dir, self._relogio = traco_dir, relogio
         self._traco = None
@@ -107,7 +117,7 @@ class C1PoseSource:
         self._giros = collections.deque()    # (t, rumo, yaw)
         self.partida = {"passo": None, "resultado": None, "quando": None}
         self.vigias = {"rodas_paradas": 0, "rodas_sem_pose": 0, "giro": 0, "perdido": 0,
-                       "fusao": 0}
+                       "fusao": 0, "parado_anotado": 0}
         self.encaixe = None
         self.ocupado = False
         sombra.on_pose = self._on_pose
@@ -193,6 +203,7 @@ class C1PoseSource:
         self._f_hist.clear()
         self._ancora_parado = self._ult = None
         self._buf_parado.clear()
+        self._parado, self._yaw_parado, self._parado_avisou = False, None, False
         self._rodas_trans = 0.0
         self._hist_rodas.clear()
         self._giros.clear()
@@ -256,7 +267,27 @@ class C1PoseSource:
         self.f_conta["sem_encaixe"] += 1
         self._integrar(self._clock())
         self._anotar_traco(pose, False, encaixe, perdido=True)
+        if self._continua_parado():
+            # Parado é parado (27/11): as rodas não andaram, a pose congelada
+            # vale; o prazo só começa a contar quando ele sair do lugar.
+            self._f_ruim_t0 = pose.t
+            return True
         if pose.t - self._f_ruim_t0 >= self.f_sem_encaixe_s:
+            return False
+        return True
+
+    def _continua_parado(self):
+        """Ainda parado de verdade: estava parado e as rodas não contaram
+        nenhum tique nem o BNO girou desde então (sob o lock)."""
+        if not (self._parado and self._ancora_parado is not None):
+            return False
+        tk, yaw, _ = self._leituras()
+        if tk is None or (tk[0] + tk[1]) / 2.0 != self._ancora_parado[2]:
+            self._parado = False
+            return False
+        if (yaw is not None and self._yaw_parado is not None and
+                abs(normaliza_graus(yaw - self._yaw_parado)) > self.parado_giro_deg):
+            self._parado = False
             return False
         return True
 
@@ -353,6 +384,13 @@ class C1PoseSource:
             depois = (ht, x, y)
         ex, ey = pose.x_m - hx, pose.y_m - hy
         self.f_dif_m = math.hypot(ex, ey)
+        if self._parado:
+            # PARADO É PARADO (27/11): a fusão não segue o C1 e a discordância
+            # não conta — ela volta a contar quando as rodas andarem.
+            self._f_rej_t0 = None
+            self.f_conta["parado"] += 1
+            self._anotar_traco(pose, False, self.encaixe, parado=True)
+            return None
         portao = self.f_portao_m + self.f_portao_cresce * self._f_desde
         aceita = self.f_dif_m <= portao
         if aceita:
@@ -374,9 +412,10 @@ class C1PoseSource:
                              f"{self.f_discorda_s:.0f} s ({self.f_dif_m * 100:.0f} cm)")
         return None
 
-    def _anotar_traco(self, pose, aceita, encaixe=None, perdido=False):
+    def _anotar_traco(self, pose, aceita, encaixe=None, perdido=False, parado=False):
         """Uma linha por volta: C1 cru × fusão (gravar não pode parar nada).
-        perdido=1: volta sem encaixe, ignorada (dif_cm vazio: o C1 não achou lugar)."""
+        perdido=1: volta sem encaixe, ignorada (dif_cm vazio: o C1 não achou lugar).
+        parado=1: robô parado de verdade (27/11), a volta não corrige a fusão."""
         if not self._traco_dir:
             return
         try:
@@ -389,7 +428,7 @@ class C1PoseSource:
                                    encoding="utf-8", buffering=1)
                 self._traco.write("hora,t,c1_x_cm,c1_y_cm,c1_rumo,fus_x_cm,fus_y_cm,fus_rumo,"
                                   "aceita,dif_cm,ticks_esq,ticks_dir,yaw,sent_esq,sent_dir,"
-                                  "encaixe,perdido\n")
+                                  "encaixe,perdido,parado\n")
                 self._traco_linhas = 0
             h = self._relogio()
             b = self._f_base or (None, None, None)
@@ -403,7 +442,7 @@ class C1PoseSource:
                 f"{int(aceita)},{'' if perdido or self.f_dif_m is None else f'{self.f_dif_m * 100:.1f}'},"
                 f"{b[0]},{b[1]},"
                 f"{'' if b[2] is None else round(b[2], 2)},{sen[0]},{sen[1]},"
-                f"{'' if encaixe is None else encaixe},{int(perdido)}\n")
+                f"{'' if encaixe is None else encaixe},{int(perdido)},{int(parado)}\n")
             self._traco_linhas += 1
         except Exception as e:
             log.error(f"[PoseC1] traço da fusão: {e}")
@@ -418,6 +457,7 @@ class C1PoseSource:
             self._ult = (tot, yaw)
             self._ancora_parado = (pose.t, None, tot)
             self._buf_parado.clear()
+            self._parado, self._yaw_parado, self._parado_avisou = False, yaw, False
             self._rodas_trans = 0.0
             self._hist_rodas.clear()
             self._hist_rodas.append((0.0, pose.x_m, pose.y_m))
@@ -433,7 +473,14 @@ class C1PoseSource:
         if self._ancora_parado is None or tot != self._ancora_parado[2]:
             self._ancora_parado = (pose.t, None, tot)
             self._buf_parado.clear()
+            self._parado, self._yaw_parado, self._parado_avisou = False, yaw, False
         elif pose.t - self._ancora_parado[0] >= self.parado_s:
+            # PARADO É PARADO (27/11): sem tique e o BNO sem girar = não saiu
+            # do lugar. Girou sem tique (alguém o virou no ar) → regra antiga.
+            girou = (yaw is not None and self._yaw_parado is not None and
+                     abs(normaliza_graus(yaw - self._yaw_parado)) > self.parado_giro_deg)
+            self._parado = (self.fusao and self._fus is not None and not girou and
+                            pose.t - self._ancora_parado[0] >= self.parado_congela_s)
             b = self._buf_parado
             b.append((pose.x_m, pose.y_m))
             if len(b) == b.maxlen:
@@ -445,7 +492,15 @@ class C1PoseSource:
                     ax, ay = self._ancora_parado[1]
                     d = math.hypot(mx - ax, my - ay)
                     if d > self.pose_sem_rodas_m:
-                        return "rodas_paradas", f"a pose andou {d * 100:.0f} cm com as rodas paradas"
+                        if not self._parado:
+                            return "rodas_paradas", f"a pose andou {d * 100:.0f} cm com as rodas paradas"
+                        # 27/11: pessoas perto da base puxavam o C1 8–10 cm com
+                        # o robô parado. A fusão está congelada: só anota.
+                        if not self._parado_avisou:
+                            self._parado_avisou = True
+                            self.vigias["parado_anotado"] += 1
+                            log.warning(f"[PoseC1] o C1 andou {d * 100:.0f} cm com o robô parado "
+                                        f"(rodas e BNO) — só anotado: a pose fica onde o robô parou.")
         # GIRO NO LUGAR (rodas comandadas em sentidos opostos): não conta como
         # "andou". 19/11 18:47 (retorno à base cancelado): no giro de 176° em
         # pulsos uma roda patinou (Hall 59 × 25 cm), as rodas contavam antes de o
