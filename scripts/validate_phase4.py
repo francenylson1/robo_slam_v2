@@ -4586,14 +4586,18 @@ def test_pose_c1():
     volta(sb, FITA[0], FITA[1], FITA[2], enc=0.595, perdido=True)
     check("D4 (fusão, 26/11): UMA volta sem encaixe (0,595) → a pose CONTINUA valendo",
           ps.pose_valida() is not None and ps.vigias["perdido"] == 0, ps.motivo())
+    # (27/11: andando, como na missão — parado, o prazo não corre: correção C)
     for _ in range(17):                                       # 2,4 s sem encaixe
+        est["ticks"] += 0.02 / (S.ROBOT_WHEEL_CIRCUMFERENCE_M / S.TICKS_PER_REVOLUTION)
         volta(sb, FITA[0], FITA[1], FITA[2], enc=0.58, perdido=True)
     volta(sb, FITA[0], FITA[1], FITA[2])                       # uma volta boa zera o prazo
     for _ in range(17):
+        est["ticks"] += 0.02 / (S.ROBOT_WHEEL_CIRCUMFERENCE_M / S.TICKS_PER_REVOLUTION)
         volta(sb, FITA[0], FITA[1], FITA[2], enc=0.58, perdido=True)
     check("D4 (fusão): 2,4 s ruins + 1 boa + 2,4 s ruins → ainda vale (o prazo é seguido)",
           ps.pose_valida() is not None and ps.vigias["perdido"] == 0, ps.motivo())
     for _ in range(6):                                         # passa de 3 s seguidos
+        est["ticks"] += 0.02 / (S.ROBOT_WHEEL_CIRCUMFERENCE_M / S.TICKS_PER_REVOLUTION)
         volta(sb, FITA[0], FITA[1], FITA[2], enc=0.58, perdido=True)
     check("D4 (fusão): sem encaixe 3 s seguidos → não vale e diz 'se perdeu há 3 s'",
           ps.pose_valida() is None and "se perdeu há 3 s" in ps.motivo()
@@ -4604,7 +4608,8 @@ def test_pose_c1():
           ps.pose_valida() is None and ps.vigias["perdido"] == 2, str(ps.vigias))
     ps, sb, est = nova()
     localizar(ps, sb)
-    for _ in range(25):                                        # 3,5 s
+    for _ in range(25):                                        # 3,5 s andando (parado segura: 27/11)
+        est["ticks"] += 0.02 / (S.ROBOT_WHEEL_CIRCUMFERENCE_M / S.TICKS_PER_REVOLUTION)
         volta(sb, FITA[0], FITA[1], FITA[2], enc=0.5, perdido=True)
     check("D4: fantasma vermelho (perdido) seguido → a pose não vale e diz 'se perdeu'",
           ps.pose_valida() is None and "se perdeu" in ps.motivo(), ps.motivo())
@@ -5125,8 +5130,30 @@ def test_fusao_c1():
     for _ in range(S.C1_PARTIDA_VOLTAS):
         volta(sb, est, FITA[0] + 0.04, FITA[1] - 0.03)
     pr = ps.previsao()
-    check("27/11: ...e depois de localizado o centro volta a ser a fusão (partiu da volta do C1)",
-          pr is not None and abs(pr[0] - (FITA[0] + 0.04)) < 0.005, str(pr))
+    check("27/11: ...e depois de localizado o centro volta a ser a fusão (que parte da fita)",
+          pr is not None and abs(pr[0] - FITA[0]) < 0.005 and abs(pr[1] - FITA[1]) < 0.005, str(pr))
+    # CORREÇÃO C (27/11, 10 Localizar com lixeiras perto): o C1 via dois lugares
+    # iguais (o certo e um falso 10–15 cm à frente); aceitou o falso 2 vezes e
+    # uma vez pulou para ele 3 s depois de localizar (a pose foi junto, perdeu).
+    ps, sb, est = nova()
+    ps.pedir_partida(lambda: True)
+    for _ in range(S.C1_PARTIDA_VOLTAS):                      # C1 no lugar falso, 11 cm à frente
+        volta(sb, est, FITA[0] + 0.11 * ux, FITA[1] + 0.11 * uy)
+    p = ps.pose_valida()
+    check("27/11 C: o C1 no lugar falso (11 cm, dentro da tolerância) → a pose parte DA FITA",
+          p is not None and math.hypot(p.x_m - FITA[0], p.y_m - FITA[1]) < 0.005, str(p))
+    ps, sb, est = nova()                                      # localizado no lugar certo
+    for _ in range(25):                                       # 3,5 s: o C1 pula 12 cm à frente
+        volta(sb, est, FITA[0] + 0.12 * ux, FITA[1] + 0.12 * uy)
+    p = ps.pose_valida()
+    check("27/11 C: logo depois de localizar o C1 pula 12 cm → a pose fica na fita e vale (congela já)",
+          p is not None and math.hypot(p.x_m - FITA[0], p.y_m - FITA[1]) < 0.005
+          and ps.vigias["rodas_paradas"] == 0, f"{p} {ps.vigias}")
+    for _ in range(10):                                       # andou 30 cm de verdade
+        andar(est, 0.03)
+        volta(sb, est, FITA[0] + 0.12 * ux, FITA[1] + 0.12 * uy)
+    check("27/11 C: ...e ao andar de verdade a regra volta ao normal (não está mais 'parado')",
+          ps._parado is False and ps._congela_ja is False, f"parado={ps._parado}")
     ps, sb, est = nova(fusao=False)
     check("...e com FROTA_C1_FUSAO=0 o localizador nem recebe o centro",
           getattr(sb, "previsao_fn", None) is None)
@@ -5156,8 +5183,10 @@ def test_fusao_c1():
               and ult.get("aceita") == "0" and ult.get("dif_cm") == "", str(ult))
     with tempfile.TemporaryDirectory() as td:
         ps, sb, est = nova(traco_dir=td)
+        andar(est, 0.10)                                      # anda (a correção C congela já ao localizar)
+        volta(sb, est, FITA[0] + 0.10 * ux, FITA[1] + 0.10 * uy)
         for _ in range(35):                                   # 4,9 s parado
-            volta(sb, est, FITA[0], FITA[1])
+            volta(sb, est, FITA[0] + 0.10 * ux, FITA[1] + 0.10 * uy)
         ps._traco.close()
         arqs = [a for a in os.listdir(td) if a.startswith("fusao_")]
         linhas = open(os.path.join(td, arqs[0]), encoding="utf-8").read().splitlines() if arqs else []

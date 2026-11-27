@@ -88,6 +88,7 @@ class C1PoseSource:
         self.parado_congela_s = getattr(c, "C1_PARADO_CONGELA_S", 4.0)
         self.parado_toque_m = getattr(c, "C1_PARADO_TOQUE_M", 0.05)
         self._tot_congelou = None            # ticks (média) quando congelou
+        self._congela_ja = False             # recém-localizado na fita: congela sem esperar
         self._parado = False                 # True = parado de verdade (só com fusão)
         self._yaw_parado = None              # yaw do BNO quando as rodas pararam
         self._parado_avisou = False
@@ -213,6 +214,7 @@ class C1PoseSource:
         self._buf_parado.clear()
         self._parado, self._yaw_parado, self._parado_avisou = False, None, False
         self._tot_congelou = None
+        self._congela_ja = False
         self._rodas_trans = 0.0
         self._hist_rodas.clear()
         self._giros.clear()
@@ -327,10 +329,32 @@ class C1PoseSource:
             ok, msg = self.v.on_localizou(pose)
             self._boas = None
             if ok and self.fusao:
-                self._fus_iniciar(pose)
+                # CORREÇÃO C (27/11): o robô está sobre a fita (o operador o pôs
+                # lá, parado) — a pose parte DA FITA; o C1 só conferiu (até a
+                # tolerância). Com lixeiras perto o C1 via dois lugares iguais (o
+                # certo e um falso 10–15 cm à frente) e aceitava o falso (11,2 e
+                # 10,7 cm). E congela já: parado, sem frenagem para assentar.
+                self._fus_iniciar(Pose(fx, fy, pose.rumo_deg, pose.t))
+                self._congelar_na_fita(pose.t, fx, fy)
             self.partida = {"passo": None, "resultado": ("ok: " if ok else "falhou: ") + msg,
                             "quando": time.time()}
             log.info(f"[PoseC1] Partida na fita: {self.partida['resultado']}.")
+
+    def _congelar_na_fita(self, t, fx, fy):
+        """Recém-localizado (parado sobre a fita): o vigia das rodas começa
+        aqui, já parado e congelado — sem os 4 s da frenagem (correção C)."""
+        tk, yaw, _ = self._leituras()
+        if tk is None:
+            return
+        tot = (tk[0] + tk[1]) / 2.0
+        self._ult = (tot, yaw)
+        self._ancora_parado = (t, None, tot)
+        self._buf_parado.clear()
+        self._yaw_parado, self._parado_avisou = yaw, False
+        self._rodas_trans = 0.0
+        self._hist_rodas.clear()
+        self._hist_rodas.append((0.0, fx, fy))
+        self._parado, self._tot_congelou, self._congela_ja = True, tot, True
 
     # ─── FUSÃO: rodas + BNO entre as voltas, o C1 corrige devagar ───
     def _leituras(self):
@@ -504,13 +528,15 @@ class C1PoseSource:
             self._ancora_parado = (pose.t, None, tot)
             self._buf_parado.clear()
             self._parado, self._yaw_parado, self._parado_avisou = False, yaw, False
+            self._congela_ja = False                 # andou de verdade: regra dos 4 s
         elif pose.t - self._ancora_parado[0] >= self.parado_s:
             # PARADO É PARADO (27/11): sem tique e o BNO sem girar = não saiu
             # do lugar. Girou sem tique (alguém o virou no ar) → regra antiga.
             girou = (yaw is not None and self._yaw_parado is not None and
                      abs(normaliza_graus(yaw - self._yaw_parado)) > self.parado_giro_deg)
             agora = (self.fusao and self._fus is not None and not girou and
-                     pose.t - self._ancora_parado[0] >= self.parado_congela_s)
+                     (self._congela_ja or
+                      pose.t - self._ancora_parado[0] >= self.parado_congela_s))
             if agora and not self._parado:
                 self._tot_congelou = tot
             self._parado = agora
