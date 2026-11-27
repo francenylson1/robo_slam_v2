@@ -4376,6 +4376,24 @@ def test_mapa_c1():
     x_cor, y_cor = _pose(g_fim, [p for p in paredes if abs(p[0]) < 1.9] + fundo, (0.10, 0.0), 1.0)
     check("...e com uma parede no fim do corredor o C1 ainda corrige 10 cm de erro das rodas (< 3 cm)",
           math.hypot(x_cor, y_cor) < 3, f"{x_cor:+.1f} / {y_cor:+.1f} cm")
+    # 27/11/2026 (correção D): uma volta descartada no meio de um giro não pode
+    # fazer o localizador esquecer o quanto o BNO girou (Nível 1, V4).
+    _rot = lambda pts, a: [(px * math.cos(a) + py * math.sin(a), -px * math.sin(a) + py * math.cos(a)) for px, py in pts]
+    _mundo = [p for p in paredes if abs(p[0]) < 1.9] + fundo
+    rs_d = Rastreador(g_fim, None, busca_m=0.15)
+    rs_d.semear(0.0, 0.0, 0.0, 0.0)
+    _lixo = [(0.5 * math.cos(a), 0.5 * math.sin(a)) for a in np.radians(np.arange(0, 360, 9))]
+    _a, _d = _volta_de(_lixo)
+    _r1 = rs_d.passo(_a, _d, -30.0, None, None)                       # girou 30° e a volta é ruim
+    _a, _d = _volta_de(_rot(_mundo, math.radians(30.0)))
+    _r2 = rs_d.passo(_a, _d, -30.0, None, None)                       # parou de girar, volta boa
+    check("27/11 D: volta descartada no meio de um giro guarda o giro do BNO; a volta seguinte encaixa no rumo certo",
+          _r1[4] and not _r2[4] and abs(_r2[2] - 30.0) < 2.0,
+          f"1ª perdida={_r1[4]} rumo {_r1[2]:.1f}° · 2ª perdida={_r2[4]} rumo {_r2[2]:.1f}° enc {_r2[3]}")
+    rs_d.semear(0.0, 0.0, 0.0, 0.0)
+    _r3 = rs_d.passo(np.array([10.0]), np.array([1.0]), -20.0, None, None)   # volta quase vazia
+    check("27/11 D: volta sem pontos suficientes também guarda o giro do BNO",
+          abs(_r3[2] - 20.0) < 1e-6 and abs(rs_d.pose[2] - 20.0) < 1e-6, f"rumo {_r3[2]:.1f}° · pose {rs_d.pose[2]:.1f}°")
     from slam import sombra as _sombra_mod
     check("O localizador ao vivo usa as rodas de leve por padrão (PRIOR_RODAS 1,0; FROTA_C1_PRIOR_RODAS=0 desliga)",
           Rastreador(g22s).prior_rodas == _sombra_mod.PRIOR_RODAS == 1.0, str(_sombra_mod.PRIOR_RODAS))

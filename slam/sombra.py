@@ -165,6 +165,12 @@ class Rastreador:
         if yaw is not None and self.yaw is not None:
             giro = BNO_SENTIDO * (((yaw - self.yaw) + 180.0) % 360.0 - 180.0)
         self.yaw = yaw if yaw is not None else self.yaw
+        # 27/11/2026 (correção D): o giro do BNO já foi consumido acima (self.yaw);
+        # se esta volta for descartada, o rumo previsto TEM de ficar guardado.
+        # Antes ficava o rumo velho: no Nível 1 (V4) uma volta ruim no meio de um
+        # giro de ~40°/s travou o rumo em 95° com o robô a 135° e nunca mais
+        # encaixou (0,22). Com o rumo seguindo o BNO, volta na varredura seguinte.
+        prev = (x, y, (r + giro + 180.0) % 360.0 - 180.0)
         sx, sy = self._sub(*pontos_c1(np.asarray(ang_deg, float), np.asarray(d_m, float)))
         grupos = [(sx, sy, self.r22)] if len(sx) >= 20 else []
         if topo is not None and self.g143 is not None:
@@ -172,7 +178,8 @@ class Rastreador:
             if len(tx) >= 20:
                 grupos.append((tx, ty, self.r143))
         if not grupos:
-            return x, y, r, self.encaixe, self.perdido
+            self.pose = prev
+            return x, y, prev[2], self.encaixe, self.perdido
         enc, nx, ny, nr = _busca(grupos, x, y, r + giro,
                                  self._etapas(self.busca_deg + abs(giro) * 0.3),
                                  self.prior_rodas, centro)
@@ -182,7 +189,8 @@ class Rastreador:
             if not self.perdido:
                 self.perdas += 1
             self.perdido = True
-            return x, y, r + giro, self.encaixe, True
+            self.pose = prev
+            return x, y, prev[2], self.encaixe, True
         self.perdido = False
         self.pose = (nx, ny, (nr + 180.0) % 360.0 - 180.0)
         return self.pose + (self.encaixe, False)
