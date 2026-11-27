@@ -5117,6 +5117,16 @@ def test_fusao_c1():
     ps._zerar_vigias()
     check("...sem fusão ativa (antes da fita ou depois de perder): sem centro, busca de sempre",
           ps.previsao() is None)
+    # 27/11: lixeiras perto da base → o Localizar aceitou 13,5 cm (busca solta).
+    ps.pedir_partida(lambda: True)
+    pr = ps.previsao()
+    check("27/11: localizando na fita, o centro da busca é a FITA (não fica solta)",
+          pr is not None and abs(pr[0] - FITA[0]) < 1e-9 and abs(pr[1] - FITA[1]) < 1e-9, str(pr))
+    for _ in range(S.C1_PARTIDA_VOLTAS):
+        volta(sb, est, FITA[0] + 0.04, FITA[1] - 0.03)
+    pr = ps.previsao()
+    check("27/11: ...e depois de localizado o centro volta a ser a fusão (partiu da volta do C1)",
+          pr is not None and abs(pr[0] - (FITA[0] + 0.04)) < 0.005, str(pr))
     ps, sb, est = nova(fusao=False)
     check("...e com FROTA_C1_FUSAO=0 o localizador nem recebe o centro",
           getattr(sb, "previsao_fn", None) is None)

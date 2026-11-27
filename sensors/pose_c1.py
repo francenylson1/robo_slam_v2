@@ -141,6 +141,12 @@ class C1PoseSource:
         None sem fusão (antes da fita, ou depois de perder): busca de sempre."""
         with self._lock:
             if self._fus is None:
+                # Localizando na fita (27/11): o robô está sobre a fita, então a
+                # busca parte dela. Solta, ela escorregava para o "falso
+                # encaixe" das lixeiras perto da base (13,5 cm aceitos; replay
+                # centrado na fita: 12,5 → 4,3 cm, sem lixeiras 0,9 → 1,4 cm).
+                if self._boas is not None and self.v.fita is not None:
+                    return self.v.fita[0], self.v.fita[1]
                 return None
             self._integrar(self._clock())
             return self._fus[0], self._fus[1]
