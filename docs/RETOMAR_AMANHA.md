@@ -488,6 +488,39 @@ de ligar. A serial já está habilitada (`/dev/serial0` → `ttyAMA10`).
 
 ## PROMPT DE RETOMADA — colar no Claude Code no início da próxima sessão
 
+### ▶ PROMPT ATUAL (27/11/2026, ~19h) — use este
+
+```
+Olá! Retomando a Frota Mista v2 (robô garçom, Projeto Aluno Maker Digital), robô 2.
+
+COMO FALAR COMIGO: o terminal corta mensagens longas. No terminal, poucas linhas;
+explicações, tabelas, roteiros e análises vão para a PÁGINA PUBLICADA (Artifact),
+e o terminal só traz o link. Uma mudança por vez. Nenhum código sem o meu OK.
+Pergunte o que eu vi na bancada antes de concluir pelo log. Não instale nem
+reinicie o serviço durante uma missão. Joystick desligado nos testes.
+
+LEIA PRIMEIRO: sua memória (MEMORY.md → "LOCALIZAÇÃO EM EVENTO + TESTES") e
+docs/SESSAO_2026-11-27.md (§4 = o que falta). Página de 27/11:
+https://claude.ai/artifact/AWQpE2J1YWxfp93fFEsd9p
+
+ESTADO: robô 2 (ssh robo2, amd@192.168.0.216) com os commits até 3bee4bd, Pi 684/684,
+(correção D: volta descartada guarda o giro do BNO). A Pi foi desligada em 27/11;
+a D carrega no boot. Confira o md5 de slam/sombra.py na Pi (baaa8e94…)
+contra o HEAD.
+
+HOJE, nesta ordem:
+1. Comece uma página nova de bancada (dia de hoje) com o roteiro do Nível 1:
+   robô na fita, lixeiras perto da base, Localizar, 1 min parado, 6 idas e
+   voltas ao P1-bancada; uma linha por volta (hora, trena frente/lado,
+   mensagem). Passa com zero perdas e paradas ≤ 10 cm. Eu faço e mando os
+   resultados; você cruza com o log e os traços (fusao_*.csv, traco_*.csv).
+2. Proposta B (P4, volta à base): estudar no simulador a chegada pelo eixo da
+   fita (~1 m em linha) e a retirada da ida e volta da correção depois do giro
+   final para erros de 10–20 cm. Mostre o resultado na página e espere meu OK.
+3. Depois: Teste 3 (P2-curva1 → P5 → P3-corredor1) e os níveis de obstáculos 2, 4, 5, 6.
+```
+
+
 > Atualizado em 09/11/2026, ~19h30 (Pi LIGADA, serviço no commit 82d9e01):
 > a Pi do robô 1 é NOVA e tem o GPIO 5 com defeito (direção esquerda no GPIO 13,
 > `FROTA_PIN_DIR_E=13`). O reto voltou à FORÇA FIXA por robô (10%/8%) com freio na

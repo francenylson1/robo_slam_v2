@@ -1,0 +1,382 @@
+<title>Bancada de 27/11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: uma coluna de leitura; "Agora" em destaque no topo, depois as respostas às perguntas, os dados e o plano */
+:root{
+  --bg:#f6f7f5; --fg:#1d2420; --muted:#5b665f; --line:#d5dbd6; --panel:#ffffff;
+  --accent:#1f6f5c; --warn:#a15c00; --warnbg:#fff3e0; --ok:#1f6f3a; --bad:#a3312a;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --fg:#e4ebe6; --muted:#9aa7a0; --line:#2d3732; --panel:#1b211e;
+  --accent:#5cc2a6; --warn:#f0a94a; --warnbg:#2b2214; --ok:#6fcf8e; --bad:#f08a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --fg:#e4ebe6; --muted:#9aa7a0; --line:#2d3732; --panel:#1b211e;
+  --accent:#5cc2a6; --warn:#f0a94a; --warnbg:#2b2214; --ok:#6fcf8e; --bad:#f08a80; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:46rem;margin:0 auto;padding-block:2rem 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:1.75rem}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 .5rem;text-wrap:balance}
+h3{font-size:1rem;margin:1rem 0 .3rem}
+p{margin:.4rem 0}
+.eyebrow{font:600 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.agora{background:var(--panel);border:2px solid var(--accent);border-radius:8px;padding:1.1rem 1.25rem}
+.agora .eyebrow{color:var(--accent)}
+.aviso{background:var(--warnbg);border-left:4px solid var(--warn);padding:.6rem .9rem;border-radius:4px}
+ol,ul{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.25rem 0}
+code,.mono{font-family:var(--mono);font-size:.9em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.exemplo{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem;font-family:var(--mono);font-size:.9rem;overflow-x:auto}
+.muted{color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <div>
+    <div class="eyebrow">Robô 2 (.216) · sexta, 27/11/2026</div>
+    <h1>Bancada de 27/11: Etapa B, lixeiras e "parado é parado"</h1>
+  </div>
+
+  <section class="agora">
+    <div class="eyebrow">Agora · 18:45 · resultado do Nível 1</div>
+    <h2>A saída da base ficou boa. A V4 perdeu a pose por um defeito do localizador durante um giro, e não por você ter chegado perto</h2>
+    <div class="tbl"><table>
+      <tr><th>Volta</th><th>Saída e P1</th><th>Trena na base</th><th>Robô disse</th><th>O que houve</th></tr>
+      <tr><td>1 · 18:18</td><td>ok, 6 cm</td><td>0 / 3,8 → <b>3,8 cm</b></td><td>chegou (10 cm)</td><td>direto</td></tr>
+      <tr><td>2 · 18:21</td><td>ok, 6 cm</td><td>0,5 / 3,9 → <b>3,9 cm</b></td><td>chegou (9 cm)</td><td>direto</td></tr>
+      <tr><td>3 · 18:23</td><td>ok, 6 cm</td><td>5,4 / 6,3 → <b>8,3 cm</b></td><td>chegou (9 cm)</td><td>direto</td></tr>
+      <tr><td>4 · 18:25</td><td>ok, 6 cm</td><td>—</td><td>cancelou: perdeu a localização</td><td>parou a 11 cm, iniciou a <b>correção depois do giro final</b> e se perdeu no giro dessa correção (18:25:59)</td></tr>
+      <tr><td>5 · 18:28</td><td>ok, 5 cm</td><td>0 / 6,8 → <b>6,8 cm</b></td><td>parou a 12 cm</td><td>parou a 10 cm, a correção fez a ida e volta e ele <b>disse</b> que piorou para 12 cm. Na trena ficou a 6,8</td></tr>
+      <tr><td>6 · 18:31</td><td>ok, 4 cm</td><td>7 / 7,8 → <b>10,5 cm</b></td><td>parou a 10 cm</td><td>no limite; a pose acertou</td></tr>
+    </table></div>
+    <p><b>O risco da correção C não aconteceu.</b> Foram 6 saídas sem nenhuma discordância, e o P1 ficou entre 4 e 6 cm em todas. O Nível 1 <b>não passou</b> por causa da V4 e das paradas da V5 e da V6.</p>
+
+    <h2>V4: o que aconteceu, segundo a segundo</h2>
+    <p>A perda começou às 18:25:59. O robô estava girando rápido (~40°/s) com as lixeiras perto, numa manobra da correção depois do giro final. Isso foi antes de você chegar para medir. Nesse giro, <b>uma</b> varredura saiu um pouco pior que o mínimo (encaixe 0,59, mínimo 0,60), e o localizador descartou aquela varredura.</p>
+    <p><b>O defeito:</b> ao descartar a varredura, o localizador <b>também jogou fora o quanto o BNO tinha girado</b>. Daí em diante ele "achava" que o robô estava parado em ~95°, enquanto o robô seguiu até 135°. Procurando com 40° de erro, ele nunca mais encaixa (0,22) e, depois de 3 s, a missão cancela. Uma única varredura ruim durante um giro bastava para perder a pose de vez.</p>
+    <div class="tbl"><table>
+      <tr><th>Hora</th><th>Rumo verdadeiro (rodas + BNO)</th><th>Hoje</th><th>Com a correção D</th></tr>
+      <tr><td>18:25:58,5</td><td>72°</td><td>69° · 0,65</td><td>69° · 0,65</td></tr>
+      <tr><td>18:25:59,5</td><td>110°</td><td>107° · 0,59 descartada</td><td>107° · 0,59 descartada</td></tr>
+      <tr><td>18:26:00,6</td><td>130°</td><td><b>91° · 0,26 perdido</b></td><td><b>132° · 0,70 ok</b></td></tr>
+      <tr><td>18:26:02,8</td><td>136°</td><td>73° · 0,18 perdido</td><td>136° · 0,74 ok</td></tr>
+    </table></div>
+    <p class="muted">Replay feito com as varreduras gravadas da V4 (1 por segundo) e o traço da fusão. Ao vivo o C1 dá ~7 varreduras por segundo, então a recuperação viria ainda mais rápido.</p>
+
+    <h2>Proposta: correção D (só com o seu OK)</h2>
+    <p><b>Quando uma varredura for descartada, o rumo continua acompanhando o BNO.</b> A posição fica como está, como já acontece hoje. É uma linha em <span class="mono">slam/sombra.py</span>, mais um teste no harness. Só muda alguma coisa depois de uma varredura descartada, então as voltas sem perda ficam iguais.</p>
+    <p><b>O que ela não resolve:</b> a V5 e a V6 (paradas a 10–12 cm) e o motivo de a V4 ter feito aquele giro extra. As duas vêm da <b>correção depois do giro final</b>, que é o P4. Ela disparou em 2 das 6 voltas, piorou uma e expôs o defeito na outra. Isso fica para a <b>proposta B</b> (chegar pelo eixo da fita e não fazer ida e volta por 10–20 cm), que eu estudo amanhã no simulador.</p>
+    <p><b>Depois de instalar a D:</b> repetir o Nível 1 (6 voltas, iguais a estas). O que se espera: nenhum cancelamento por perda; a V5 e a V6 ainda podem parar perto de 10 cm até a B.</p>
+    <p><b>Sobre você chegar perto para medir:</b> isso não causou a perda, porque o robô já estava perdido antes. Depois que o robô para, a pose congela e uma pessoa ao lado não tira ele do lugar.</p>
+    <hr>
+    <div class="eyebrow">17:37 · correção C instalada</div>
+    <h2>Teste da correção C: Nível 1 (lixeiras perto da base, 6 idas e voltas ao P1)</h2>
+    <ol>
+      <li>Robô em cima da fita, com as lixeiras perto da base, como no teste dos 10 Localizar. O serviço foi reiniciado às 17:36.</li>
+      <li>Aperte <b>Localizar</b>. Agora a pose parte da fita, então o número que aparece é só o que o C1 conferiu. Anote assim mesmo.</li>
+      <li>Deixe <b>1 min parado</b>. A pose não pode se perder.</li>
+      <li><b>6 idas e voltas ao P1-bancada</b>, sem mexer nas lixeiras. Uma linha por volta: hora, resultado, trena na base (frente/lado) e mensagem.</li>
+    </ol>
+    <p><b>Passa se:</b> nenhum cancelamento, paradas a até 10 cm na trena e nenhuma parada errada sem aviso.</p>
+    <p><b>O que pode acontecer:</b> se o C1 continuar no lugar falso quando o robô sair, a missão cancela em ~3 s com "a pose do C1 e a das rodas discordam". É o risco que este teste mede. Se acontecer, anote a volta e a hora.</p>
+    <p class="muted">Commit ccb8dbd, copiado com backup (<span class="mono">*.antes-C</span>), md5 conferido. Harness: PC 683/683, Pi 682/682, fases 1, 2, 2.5 e 3 verdes. Replay do Nível 0: com o robô andando, igual ao antigo. Bateria 39,3 V.</p>
+    <hr>
+    <div class="eyebrow">17:05 · resultado da correção A</div>
+    <h2>A correção A melhorou, mas não basta: 2 das 10 leituras passaram de 10 cm, e uma vez a pose se perdeu</h2>
+    <div class="tbl"><table>
+      <tr><th>Localizar</th><th>leitura</th><th>o que o traço mostra</th></tr>
+      <tr><td>1, 3, 4, 5, 7, 8, 10</td><td class="ok">2,7 – 5,6 cm</td><td>Encaixou no lugar certo, perto de 95/−50</td></tr>
+      <tr><td>2 (16:53)</td><td class="bad">11,2 cm</td><td>Encaixou no "lugar falso", perto de 104/−59</td></tr>
+      <tr><td>6 (16:56)</td><td class="bad">10,7 cm</td><td>Encaixou no lugar falso e, nos 4 s seguintes, foi a 110/−54 antes de congelar</td></tr>
+      <tr><td>9 (16:58)</td><td class="bad">perdeu</td><td>Localizou a 1,4 cm. Em 3 s o C1 pulou para o lugar falso, a pose foi atrás e o vigia cortou.</td></tr>
+    </table></div>
+    <p><b>O que isso mostra:</b> com as lixeiras perto, o C1 vê <b>dois lugares igualmente bons</b>: o certo e um falso, 10–15 cm à frente. O encaixe dos dois é o mesmo (0,73–0,75), então o C1 sozinho não consegue escolher. A leitura muda mesmo sem você mexer nas lixeiras porque ele pula entre os dois. A correção A só faz a busca começar perto do certo. Ela não impede o pulo.</p>
+    <p><b>Quem desempata é o que não depende do C1:</b> você pôs o robô na fita, e as rodas dizem que ele não andou.</p>
+    <h3>Proposta C (precisa do seu OK, uma mudança)</h3>
+    <ol>
+      <li><b>No Localizar, a pose vira a posição da fita.</b> O C1 só confere se o robô está mesmo nela, com até 15 cm, como hoje. Nos Localizar limpos de hoje, o robô estava a 1,4–3,2 cm do centro da fita, e esse passa a ser o erro de partida.</li>
+      <li><b>Congela na hora.</b> O Localizar já exige o robô parado, então não há frenagem para assentar e os 4 s de espera não fazem sentido ali. O caso 9 não acontece mais.</li>
+    </ol>
+    <p><b>O risco que sobra, e como medir:</b> ao sair da base, se o C1 ainda estiver no lugar falso, a fusão discorda. Se discordar mais de 12 cm por 3 s, a missão cancela e avisa, sem partir errada. Ninguém sabe se isso vai acontecer, e o teste mostra: <b>com as lixeiras perto da base, Localizar e 6 idas e voltas ao P1</b> (é o Nível 1).</p>
+    <p class="muted">A correção A (6c89544) fica: ela ajuda o C1 a confirmar, e o replay mostrou que não piora o caso sem lixeiras.</p>
+    <hr>
+    <div class="eyebrow">16:20 · correção A instalada</div>
+    <h2>Teste da correção A: lixeiras perto da base e Localizar 3 vezes</h2>
+    <ol>
+      <li>Robô em cima da fita. O serviço foi reiniciado às 16:18.</li>
+      <li>Coloque as lixeiras <b>perto da base, como estavam às 15:19</b>, quando o Localizar deu 13,5 cm.</li>
+      <li>Aperte <b>Localizar</b> e anote o número de "na fita (… cm)".</li>
+      <li>Mude 2 lixeiras de lugar, ainda perto da base, e aperte <b>Localizar</b> de novo. Faça isso <b>3 vezes</b> no total.</li>
+      <li>No fim, meça com a trena onde o robô está em relação à fita.</li>
+    </ol>
+    <p><b>Passa se:</b> as 3 leituras ficarem abaixo de ~6 cm. Antes, com as lixeiras perto, eram 10,9–14,6 cm.</p>
+    <p class="muted">Commit 6c89544, copiado com backup (<span class="mono">*.antes-fita</span>), md5 conferido. Harness: PC 680/680, Pi 679/679, fases 1, 2, 2.5 e 3 verdes (a fase 1 falhou uma vez num teste de tempo com o PC carregado e passou ao rodar sozinha). Não rodei os 2 testes novos contra o código antigo; pela leitura do código, o primeiro falharia, porque a versão antiga devolve "sem centro". Bateria 38,2 V.</p>
+    <hr>
+    <div class="eyebrow">16:15 · P4 e o replay do Localizar</div>
+    <h2>P4: chegou nas 4 vezes, mas parou fora na base em 3. A causa é a chegada à base, não a pose.</h2>
+    <div class="tbl"><table>
+      <tr><th>volta</th><th>no P4</th><th>na base (o que o robô calculou)</th><th>trena</th></tr>
+      <tr><td>V1 15:42</td><td>a 5 cm</td><td class="bad">11 cm → corrigiu → 16 cm, terminou torto 30°</td><td>—</td></tr>
+      <tr><td>V2 15:45</td><td>a 4 cm</td><td>9 cm (3 atrás, 9 à direita), chegou</td><td>0 / 7,7 dir.</td></tr>
+      <tr><td>V3 15:48</td><td>a 5 cm</td><td class="bad">10 cm → corrigiu → 15 cm, torto ~25°</td><td>—</td></tr>
+      <tr><td>V4 15:50</td><td>a 5 cm</td><td class="bad">12 cm → corrigiu → 15 cm, torto ~25°</td><td>—</td></tr>
+    </table></div>
+    <ul>
+      <li><b>A pose estava certa.</b> Na V2, o robô calculou 3 cm atrás e 9 cm à direita, e a trena deu 0 e 7,7 cm à direita. Ele parou longe e sabia disso.</li>
+      <li><b>Por que para à direita:</b> na volta, o robô passa da base, faz um giro de 180° uns 60 cm atrás dela e volta um trecho curto até a fita. Esse giro empurra o robô 13–18 cm para o lado. O trecho curto mira o ponto torto (12–14°) e, em só 60 cm, não dá para acertar. Vindo do P4, sobram 8–10 cm à direita. Vindo do P1, sobravam 2–3 cm.</li>
+      <li><b>A correção piora:</b> para acertar 10 cm, ela faz outra ida e volta com dois giros grandes. Cada giro empurra o robô de novo para o lado. Nas 3 vezes terminou pior (15–16 cm) e torto, sem o giro final.</li>
+      <li><b>O lado bom:</b> nas 3 paradas fora, o robô <b>avisou</b> ("parou perto de base"). Não houve parada errada sem aviso.</li>
+    </ul>
+    <p><b>Se você mediu a trena da V1, V3 e V4, me mande.</b> Se não mediu, tudo bem: a V2 já mostrou que a pose bate.</p>
+
+    <h2>Duas correções propostas (uma por vez, precisam do seu OK)</h2>
+    <h3>A. Localizar procurando em volta da fita (resolve as lixeiras perto da base)</h3>
+    <p>Hoje, durante o Localizar, a busca do C1 fica solta, sem as rodas como âncora, e escorrega para o "falso encaixe" que as lixeiras criam. Passei as varreduras gravadas às 15:19–15:36 pelo localizador com a busca centrada na fita. O robô ficou parado no mesmo lugar o tempo todo, então a comparação é justa:</p>
+    <div class="tbl"><table>
+      <tr><th>como</th><th>com lixeiras perto</th><th>sem lixeiras</th></tr>
+      <tr><td>Como hoje (busca solta)</td><td class="bad">12,5 cm (p95 15,0)</td><td>0,9 cm</td></tr>
+      <tr><td>Busca centrada na fita</td><td class="ok">4,3 cm (p95 6,5)</td><td>1,4 cm</td></tr>
+    </table></div>
+    <p>É uma mudança pequena, e o resto do localizador não muda. Testei também jogar fora os pontos fora do mapa: ajudou pouco e piorou um pouco o caso sem lixeiras. Fica guardado, sem instalar.</p>
+    <h3>B. Chegar à base pelo eixo da fita (resolve o P4)</h3>
+    <p>Em vez de um trecho curto mirando o ponto, o último trecho segue a <b>linha da fita</b> por ~1 m, como o robô já faz ao atravessar portas: o desvio de lado vai sendo tirado andando. Além disso, para erros de 10–20 cm, a correção não faz mais a ida e volta que piora. Esta é maior que a A, e preciso estudá-la no simulador antes de prometer número.</p>
+    <p><b>Minha sugestão de ordem:</b> A hoje (pequena e já provada no replay), com uma bancada de 5 min: lixeiras perto da base e Localizar 3 vezes. A B amanhã, com calma.</p>
+    <hr>
+    <div class="eyebrow">15:45 · respostas às duas perguntas</div>
+    <h2>1. Você tem razão: deixar 1,5 m livre em volta da base não serve como regra</h2>
+    <p>Retiro essa proposta. Tirar as lixeiras só serviu como <b>teste de diagnóstico</b>, para provar a causa. Agora sabemos o que corrigir: <b>o localizador não pode usar objetos que não estão no mapa para calcular a posição.</b> Hoje ele usa todos os pontos que o C1 vê, e a lixeira entra na conta como se fosse parede.</p>
+    <p><b>Por que a lixeira pesa tanto:</b> o C1 manda pontos por ângulo. Uma lixeira a 40 cm ocupa ~45° do giro, ou seja, ~1 de cada 8 pontos da volta inteira. Uma parede a 3 m, do mesmo tamanho, ocupa menos de 1 de cada 50.</p>
+    <p><b>A correção de raiz (precisa do seu OK, uma parte por vez):</b></p>
+    <ol>
+      <li><b>Ignorar o que não está no mapa.</b> Na posição prevista pelas rodas, que perto da base erram poucos cm, todo ponto que cai a mais de ~15 cm de qualquer parede do mapa é tratado como objeto novo: lixeira, pessoa, cadeira ou mesa fora do lugar. Esse ponto <b>não entra no cálculo da posição</b>. Ele continua valendo para o robô desviar ou parar.</li>
+      <li><b>Contar os pontos por espaço, não por ângulo</b>, para que um objeto colado no robô não valha mais que uma parede longe.</li>
+      <li><b>O Localizar usa a fita como verdade.</b> Você põe o robô na fita, então a pose começa na posição da fita, e o C1 só confirma. Se o C1 discordar mais de 8 cm, o robô avisa em vez de aceitar calado.</li>
+    </ol>
+    <p><b>Como provo antes de mexer no robô:</b> o robô grava todas as varreduras do C1, e as de hoje estão lá, inclusive as das 15:26 (lixeiras perto, 13,5 cm) e as das 15:35 (sem lixeiras, 1,6 cm). Passo essas varreduras pelo localizador novo no PC.</p>
+    <ul>
+      <li><b>Meta:</b> com as lixeiras perto da base, menos de 5 cm.</li>
+      <li><b>Sem piorar:</b> nas missões do Nível 0, mesma precisão de hoje.</li>
+      <li>Só depois disso: harness, instalar e bancada com as lixeiras <b>no lugar</b>.</li>
+    </ul>
+    <p><b>E os eventos?</b> Para quadras e pavilhões grandes, a recomendação de 25/11 continua: o C1 não alcança as paredes longe, e o caminho é o LiDAR 3D. Mas esta correção vale para <b>qualquer sensor</b>, porque o L2 e o Mid-360 também veem gente e móveis que não estão no mapa e precisam ignorá-los do mesmo jeito. O trabalho não se perde, e ainda deixa o robô 2 bom na sala do Maker, com os móveis mudando.</p>
+
+    <h2>2. O que é o teste do P4</h2>
+    <ul>
+      <li><b>Onde fica:</b> o P4 está ~60 cm além do P1-bancada, no mesmo sentido, a ~2,9 m da base e mais perto da parede do fundo.</li>
+      <li><b>O que testa:</b> se o robô chega a um ponto diferente do único provado até agora e faz o giro de volta num lugar novo. É o passo mais curto antes do P2-curva1 e do P5, que têm curvas e trechos longos.</li>
+      <li><b>Como fazer:</b>
+        <ol>
+          <li>Robô na fita → <b>Localizar</b>. O último deu 1,6 cm, então pode seguir.</li>
+          <li>Nada perto da rota: este é um teste de rota, não de obstáculos.</li>
+          <li>No painel, mande a missão para o <b>P4</b>. Quando ele chegar, mande para a <b>base</b>.</li>
+          <li>Repita <b>4 vezes</b>.</li>
+        </ol></li>
+      <li><b>Anote uma linha por volta:</b> <span class="mono">P4 V1 15:50 · chegou/não · voltou/não · trena na base frente/lado · mensagem (se houver)</span></li>
+      <li><b>Passa se:</b> nenhum cancelamento indevido, as 4 paradas na base a até 10 cm e nenhuma parada errada sem aviso.</li>
+    </ul>
+    <p class="muted">Enquanto você faz o P4, eu copio as varreduras de hoje e preparo o replay. Não mexo no robô.</p>
+    <hr>
+    <div class="eyebrow">15:35</div>
+    <h2>Confirmado: lixeiras perto da base fazem o C1 errar 13 cm na base. Sem elas, 1,6 cm.</h2>
+    <p><b>Resultado do teste:</b> mesmo robô, mesma fita. Com as lixeiras perto, o Localizar deu <b>13,5 cm</b>. Sem as lixeiras, deu <b>1,6 cm</b>. A causa é o objeto perto da base. Isso explica muito provavelmente as paradas de 13 e 15,7 cm da manhã: o robô parte e volta para onde o C1 "acha" que é a base.</p>
+    <p><b>O que proponho (precisa do seu OK):</b></p>
+    <ol>
+      <li><b>Agora, regra de operação:</b> deixar ~1,5 m livre em volta da base, como parte da preparação curta do evento (igual a colar a fita).</li>
+      <li><b>Código, uma mudança:</b> o Localizar do robô sem Aurora passa a aceitar no máximo <b>8 cm</b> (hoje aceita 15). Acima disso ele recusa e avisa: "o C1 vê o robô a X cm da fita: confira se o robô está na fita e tire objetos de perto da base". Os Localizar limpos de hoje ficaram entre 1,1 e 6,2 cm; com objetos perto, entre 10,9 e 14,6 cm.</li>
+      <li><b>Depois, a causa de raiz:</b> o C1 de baixo encaixa as lixeiras como se fossem paredes. Os caminhos são os da seção 4: camada de estrutura fixa, ou mais peso para o C1 de cima perto da base. É trabalho de mais de um dia, então fica para planejar com você.</li>
+    </ol>
+    <p><b>Pode seguir com o P4 agora</b>, já que a base está livre e o robô foi localizado a 1,6 cm: 4 idas e voltas, nada perto da rota, uma linha por volta com a trena na base.</p>
+    <h3>Como chegamos aqui (15:30)</h3>
+    <p>O robô está em cima da fita, mas o C1 diz, com encaixe alto (0,81), que ele está a <b>13,5 cm</b> dela. O C1 está confiante e errado. Juntei todos os Localizar de hoje:</p>
+    <div class="tbl"><table>
+      <tr><th>situação</th><th>quanto o C1 diz que está fora da fita</th></tr>
+      <tr><td>Manhã, com as lixeiras perto</td><td>14,6 · 12,6 · 12,7 · 10,9 cm</td></tr>
+      <tr><td>Nível 0 e 15:07, sem objetos perto</td><td>5,8 · 3,2 cm</td></tr>
+      <tr><td>Agora, depois do Nível 3, com as lixeiras perto</td><td>13,5 cm</td></tr>
+    </table></div>
+    <p><b>Hipótese:</b> lixeiras perto da base fazem o C1 errar ~10–15 cm justamente na base. Como a tolerância do Localizar é 15 cm, ele aceita, e a missão parte e volta com esse erro. <b>Isso pode explicar as paradas de 13 e 15,7 cm da manhã</b>, a pendência que estava aberta.</p>
+    <p><b>Teste para separar (2 min):</b></p>
+    <ol>
+      <li><b>Sem mexer no robô</b>, meça com a trena onde ele está em relação à fita (frente/trás e lado).</li>
+      <li>Tire as lixeiras e as cadeiras de perto da base, a <b>mais de 1,5 m</b>.</li>
+      <li>Aperte <b>Localizar</b> de novo e me mande o número que aparecer em "na fita (… cm)".</li>
+    </ol>
+    <p><b>Como ler o resultado:</b></p>
+    <ul>
+      <li><b>Cai para menos de 6 cm:</b> a causa são os objetos perto da base. A correção é apertar a tolerância do Localizar, para ele <b>recusar e avisar</b> "C1 fora da fita" em vez de aceitar 13 cm. Depois, tratar a causa no localizador.</li>
+      <li><b>Continua acima de 10 cm:</b> é outra coisa (a posição da fita no mapa, ou a montagem do C1). Investigo antes de qualquer missão.</li>
+    </ul>
+    <p><b>O P4 fica para depois deste teste.</b></p>
+    <h3>Nível 3 de novo (15:19–15:23)</h3>
+    <ul>
+      <li>A pose ficou firme o tempo todo, e o robô continuou na fita pela trena. Passou.</li>
+      <li>Os encostões não fizeram a roda contar nenhum tique. A correção do toque está provada no replay e no harness, mas ainda não num toque real.</li>
+      <li>Às 15:16, você empurrou o robô ~35 cm de roda de volta para a fita, e não houve Localizar. <b>Regra prática:</b> mexeu no robô com a mão, localize de novo. Se esquecer, ele cancela em ~3 s ao sair, com "a pose do C1 e a das rodas discordam".</li>
+    </ul>
+    <p class="muted">Commit 87c39bc, copiado com backup (<span class="mono">*.antes-toque</span>), md5 conferido. Harness: PC 678/678, Pi 677/677, fases 1, 2, 2.5 e 3 verdes. O teste novo do toque falha em 14cd4b4. Bateria 38,8 V.</p>
+  </section>
+
+  <section>
+    <h2>Resultados da tarde</h2>
+    <h3>Nível 3 (13:48): passou na regra, mas apareceu um ponto fraco, já corrigido</h3>
+    <ul>
+      <li><b>Durante 3 min a pose ficou congelada</b>, com o C1 sendo puxado até ~10 cm pelas lixeiras e por você.</li>
+      <li><b>No minuto colado</b>, você encostou no robô 2 vezes. A roda contou 1–2 tiques em cada encostada, cada tique liberava a pose por 4 s, e ela foi atrás do C1 puxado: <b>9 cm no total</b>, com o robô no mesmo lugar pela trena.</li>
+      <li>O mesmo aconteceu às 14:37:52, antes do Nível 0: 2 tiques e a pose deixou de valer.</li>
+      <li><b>Correção 87c39bc:</b> com a pose congelada, menos de 5 cm de roda e o BNO firme contam como toque. A pose segue congelada e anda só o que as rodas contaram. No replay do Nível 3, ela se deslocou 1,7 cm em vez de 9 cm. Um empurrão de verdade (mais de 5 cm) ainda leva a pose junto.</li>
+    </ul>
+    <h3>Nível 0 (14:39–15:01): aprovado</h3>
+    <div class="tbl"><table>
+      <tr><th>volta</th><th>hora</th><th>trena (frente / esq.)</th><th>distância</th></tr>
+      <tr><td>1</td><td>14:39</td><td>1,5 / 3,0</td><td>3,4 cm</td></tr>
+      <tr><td>2</td><td>14:42</td><td>4,0 / 3,6</td><td>5,4 cm</td></tr>
+      <tr><td>3</td><td>14:50</td><td>1,0 / 2,0</td><td>2,2 cm</td></tr>
+      <tr><td>4</td><td>14:52</td><td>0,0 / 0,5</td><td>0,5 cm</td></tr>
+      <tr><td>5</td><td>14:53</td><td>5,6 / 1,4</td><td>5,8 cm</td></tr>
+      <tr><td>6</td><td>14:57</td><td>1,6 / 3,3</td><td>3,7 cm</td></tr>
+      <tr><td>7</td><td>14:59</td><td>1,4 / 1,5</td><td>2,1 cm</td></tr>
+      <tr><td>8</td><td>15:01</td><td>5,0 / 1,4</td><td>5,2 cm</td></tr>
+    </table></div>
+    <p><b>8 de 8 certas, sem nenhuma mensagem de erro; a pior parada ficou a 5,8 cm e a média a 3,5 cm.</b> Essa é a régua sem obstáculos. Hoje cedo, com as lixeiras sendo mexidas, as paradas ficaram entre 6,5 e 15,7 cm. A diferença é o efeito dos objetos na parada final, e os níveis 1 e 2 vão mostrar qual deles causa isso.</p>
+  </section>
+
+  <section>
+    <h2>2b. Os outros POIs podem receber missões?</h2>
+    <p><b>O sistema aceita missão para qualquer POI do mapa. Mas, com a pose pelos C1, só a rota base ↔ P1-bancada está provada.</b> A última tentativa num POI longe foi o P5, em 18/11, e cancelou 2 vezes: o C1 escapava depois dos giros. Depois disso entraram 4 correções que valem para qualquer rota: busca centrada na fusão, uma volta ruim não cancela, parado é parado e toque. Elas nunca foram testadas fora da rota do P1.</p>
+    <div class="tbl"><table>
+      <tr><th>POI</th><th>onde (m)</th><th>o que tem de novo</th></tr>
+      <tr><td>P1-bancada</td><td>3,0 / −1,7</td><td class="ok">provado: 8 de 8 no Nível 0</td></tr>
+      <tr><td>P4, P2, P1, P3</td><td>perto da base, 1–2,5 m</td><td>Pouco de novo: outras direções na mesma sala</td></tr>
+      <tr><td>P2-curva1</td><td>0,6 / 1,9</td><td>Primeira curva para o outro lado</td></tr>
+      <tr><td>P5, P6</td><td>−3,8 / ±2,5</td><td>~5 m e giros entre as quinas M10 e M5, onde cancelou em 18/11</td></tr>
+      <tr><td>P3-corredor1</td><td>−8,3 / 0,1</td><td>~9 m, no fim do corredor</td></tr>
+    </table></div>
+    <p><b>Teste 3, um POI por vez, do mais perto para o mais longe:</b></p>
+    <ol>
+      <li><b>A:</b> P4, 4 idas e voltas.</li>
+      <li><b>B:</b> P2-curva1, 4 idas e voltas.</li>
+      <li><b>C:</b> P5, 5 idas e voltas. Esta é a prova que importa.</li>
+      <li><b>D:</b> P3-corredor1, 3 idas e voltas.</li>
+    </ol>
+    <p>Mesmo critério de aprovação e uma linha por volta, com a trena na base. Se um passo falhar, eu analiso antes de passar ao próximo. Os níveis de obstáculo (1, 2, 4, 5 e 6) seguem depois, primeiro na rota do P1.</p>
+  </section>
+
+  <section>
+    <h2>1. O cenário real de hoje muda a minha leitura</h2>
+    <p>Eu escrevi que o problema vinha de "pessoas andando perto da base". <b>Errei:</b> concluí sem perguntar como estava a bancada. Na verdade, o teste foi assim:</p>
+    <ul>
+      <li>3 lixeiras de 1,1 m do lado direito, 3 lixeiras de 1,2 m e 2 cadeiras do lado esquerdo;</li>
+      <li>só você de pessoa, andando e <b>mexendo nas lixeiras</b> durante os testes.</li>
+    </ul>
+    <h3>O que muda com isso</h3>
+    <ul>
+      <li><b>A causa do escorregão passa a ser "objetos sendo mexidos perto do robô parado".</b> O teste das 12:21/12:24 mostrou que cadeiras <b>paradas</b> não puxam a pose: ficou firme ±1 cm por 2,5 min, com e sem elas. Quando as coisas se mexem, o C1 vê uma "parede" mudar de lugar e encaixa alguns centímetros fora.</li>
+      <li><b>A correção de hoje continua certa, e com mais razão.</b> Ela não depende de quem mexe: se as rodas não contaram nenhum tique e o BNO não girou, o robô não saiu do lugar. Isso vale para pessoa, lixeira, cadeira ou mesa.</li>
+      <li><b>Lixeira é mais difícil que pessoa para o C1 de baixo.</b>
+        <ul>
+          <li>O C1 de baixo fica a 22 cm do chão. Ali, uma pessoa aparece como duas pernas finas, e uma lixeira aparece como um trecho largo e sólido, igual a um pedaço de parede.</li>
+          <li>O C1 de cima fica a 1,46 m. As lixeiras (1,1 e 1,2 m) ficam <b>abaixo</b> do feixe dele, então ele não as vê. Ele só enxerga as paredes.</li>
+        </ul>
+        Por isso hoje foi um teste <b>mais duro</b> do que o de 26/11 para o sensor de baixo. Foi um bom teste.</li>
+      <li><b>Andando, o sistema aguentou.</b> Com as lixeiras mudando, em 2.975 voltas do C1 com o robô andando:
+        <ul>
+          <li>a diferença entre o C1 e a fusão ficou em mediana 2,2 cm, p95 5,3 cm e máximo 10,7 cm;</li>
+          <li>nenhuma volta foi rejeitada;</li>
+          <li>só 2 voltas ficaram sem encaixe;</li>
+          <li>o encaixe teve mediana 0,73, com p5 de 0,64 (o limite é 0,60).</li>
+        </ul>
+        Os problemas apareceram com o robô <b>parado</b>.</li>
+    </ul>
+    <h3>Isso gerou algum problema? Sim, três, e um ainda não está explicado</h3>
+    <div class="tbl"><table>
+      <tr><th>o que aconteceu</th><th>causa</th><th>situação</th></tr>
+      <tr><td>A pose deixou de valer 3 vezes com o robô parado na base (11:39, 12:02, 12:05)</td><td>Objetos mexidos perto puxaram o C1 8–10 cm em 17–95 s, e a fusão ia junto</td><td class="ok">resolvido: 14cd4b4</td></tr>
+      <tr><td>Volta 5 cancelada às 11:55, no giro do P1</td><td>Parou por um obstáculo a 19 cm (você ou uma lixeira). Parado, o C1 pulou 13 cm e o vigia cancelou.</td><td class="ok">resolvido: 14cd4b4</td></tr>
+      <tr><td>Voltas 6 e 7 pararam a 13 e 15,7 cm da fita, com o robô dizendo 3 e 10 cm</td><td>Ainda sem causa. As duas vieram logo depois do Localizar das 11:57. Sem saber onde as lixeiras estavam em cada volta, não dá para separar as causas.</td><td class="bad">aberto: Nível 1 e Nível 2</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>2. Testes com muitos obstáculos: sim, em degraus</h2>
+    <p>Concordo: dificultar o ambiente é o jeito de melhorar o sistema. O cuidado é este: se tudo muda ao mesmo tempo, uma falha não diz qual coisa causou o quê, e foi o que aconteceu com as voltas 6 e 7. Então proponho <b>um tipo de dificuldade por nível</b>. Só se passa ao próximo quando o nível atual passar.</p>
+    <p><b>Antes de começar:</b> numere os objetos com fita crepe (<span class="mono">L1–L6</span> para as lixeiras, <span class="mono">Cad1–Cad2</span> para as cadeiras) e marque no chão o lugar inicial de cada um. Assim "mexi a L3" vira uma medida.</p>
+    <div class="tbl"><table>
+      <tr><th>nível</th><th>o que muda</th><th>o que prova</th><th>voltas</th></tr>
+      <tr><td>0</td><td>Nada perto da rota</td><td>A régua: quanto erra na trena sem dificuldade nenhuma</td><td>4</td></tr>
+      <tr><td>1</td><td>L1–L6 e Cad1–Cad2 nos lugares marcados, <b>sem mexer</b></td><td>Ambiente diferente do mapa, mas fixo</td><td>6</td></tr>
+      <tr><td>2</td><td>Entre uma volta e outra, com o robô na base, mudar 2 objetos de lugar (anotar de onde para onde, em cm)</td><td>Ambiente que muda entre missões, como os móveis de um evento</td><td>6</td></tr>
+      <tr><td>3</td><td>Robô parado na base; mexer nos objetos perto dele por 2 min, depois ficar colado nele por 1 min</td><td>A correção de hoje</td><td>sem missão</td></tr>
+      <tr><td>4</td><td>Mexer nos objetos e andar perto <b>durante</b> a missão, sem cruzar a frente</td><td>Ambiente que muda com o robô andando</td><td>6</td></tr>
+      <tr><td>5</td><td>Uma lixeira <b>em cima</b> da rota, retirada depois de ~10 s; depois, uma lixeira a ~30 cm do ponto de giro do P1</td><td>Pausa sem cancelar, e o caso da volta 5</td><td>3 + 3</td></tr>
+      <tr><td>6</td><td>"Parede falsa": 4 lixeiras em fila, paralelas ao corredor, tapando um lado inteiro do C1 de baixo</td><td>O pior caso para o sensor de baixo; depende do C1 de cima</td><td>6</td></tr>
+    </table></div>
+    <p><b>Critério de aprovação de cada nível</b> (o mesmo de sempre): nenhum cancelamento indevido, paradas a até 10 cm reais na trena, nenhuma parada errada sem aviso.</p>
+    <p><b>Uma linha por volta</b>, assim:</p>
+    <div class="exemplo">N2 V3 12:41 · mexi L3 da marca para +40 cm à frente, Cad1 para fora · chegou/voltou · trena 4,0 frente / 3,5 dir · sem mensagem</div>
+    <p class="muted">Ordem sugerida: o Nível 3 agora, para provar a correção; depois o 0, o 1, o 2 e assim por diante. Os níveis 1 e 2 devem achar a causa das voltas 6 e 7.</p>
+  </section>
+
+  <section>
+    <h2>3. A correção de hoje: "parado é parado"</h2>
+    <p><b>O problema em 1 frase:</b> com o robô parado, a fusão ia atrás do C1 a cada volta; quando algo perto puxava o C1, a pose "andava" sem o robô andar, e passando de 10 cm deixava de valer.</p>
+    <p><b>O que mudou (uma mudança só):</b></p>
+    <ul>
+      <li>Quando o robô fica <b>4 s sem nenhum tique nas rodas</b> e o <b>BNO não gira mais que 3°</b>:
+        <ul>
+          <li>a pose congela onde o robô parou;</li>
+          <li>o vigia das rodas paradas só anota, sem invalidar;</li>
+          <li>o C1 sem encaixe não estoura o prazo.</li>
+        </ul></li>
+      <li><b>Por que 4 s e não na hora:</b> nas chegadas ao P1, o C1 ainda anda 2–5,5 cm para frente nos primeiros ~3 s sem tique. É a frenagem que as rodas não contam, e ali quem acerta é o C1. Então a pose primeiro assenta e só depois congela.</li>
+      <li><b>Quando as rodas andam, tudo volta a contar.</b> Se alguém <b>empurrar</b> o robô, as rodas contam e a pose anda junto. Se alguém <b>levantar e virar</b> o robô, o BNO gira e vale a regra antiga. Se alguém <b>levantar e carregar</b> o robô sem virar, ao andar a fusão vê o C1 longe por 3 s e cancela.</li>
+    </ul>
+    <h3>Provas</h3>
+    <div class="tbl"><table>
+      <tr><th>prova</th><th>resultado</th></tr>
+      <tr><td>Replay do traço de hoje (11:34–12:06) no código novo</td><td>Andando, a pose é igual à antiga (mediana 0, p95 0,4 cm). Parado na base, fica onde o robô parou: às 11:39, código novo 88,3/−55,2 contra o antigo 93,8/−62,2.</td></tr>
+      <tr><td>Replay do teste das cadeiras (12:20–12:28)</td><td>Igual ao antigo: nada mudou onde não havia problema</td></tr>
+      <tr><td>Harness</td><td>8 testes novos (escorregão parado, C1 longe parado, sem encaixe parado, volta a contar ao andar, frenagem assenta, BNO girou, traço). Falham no código antigo. PC 676/676, Pi 675/675.</td></tr>
+      <tr><td>Bancada</td><td><b>Falta:</b> o Nível 3</td></tr>
+    </table></div>
+    <p class="muted">O replay não mostra o instante exato em que o vigia disparava, porque o traço parava de gravar quando a pose deixava de valer. Esse caso está coberto pelo harness.</p>
+  </section>
+
+  <section>
+    <h2>4. As "referências" no mapa</h2>
+    <ul>
+      <li><b>Só desenhada no mapa, não funciona.</b> O robô não vê um ponto do software. O adesivo do teto funcionava porque era um objeto físico que a câmera via.</li>
+      <li><b>O mapa do C1 já é feito de referências:</b> cada parede é uma. O problema é quando algo as tampa, ou parece uma delas, como as lixeiras de hoje.</li>
+      <li><b>O que funciona da ideia:</b>
+        <ol>
+          <li><b>Camada de "estrutura fixa".</b> O operador marca o que nunca muda (paredes, pilares, bancada) e o que muda (cadeiras, mesas, área de público), e o localizador confia só no que é fixo. Hoje isso ajudaria direto: as lixeiras estavam onde o mapa tem chão livre.</li>
+          <li><b>Dar mais peso ao C1 de cima</b> quando o de baixo está cheio de objetos. Hoje o de cima passava por cima das lixeiras. Num evento lotado, porém, as pessoas tapam o de cima também.</li>
+          <li><b>Referências físicas no evento:</b> 6–10 postes com fita refletiva na altura de um dos C1, colocados na preparação curta e marcados na camada. <b>Falta medir</b> se o C1 entrega o brilho da fita de forma confiável. É meia hora de bancada com um rolo de fita.</li>
+        </ol></li>
+      <li><b>Nenhum sistema garante "nunca perder a pose".</b> O que segura é combinar as rodas + BNO, que ninguém tampa, com as referências quando estão visíveis. A correção de hoje é um passo nessa direção.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Etapa B de hoje, volta por volta</h2>
+    <div class="tbl"><table>
+      <tr><th>volta</th><th>hora</th><th>resultado</th><th>trena (frente / dir.)</th><th>distância</th></tr>
+      <tr><td>1</td><td>11:39</td><td>ok; parado depois, a pose deixou de valer</td><td>8,1 / 4,9</td><td>9,5 cm</td></tr>
+      <tr><td>2</td><td>11:44</td><td>ok</td><td>2,4 / 8,2</td><td>8,5 cm</td></tr>
+      <tr><td>3</td><td>11:50</td><td>ok</td><td>3,3 / 8,3</td><td>8,9 cm</td></tr>
+      <tr><td>4</td><td>11:52</td><td>ok</td><td>3,3 / 6,1</td><td>6,9 cm</td></tr>
+      <tr><td>5</td><td>11:55</td><td class="bad">cancelou na volta (parado por obstáculo)</td><td>—</td><td>—</td></tr>
+      <tr><td>6</td><td>11:58</td><td class="bad">ok, mas sem aviso (disse 3 cm)</td><td>11,7 / 5,7</td><td class="bad">13,0 cm</td></tr>
+      <tr><td>7</td><td>12:00</td><td>avisou "a 10 cm"; depois, a pose deixou de valer</td><td>12,1 / 10,0</td><td class="bad">15,7 cm</td></tr>
+      <tr><td>8</td><td>12:04</td><td>ok; parado depois, a pose deixou de valer</td><td>5,0 / 4,1</td><td>6,5 cm</td></tr>
+    </table></div>
+    <p class="muted">As 8 idas ao P1 chegaram. Em 26/11, a Etapa B teve 0 de 6 voltas certas.</p>
+  </section>
+</div>
