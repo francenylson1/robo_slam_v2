@@ -4666,7 +4666,7 @@ def test_pose_c1():
     for _ in range(35):                                       # parado 4,9 s, congelou
         volta(sb, FITA[0], FITA[1], FITA[2] + 1.0)
     for _ in range(25):                                       # andando, 3,5 s sem encaixe
-        est["ticks"] += 0.3
+        est["ticks"] += 0.02 / k_t                     # ~15 cm/s, como na missão
         volta(sb, FITA[0], FITA[1], FITA[2], enc=0.5, perdido=True)
     check("27/11: depois de parado, ANDANDO 3,5 s sem encaixe → não vale (se perdeu)",
           ps.pose_valida() is None and ps.vigias["perdido"] == 1, f"{ps.motivo()} {ps.vigias}")
@@ -4701,6 +4701,27 @@ def test_pose_c1():
         volta(sb, FITA[0] + 0.02 * (k + 1), FITA[1], r)
     check("27/11: o BNO girou 15° sem tique (virado no ar) → a pose andando sozinha invalida",
           ps.pose_valida() is None and ps.vigias["rodas_paradas"] == 1, f"{ps.motivo()} {ps.vigias}")
+
+    # Toque (27/11, Nível 3): congelado, ele encostou no robô 2 vezes (1–2
+    # tiques cada) com o C1 puxado; a pose foi 9 cm atrás do C1, robô no lugar.
+    ps, sb, est = nova()
+    localizar(ps, sb)
+    for _ in range(35):                                       # congelou
+        volta(sb, FITA[0], FITA[1], FITA[2] + 1.0)
+    p0 = ps.pose_valida()
+    for _ in range(3):                                        # 3 toques de 1 tique, C1 puxado 10 cm
+        est["ticks"] += 1
+        for _ in range(40):
+            volta(sb, FITA[0] - 0.08, FITA[1] + 0.06, FITA[2] + 1.0)
+    p1 = ps.pose_valida()
+    d = None if p0 is None or p1 is None else math.hypot(p1.x_m - p0.x_m, p1.y_m - p0.y_m)
+    check("27/11: 3 toques de 1 tique com o C1 puxado 10 cm → a pose anda só o das rodas (< 4 cm)",
+          d is not None and d < 0.04, f"andou {d}")
+    for _ in range(10):                                       # empurrão de verdade: 11 cm de roda
+        est["ticks"] += 0.011 / k_t
+        volta(sb, FITA[0] - 0.08, FITA[1] + 0.06, FITA[2] + 1.0)
+    check("27/11: ...e um empurrão de 11 cm de roda tira do 'parado' (a fusão volta a seguir o C1)",
+          ps._parado is False, f"parado={ps._parado}")
 
     # 18/11 (3 missões canceladas no 1º giro): giro lento com pulsos e a pose
     # balançando ~11 cm. Rodas param por < 0,5 s entre os pulsos → não é parada.

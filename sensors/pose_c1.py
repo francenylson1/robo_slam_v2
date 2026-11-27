@@ -86,6 +86,8 @@ class C1PoseSource:
         # a fusão não segue o C1 e o vigia das rodas paradas só anota.
         self.parado_giro_deg = getattr(c, "C1_PARADO_GIRO_DEG", 3.0)
         self.parado_congela_s = getattr(c, "C1_PARADO_CONGELA_S", 4.0)
+        self.parado_toque_m = getattr(c, "C1_PARADO_TOQUE_M", 0.05)
+        self._tot_congelou = None            # ticks (média) quando congelou
         self._parado = False                 # True = parado de verdade (só com fusão)
         self._yaw_parado = None              # yaw do BNO quando as rodas pararam
         self._parado_avisou = False
@@ -204,6 +206,7 @@ class C1PoseSource:
         self._ancora_parado = self._ult = None
         self._buf_parado.clear()
         self._parado, self._yaw_parado, self._parado_avisou = False, None, False
+        self._tot_congelou = None
         self._rodas_trans = 0.0
         self._hist_rodas.clear()
         self._giros.clear()
@@ -282,7 +285,11 @@ class C1PoseSource:
         if not (self._parado and self._ancora_parado is not None):
             return False
         tk, yaw, _ = self._leituras()
-        if tk is None or (tk[0] + tk[1]) / 2.0 != self._ancora_parado[2]:
+        if tk is None:
+            self._parado = False
+            return False
+        tot = (tk[0] + tk[1]) / 2.0
+        if tot != self._ancora_parado[2] and not self._toque_pequeno(tot, yaw):
             self._parado = False
             return False
         if (yaw is not None and self._yaw_parado is not None and
@@ -290,6 +297,16 @@ class C1PoseSource:
             self._parado = False
             return False
         return True
+
+    def _toque_pequeno(self, tot, yaw):
+        """Congelado, as rodas contaram menos de C1_PARADO_TOQUE_M desde que
+        congelou e o BNO não girou: um toque, não uma saída do lugar."""
+        if not self._parado or self._tot_congelou is None:
+            return False
+        if (tot - self._tot_congelou) * self.m_por_tick >= self.parado_toque_m:
+            return False
+        return not (yaw is not None and self._yaw_parado is not None and
+                    abs(normaliza_graus(yaw - self._yaw_parado)) > self.parado_giro_deg)
 
     def _partida(self, pose, encaixe):
         fx, fy, fr = self.v.fita
@@ -470,6 +487,13 @@ class C1PoseSource:
         # balanço da pose girando (~10 cm) disparava. Agora: parada DE VERDADE
         # (nenhum tick há C1_VIGIA_PARADO_S) e a MEDIANA de C1_VIGIA_MEDIANA
         # poses contra a mediana do começo da parada (tremor de ±2,5 cm parado).
+        if (self._ancora_parado is not None and tot != self._ancora_parado[2]
+                and self._toque_pequeno(tot, yaw)):
+            # Toque (27/11, Nível 3): congelado, a roda contou 1–2 tiques de um
+            # encostão e a pose ia 4–5 cm atrás do C1 puxado. Segue parado; a
+            # fusão anda só o que as rodas contaram.
+            a = self._ancora_parado
+            self._ancora_parado = (a[0], a[1], tot)
         if self._ancora_parado is None or tot != self._ancora_parado[2]:
             self._ancora_parado = (pose.t, None, tot)
             self._buf_parado.clear()
@@ -479,8 +503,11 @@ class C1PoseSource:
             # do lugar. Girou sem tique (alguém o virou no ar) → regra antiga.
             girou = (yaw is not None and self._yaw_parado is not None and
                      abs(normaliza_graus(yaw - self._yaw_parado)) > self.parado_giro_deg)
-            self._parado = (self.fusao and self._fus is not None and not girou and
-                            pose.t - self._ancora_parado[0] >= self.parado_congela_s)
+            agora = (self.fusao and self._fus is not None and not girou and
+                     pose.t - self._ancora_parado[0] >= self.parado_congela_s)
+            if agora and not self._parado:
+                self._tot_congelou = tot
+            self._parado = agora
             b = self._buf_parado
             b.append((pose.x_m, pose.y_m))
             if len(b) == b.maxlen:

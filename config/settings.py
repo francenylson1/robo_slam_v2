@@ -664,6 +664,11 @@ C1_PARADO_GIRO_DEG        = 3.0
 # para a frente nos primeiros ~3 s sem tique (frenagem que os Hall não contam);
 # ali o certo é o C1, e a fusão precisa ir atrás antes de congelar.
 C1_PARADO_CONGELA_S       = 4.0
+# Toque (27/11, Nível 3): congelado, encostar no robô fez a roda contar 1–2
+# tiques e a pose ia 4–5 cm atrás do C1 puxado (9 cm no total, robô no mesmo
+# lugar). Menos que isto de roda desde que congelou, e o BNO firme = toque:
+# segue congelado e a fusão anda só o que as rodas contaram.
+C1_PARADO_TOQUE_M         = 0.05
 
 # ─── ÁREAS PROIBIDAS E POIs (Fase 4) — desenhados pelo OPERADOR ─────────
 # Decidido em 29/09/2026: o operador desenha no dashboard (/mapa, com login)
