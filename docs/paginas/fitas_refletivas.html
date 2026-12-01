@@ -1,0 +1,531 @@
+<title>Fitas refletivas nos totens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: documento técnico para decidir se vale testar
+   IDEA folha de projeto de escritório de planejamento: planta da sala com totens, tabelas bem riscadas
+   PICTURE planta vista de cima: robô, totens, raios do C1 a 1,43 m, alguns bloqueados por pessoas
+   COLOUR pedra #e7e4df, preto, tijolo #c8371e, painéis brancos; noite #171513
+   TYPE Schibsted Grotesk 700 + 400
+   LAYOUT título e veredito em cima, planta larga embaixo; celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#57524b,#a9a299);--line:light-dark(#c9c4bc,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#1d6b3a,#5fc386);--tape:light-dark(#e8b400,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;max-width:70ch}
+.verdict{border-left:4px solid var(--brick);background:var(--panel);padding:14px 18px;margin:16px 0 0;max-width:80ch}
+.verdict b{color:var(--brick)}
+.top{display:grid;gap:28px}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.fig{background:var(--panel);border:1px solid var(--line);padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+.cols{display:grid;gap:22px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px;max-width:72ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.g{font-weight:600;white-space:nowrap}
+.alta{color:var(--brick)}
+.media{color:#b06a00}
+:root[data-theme=dark] .media{color:#f0a640}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .media{color:#f0a640}}
+.baixa{color:var(--ok)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.step .k{font-weight:700;font-size:20px;color:var(--brick);white-space:nowrap}
+.step p,.step ul{margin-bottom:6px}
+.crit{font-size:15px;background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;margin-top:6px}
+.small{font-size:14px;color:var(--mute)}
+.sep{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+</style>
+
+<section class="band">
+<div class="wrap top">
+<div>
+<p class="small">Robôs sem Aurora · análise de 01/12/2026</p>
+<h1>Fitas refletivas nos totens: vale testar antes de construir</h1>
+<p class="lead">A ideia é boa e tem nome na indústria: <b>navegação por refletores</b>, usada há décadas em empilhadeiras automáticas. Os totens levam as "paredes fixas" para perto do robô em qualquer local, e pessoas e móveis deixam de importar para a pose. Mas uma coisa ainda não sabemos e ela decide tudo: <b>o C1 diferencia a fita do resto?</b></p>
+<div class="verdict"><b>Veredito:</b> viável para um teste curto e barato (1 a 2 horas, robô parado, com as fitas que você já tem). Nada de mandar fazer totens antes desse teste. Se o C1 não marcar a fita, a ideia perde a maior parte da força e eu digo para parar.</div>
+</div>
+<div class="fig">
+<svg viewBox="0 0 640 400" role="img" aria-label="Planta de uma sala vista de cima com oito totens nas bordas, o robô no meio e raios do C1; dois raios bloqueados por pessoas">
+<defs>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line)" stroke-width="2"/></pattern>
+</defs>
+<rect x="20" y="20" width="600" height="340" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<g fill="url(#h)" stroke="var(--line)">
+<rect x="250" y="70" width="70" height="44" rx="4"/><rect x="380" y="230" width="70" height="44" rx="4"/><rect x="140" y="240" width="70" height="44" rx="4"/>
+</g>
+<g id="rays" stroke-width="1.6">
+<line x1="300" y1="190" x2="40" y2="190" stroke="var(--brick)"/>
+<line x1="300" y1="190" x2="600" y2="190" stroke="var(--brick)"/>
+<line x1="300" y1="190" x2="110" y2="40" stroke="var(--brick)"/>
+<line x1="300" y1="190" x2="520" y2="340" stroke="var(--brick)"/>
+<line x1="300" y1="190" x2="560" y2="40" stroke="var(--brick)"/>
+<line x1="300" y1="190" x2="360" y2="40" stroke="var(--brick)"/>
+<line x1="300" y1="190" x2="232" y2="245" stroke="var(--mute)" stroke-dasharray="4 4"/>
+<line x1="300" y1="190" x2="262" y2="282" stroke="var(--mute)" stroke-dasharray="4 4"/>
+</g>
+<g fill="var(--ink)">
+<circle cx="225" cy="250" r="11"/><circle cx="258" cy="292" r="11"/><circle cx="470" cy="130" r="11"/>
+</g>
+<g>
+<rect x="28" y="168" width="12" height="44" fill="var(--tape)" stroke="var(--ink)"/>
+<rect x="600" y="168" width="12" height="44" fill="var(--tape)" stroke="var(--ink)"/>
+<polygon points="98,30 124,30 111,50" fill="var(--tape)" stroke="var(--ink)"/>
+<polygon points="347,30 373,30 360,50" fill="var(--tape)" stroke="var(--ink)"/>
+<polygon points="547,30 573,30 560,50" fill="var(--tape)" stroke="var(--ink)"/>
+<polygon points="507,350 533,350 520,330" fill="var(--tape)" stroke="var(--ink)"/>
+<polygon points="190,350 216,350 203,330" fill="var(--tape)" stroke="var(--ink)"/>
+<polygon points="40,330 40,356 62,343" fill="var(--tape)" stroke="var(--ink)"/>
+</g>
+<rect x="282" y="176" width="36" height="28" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>
+<circle cx="300" cy="190" r="5" fill="var(--brick)"/>
+<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">
+<text x="324" y="214">robô (C1 a 1,43 m)</text>
+<text x="52" y="160">totem reto</text>
+<text x="380" y="62">totem trapézio</text>
+<text x="160" y="318">pessoas tapam 2 totens</text>
+<text x="486" y="124">pessoa</text>
+<text x="258" y="64">mesa</text>
+</g>
+<text x="30" y="388" font-size="13" fill="var(--mute)">Esquema, fora de escala. Amarelo = faixa de fita a 1,43 m. Vermelho = raio do C1 que chega. Tracejado = raio bloqueado.</text>
+</svg>
+<p class="cap">Com 8 a 10 totens espalhados de forma irregular, o robô precisa de 2 visíveis para uma posição boa. Com o rumo do BNO, 1 totem já ajuda.</p>
+</div>
+</div>
+</section>
+
+<section class="band sep" id="totem8">
+<div class="wrap">
+<h2>Alcance de 10 a 12 m e o totem de 8 faces</h2>
+<div class="verdict" style="margin:0 0 18px">
+<p><b>Resposta curta.</b></p>
+<p><b>1) 10 a 12 m:</b> o brilho provavelmente chega, mas não dá para garantir sem medir. O limite maior é a <b>altura do feixe</b>: hoje ele subiu de 0,7° a 1,7°, conforme o lugar do piso. Isso dá 12 a 30 cm a 10 m e 15 a 36 cm a 12 m. Recomendação: <b>regra de projeto de 8 m</b>; 10 m como reserva, só depois de medir com faixa alta; e <b>nivelar o C1 de cima</b> de cada robô na calibração.</p>
+<p><b>2) Faces: 8 é o ponto ideal.</b> Com 8 faces, o pior ângulo é 22,5°, e hoje a 21° a fita deu 48–51, praticamente igual a de frente. 10 faces quase não melhoram e deixam as faces com 15 cm. O trapézio (3 faces, 60°) não serve.</p>
+<p><b>Desenho:</b> anel octogonal com faces de 20 cm (48 cm entre faces, 52 cm entre quinas, cabe nos 60 cm do totem), 40 cm de altura, centrado na altura do C1, num poste de metalon 40×40. O anel é de metalon 20×20 (o 15×15 serve para o protótipo, mas é fraco para viajar). As faces são de PVC expandido ou ACM, com a fita colada.</p>
+<p><b>Protótipo na sala:</b> só o anel, com 20 cm de altura; bastam 3 faces vizinhas se faltar fita; giro de 0°, 11° e 22,5° a 4 m; alcance até ~9,5 m; nivelar o C1 antes.</p>
+<p style="margin:0"><b>Pergunta:</b> o serviço do robô 2 está parado desde as ~14h, por causa da bancada. Posso religar e registrar a sessão de hoje nos documentos do projeto?</p>
+</div>
+
+<h3>1) Com a fita dá para passar de 8 m?</h3>
+<div class="cols">
+<div>
+<p><b>O brilho provavelmente dá.</b> Os 12 m do C1 valem para uma superfície branca comum. A fita a 8 m ainda tinha o dobro da qualidade da parede, e a parede ali estava em 16 a 17. Mas a queda de 6 para 8 m foi forte (45 para 34), e parte dela pode ter sido o feixe saindo pela borda da faixa de 10 cm. <b>Não dá para garantir 10 ou 12 m sem medir</b> com a faixa alta.</p>
+<p><b>O limite maior é a altura do feixe, e não o brilho.</b> Hoje medimos o feixe subindo entre 0,7° e 1,7°, conforme o lugar do piso. A 10 m, isso é de 12 a 30 cm acima do C1. A 12 m, de 15 a 36 cm. Uma faixa de 40 cm só cobre isso se o C1 estiver <b>nivelado</b>.</p>
+</div>
+<div>
+<p><b>Minha recomendação:</b></p>
+<ul>
+<li><b>Regra de projeto: 8 m.</b> Em qualquer ponto do caminho, pelo menos 2 totens a até 8 m.</li>
+<li><b>10 m como reserva</b>, depois de medir. A sala permite ~9,5 m em reta, e o corredor permite mais.</li>
+<li><b>Nivelar o C1 de cima</b> em cada robô (vai para a calibração) e medir de novo a subida do feixe.</li>
+<li>Pontos por face: a 10 m o C1 tem 1 ponto a cada ~12,6 cm; a 12 m, a cada ~15 cm. Por isso as faces não podem ser estreitas (ver abaixo).</li>
+</ul>
+</div>
+</div>
+
+<h3>2) Quantas faces? A conta com o teste de hoje</h3>
+<p>Num prisma de N faces, o robô, de qualquer direção, sempre tem uma face virada para ele com ângulo de no máximo <b>180° ÷ N</b>. Hoje a fita funcionou bem até ~37° e sumiu perto de 54°.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Faces</th><th class="n">Pior ângulo</th><th class="n">Qualidade esperada no pior caso</th><th class="n">Face p/ caber em ~50 cm</th><th>Construção</th></tr></thead>
+<tbody>
+<tr><td>3 (trapézio/triângulo)</td><td class="n">60°</td><td class="n">some</td><td class="n">—</td><td><b class="alta">não serve</b></td></tr>
+<tr><td>4 (quadrado)</td><td class="n">45°</td><td class="n">~43, no limite</td><td class="n">35 cm</td><td>fácil, mas no limite</td></tr>
+<tr><td>6</td><td class="n">30°</td><td class="n">~48</td><td class="n">25 cm</td><td>cortes de 30°</td></tr>
+<tr><td><b>8</b></td><td class="n"><b>22,5°</b></td><td class="n"><b>~50 (igual a de frente)</b></td><td class="n"><b>20 cm</b></td><td><b>cortes de 22,5°, recomendado</b></td></tr>
+<tr><td>10</td><td class="n">18°</td><td class="n">~51</td><td class="n">15 cm</td><td>mais cortes, ganho pequeno</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:10px"><b>8 faces é o ponto ideal:</b> no pior caso o robô vê a fita a 22,5°, e hoje a 21° ela deu 48 a 51, praticamente o mesmo que de frente. 10 faces quase não melhoram o brilho e deixam cada face mais estreita (15 cm). Vista de uma quina, o octógono mostra 2 faces a 22,5°, que somam ~37 cm de fita brilhante: <b>~4 pontos a 8 m</b> e ~3 a 10 m.</p>
+
+<h3>O desenho: totem com anel octogonal</h3>
+<div class="cols">
+<div class="fig">
+<svg viewBox="0 0 400 400" role="img" aria-label="Vista de cima do anel octogonal: 8 faces de 20 cm, 48 cm entre faces, 52 cm entre quinas, poste central de metalon 40 por 40 e 4 braços">
+<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">
+<polygon points="260,55 345,140 345,260 260,345 140,345 55,260 55,140 140,55" fill="color-mix(in srgb,var(--tape) 25%,transparent)" stroke="var(--tape)" stroke-width="10" stroke-linejoin="miter"/>
+<polygon points="260,55 345,140 345,260 260,345 140,345 55,260 55,140 140,55" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="188" y="188" width="24" height="24" fill="var(--ink)"/>
+<g stroke="var(--mute)" stroke-width="5"><line x1="200" y1="188" x2="200" y2="58"/><line x1="200" y1="212" x2="200" y2="342"/><line x1="188" y1="200" x2="58" y2="200"/><line x1="212" y1="200" x2="342" y2="200"/></g>
+<line x1="140" y1="30" x2="260" y2="30" stroke="var(--ink)"/><text x="172" y="22">face 20 cm</text>
+<line x1="372" y1="55" x2="372" y2="345" stroke="var(--ink)"/><text x="300" y="380">48 cm entre faces</text>
+<text x="222" y="230">poste 40×40</text>
+<text x="70" y="120">braço 20×20</text>
+<text x="10" y="395">Quinas opostas: 52 cm. Ângulo entre faces: 135°.</text>
+</g>
+</svg>
+<p class="cap">Vista de cima do anel (escala ~1:3). Amarelo = fita nas 8 faces.</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 320 450" role="img" aria-label="Vista lateral do totem de 2 m: base, poste, painel de logo de 60 cm, anel octogonal refletivo de 1,26 a 1,66 m e topo com logo">
+<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">
+<line x1="10" y1="428" x2="310" y2="428" stroke="var(--line)" stroke-width="2"/>
+<rect x="110" y="422" width="100" height="6" fill="var(--ink)"/>
+<rect x="156" y="28" width="8" height="394" fill="var(--mute)"/>
+<rect x="100" y="188" width="120" height="200" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+<text x="128" y="292">logo / exposição</text>
+<rect x="108" y="96" width="104" height="80" fill="color-mix(in srgb,var(--tape) 35%,transparent)" stroke="var(--ink)" stroke-width="2"/>
+<g stroke="var(--ink)" stroke-width="1"><line x1="130" y1="96" x2="130" y2="176"/><line x1="190" y1="96" x2="190" y2="176"/></g>
+<line x1="100" y1="137" x2="220" y2="137" stroke="var(--brick)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="110" y="28" width="100" height="58" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+<text x="138" y="62">logo</text>
+<g font-size="13">
+<text x="226" y="100">1,66 m</text>
+<text x="226" y="141" fill="var(--brick)">1,456 m (C1)</text>
+<text x="226" y="180">1,26 m</text>
+<text x="226" y="32">2,00 m</text>
+<text x="226" y="392">0,20 m</text>
+<text x="20" y="141">anel</text>
+<text x="20" y="157">refletivo</text>
+<text x="20" y="420">base pesada</text>
+</g>
+</g>
+</svg>
+<p class="cap">Vista lateral (escala ~1:12). Faixa de 40 cm centrada na altura do C1 do robô 2.</p>
+</div>
+</div>
+
+<div class="cols" style="margin-top:14px">
+<div>
+<h3>Materiais sugeridos</h3>
+<ul>
+<li><b>Anel:</b> 2 octógonos (em cima e embaixo) de <b>metalon 20×20</b>, 8 peças de 20 cm cada, cortadas a 22,5°. O de 15×15 serve para o protótipo; no totem que vai viajar, 20×20 aguenta melhor batidas.</li>
+<li><b>Faces:</b> 8 placas de 20 × 40 cm em PVC expandido 3 mm ou ACM, rebitadas nos dois octógonos, com a fita colada antes de montar.</li>
+<li><b>Poste:</b> metalon 40×40 central, com 4 braços de 20×20 em cada octógono.</li>
+<li><b>Base:</b> chapa de aço de 50 × 50 cm ou base com peso, para ninguém derrubar nem girar o totem.</li>
+<li><b>Fita na produção:</b> cada anel de 40 cm leva 0,64 m² de fita, ou seja, ~13 m de fita de 5 cm. Para 8 a 10 totens vale comprar <b>película refletiva em rolo largo</b> e cortar as faces.</li>
+</ul>
+</div>
+<div>
+<h3>Protótipo para testar aqui na sala</h3>
+<ol>
+<li>Mesmo octógono (faces de 20 cm), só o anel, com <b>20 cm de altura</b>, faixa de 1,42 a 1,62 m como a da parede. Em cima de um suporte firme.</li>
+<li><b>Fita:</b> as 8 faces levam 6,4 m (4 tiras de 20 cm por face). Se faltar fita, bastam <b>3 faces vizinhas</b> (2,4 m), porque o octógono é simétrico.</li>
+<li><b>Teste de giro:</b> robô parado a 4 m, girar o anel em 0°, 11° e 22,5° (de face de frente até quina de frente). Por simetria, isso cobre todas as direções.</li>
+<li><b>Teste de alcance:</b> 2, 4, 6, 8 e ~9,5 m, com a face de frente e com a quina de frente.</li>
+<li><b>Antes de tudo:</b> nivelar o C1 de cima do robô 2 com um nível e anotar quanto ele estava inclinado.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band sep" id="angulo">
+<div class="wrap">
+<h2>Bancada de hoje (01/12): teste de ângulo, passo a passo</h2>
+<div class="cols">
+<div>
+<p>Objetivo: ver se o C1 ainda reconhece a fita quando o laser bate <b>de lado</b> nela, como acontece quando o robô passa ao lado de um totem.</p>
+<p><b>A fita fica fixa na parede e o robô muda de lugar.</b> Girar o robô no lugar não serve: o C1 enxerga 360°, então a fita só muda de ângulo na volta, e o laser continua batendo nela de frente. O que faz o laser bater de lado na fita é a <b>posição</b> do robô, como quando ele passa ao lado de um totem.</p>
+<h3>Preparação</h3>
+<ol>
+<li><b>Sem papelão.</b> Usamos a fita que já está colada na parede (10 × 30 cm).</li>
+<li><b>Altura:</b> volte a fita para o <b>centro, 1,456 m</b> (hoje ela está na +8). A 2 m o feixe sobe pouco, e a 4 m a fita no centro foi vista forte.</li>
+<li>Escolha <b>um lado</b> da fita, o que tiver espaço livre, e use sempre esse mesmo lado.</li>
+</ol>
+<h3>Como achar cada posição: duas medidas</h3>
+<ol>
+<li><b>Passo A, ao longo da parede:</b> encoste a trena na parede, no meio da fita, e ande para o lado, rente à parede, a distância da tabela. Marque esse ponto no chão, junto à parede.</li>
+<li><b>Passo B, afastando da parede:</b> dessa marca, ande reto para longe da parede (em ângulo reto com ela) a segunda distância. Ali fica o <b>centro do C1</b>.</li>
+</ol>
+<div class="scroll">
+<table>
+<thead><tr><th>Posição</th><th class="n">Passo A: ao longo da parede</th><th class="n">Passo B: afastando da parede</th></tr></thead>
+<tbody>
+<tr><td>0°</td><td class="n">0 (bem na frente da fita)</td><td class="n">2,00 m</td></tr>
+<tr><td>30°</td><td class="n">1,00 m</td><td class="n">1,73 m</td></tr>
+<tr><td>45°</td><td class="n">1,41 m</td><td class="n">1,41 m</td></tr>
+<tr><td>60°</td><td class="n">1,73 m</td><td class="n">1,00 m</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:10px">As quatro posições ficam todas a <b>2 m da fita</b>, cada vez mais de lado. <b>A frente do robô pode apontar para qualquer lado.</b> Se não der para chegar exatamente, mande as medidas reais (A e B) e eu calculo o ângulo verdadeiro.</p>
+<h3>Leituras (não toque no robô durante 10 s)</h3>
+<p>Comece pela posição 0° e escreva <b>"pronto 0°"</b>; depois "pronto 30°", "pronto 45°" e "pronto 60°".</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 460 420" role="img" aria-label="Vista de cima: fita na parede, quatro posições do robô num arco de 2 m: 0°, 30°, 45° e 60°, cada uma com a medida ao longo da parede e a medida afastando da parede">
+<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">
+<line x1="10" y1="40" x2="450" y2="40" stroke="var(--ink)" stroke-width="5"/>
+<text x="330" y="28">parede</text>
+<rect x="45" y="34" width="50" height="12" fill="var(--tape)" stroke="var(--ink)"/>
+<text x="42" y="26">fita</text>
+<path d="M70 360 A320 320 0 0 0 347 200" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<g stroke="var(--brick)" stroke-width="1.2" stroke-dasharray="3 4">
+<line x1="70" y1="40" x2="70" y2="360"/>
+<line x1="70" y1="40" x2="230" y2="317"/>
+<line x1="70" y1="40" x2="296" y2="266"/>
+<line x1="70" y1="40" x2="347" y2="200"/>
+</g>
+<g stroke="var(--mute)" stroke-width="1">
+<line x1="230" y1="46" x2="230" y2="317"/>
+<line x1="296" y1="46" x2="296" y2="266"/>
+<line x1="347" y1="46" x2="347" y2="200"/>
+</g>
+<g fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5">
+<circle cx="70" cy="360" r="11"/><circle cx="230" cy="317" r="11"/><circle cx="296" cy="266" r="11"/><circle cx="347" cy="200" r="11"/>
+</g>
+<text x="86" y="380">0° · A 0 · B 2,00</text>
+<text x="246" y="340">30° · A 1,00 · B 1,73</text>
+<text x="312" y="290">45° · A 1,41 · B 1,41</text>
+<text x="362" y="205">60°</text>
+<text x="362" y="222">A 1,73</text>
+<text x="362" y="239">B 1,00</text>
+<text x="100" y="64">A = ao longo da parede</text>
+<text x="100" y="84">B = afastando da parede</text>
+</g>
+</svg>
+<p class="cap">Vista de cima, em escala. Cada círculo é o centro do C1. Todas as posições ficam a 2 m da fita (linha tracejada clara). Medidas em metros.</p>
+</div>
+</div>
+
+<h3>O que já foi medido hoje (fita de 10 × 30 cm na parede)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Distância</th><th>Altura da fita</th><th class="n">Qualidade na fita</th><th class="n">Parede ao lado</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>1,46 m</td><td>centro</td><td class="n">51–53</td><td class="n">34–37</td><td>vê, sem erro de distância</td></tr>
+<tr><td>3,00 m</td><td>centro</td><td class="n">49–51</td><td class="n">29–32</td><td>vê</td></tr>
+<tr><td>4,00 m</td><td>centro</td><td class="n">47–49</td><td class="n">26–29</td><td>vê</td></tr>
+<tr><td>4,00 m</td><td>+4 cm</td><td class="n">44–48</td><td class="n">26–29</td><td>vê</td></tr>
+<tr><td>4,00 m</td><td>+8 cm</td><td class="n">42–47</td><td class="n">26–29</td><td>vê</td></tr>
+<tr><td>4,00 m</td><td>−4 cm</td><td class="n">—</td><td class="n">26–29</td><td><b class="alta">não vê</b></td></tr>
+<tr><td>6,00 m</td><td>+8 cm</td><td class="n">44–46</td><td class="n">21–24</td><td>vê</td></tr>
+<tr><td>6,00 m</td><td>centro</td><td class="n">—</td><td class="n">21–24</td><td><b class="alta">não vê</b></td></tr>
+<tr><td>8,00 m</td><td>+8 cm</td><td class="n">33–36</td><td class="n">16–17</td><td>vê, mais fraco</td></tr>
+<tr><td>2,1 m, 8° de lado</td><td>faixa 20 cm</td><td class="n">51–53</td><td class="n">34</td><td>vê (com 10 cm era 40–43: feixe acima)</td></tr>
+<tr><td>2,2 m, 21° de lado</td><td>faixa 20 cm</td><td class="n">48–51</td><td class="n">34</td><td>vê</td></tr>
+<tr><td>2,1 m, ~37° de lado</td><td>faixa 20 cm</td><td class="n">43–46</td><td class="n">31–34</td><td>vê</td></tr>
+<tr><td>2,1 m, ~54° de lado</td><td>faixa 20 cm</td><td class="n">35–37</td><td class="n">31–33</td><td><b class="alta">não serve</b></td></tr>
+</tbody>
+</table>
+</div>
+<ul style="margin-top:12px">
+<li><b>Branco e vermelho</b> respondem igual. <b>Sem erro de distância</b> na fita.</li>
+<li><b>O feixe sobe com a distância</b>, uns 0,6 a 0,8° para cima: a 6 m já passa acima de uma faixa de 10 cm centrada no C1 (que no robô 2 fica a 1,456 m). Faixa nos totens: 30 a 40 cm. O nível do C1 entra na calibração de cada robô.</li>
+<li><b>Falso refletor:</b> a quina da coluna de ferro pintada de azul brilhante, a 1,27 m, deu qualidade 44–48 (mais que a fita a 8 m), mas em <b>1 ponto só</b>. Coberta, sumiu. A regra do robô tem de olhar distância, largura e lugar, nunca um limite fixo.</li>
+</ul>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap cols">
+<div>
+<h2>Onde paramos na última sessão (27/11)</h2>
+<p>O robô 2 vai ao P1 e volta à base na sala mapeada. O que estávamos resolvendo era a pose do C1 perto da base com lixeiras ao redor: o C1 via dois encaixes igualmente bons, o certo e um falso 10 a 15 cm à frente.</p>
+<ul>
+<li>Instalados: "parado é parado", "toque pequeno", Localizar pela fita (A e C) e a <b>correção D</b> (volta descartada guarda o giro do BNO). A D foi copiada para o robô 2, mas o serviço não reiniciou: carrega no próximo boot. Antes de testar, conferir o md5 de <code>slam/sombra.py</code> (baaa8e94…).</li>
+<li><b>Próxima atividade:</b> repetir o <b>Nível 1</b> (6 idas e voltas ao P1 com as lixeiras perto da base, medindo com a trena). Esperado: nenhuma perda. Ainda podem acontecer paradas perto de 10 cm.</li>
+<li>Depois: <b>proposta B</b> (chegar à base pelo eixo da fita, sem a ida e volta da correção depois do giro final), estudada no simulador antes e instalada só com o seu OK.</li>
+</ul>
+</div>
+<div>
+<h2>Sobre o seu item 1: sim, testar antes de tudo</h2>
+<p>Foram 5 mudanças na pose em um dia. Antes de qualquer teste com fitas, faço o <b>Nível 0</b> (sala sem nada mudado, 8 idas e voltas ao P1) e o <b>Nível 1</b>. Isso diz se o sistema atual voltou ao normal e serve de <b>régua</b>: o teste das fitas só tem valor se comparado a esses números.</p>
+<p>Seus itens 2 e 3 estão certos e batem com o que medimos: sala parada funciona, sala viva derruba. Em 24/11, mesas trocadas fizeram o C1 de 22 cm escorregar uns 25 cm. Em 27/11, as lixeiras criaram um encaixe falso. A causa nos dois casos é a mesma: o C1 confunde o que se move com o que é fixo, porque não tem como saber a diferença.</p>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>Por que a fita pode resolver a raiz do problema</h2>
+<div class="cols">
+<div>
+<p>Hoje o robô se localiza comparando o desenho do que o C1 vê com o mapa. Tudo que está no caminho entra nessa comparação: pessoas, cadeiras, lixeiras. Os remendos de 27/11 ensinam o robô a desconfiar disso, mas ele continua sem saber o que é fixo.</p>
+<p>A fita muda a pergunta. Se o C1 devolver um sinal diferente quando bate na fita, o robô passa a ter <b>pontos que ele reconhece com certeza</b> e que nós mesmos colocamos. A pose sai da distância e do ângulo até esses pontos, como um triângulo, e o resto da sala só serve para obstáculo.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">O que decide se funciona</h3>
+<p>O C1 manda, em cada ponto, um número de <b>qualidade</b> (0 a 63) junto com a distância. Em sensores melhores esse número sobe muito na fita. No C1 <b>não sabemos</b>: nosso código recebe esse número e o descarta (<code>sensors/c1_topo.py</code>, função <code>filtrar</code>), e as varreduras gravadas não o guardam. Nunca medimos. Por isso o primeiro teste é só olhar esse número.</p>
+<p class="small" style="margin:0">Se a qualidade não mudar na fita, os totens ainda ajudam como formas fixas e conhecidas, mas um totem reto de 60 cm parece com qualquer outra superfície plana. O ganho seria pequeno.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>Potencialidades</h2>
+<div class="cols">
+<ol>
+<li><b>Independe do que se move.</b> Pessoas, mesas e cadeiras não têm fita. O robô ignora o que não é totem na hora de se localizar, que é o seu item 3.</li>
+<li><b>Viaja com a frota.</b> Os totens vão no caminhão com os robôs. Quadra, centro de convenções ou sala maker: o "mapa fixo" é sempre o mesmo kit. Isso responde ao seu pedido de solução multiplicável sem colar nada no teto.</li>
+<li><b>Resolve o alcance do C1 em espaços grandes.</b> Na quadra de 14×23 m as paredes ficam longe demais para o C1. Os totens podem ficar a 4 a 8 m do caminho, onde o C1 enxerga bem.</li>
+<li><b>Custo baixo.</b> Fita e totem. Usa o C1 de cima que os robôs já têm. Compare com o LiDAR 3D da proposta de 25/11 (R$ 4 a 10 mil por robô).</li>
+</ol>
+<ol start="5">
+<li><b>Acima dos móveis.</b> A 1,43 m o C1 passa por cima de mesas (75 cm), cadeiras (90 cm) e das lixeiras. Só pessoas e painéis altos atrapalham.</li>
+<li><b>Um totem já ajuda.</b> O BNO dá o rumo, então distância e ângulo até 1 totem identificado dão a posição. Com 2 ou mais a posição fica bem melhor e um confere o outro.</li>
+<li><b>Serve de alarme.</b> Se um totem aparece onde não devia, alguém o moveu. O robô pode avisar o operador em vez de errar calado.</li>
+<li><b>Técnica conhecida.</b> As empilhadeiras automáticas com laser e refletores são indústria madura. Não estaríamos inventando o método, só adaptando a um sensor mais simples.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>Fragilidades e o que fazer com cada uma</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Fragilidade</th><th>Gravidade</th><th>Por quê</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td data-l="Fragilidade"><b>O C1 pode não marcar a fita</b></td><td data-l="Gravidade" class="g alta">decide tudo</td><td data-l="Por quê">Sensores baratos às vezes mandam qualidade quase constante. Não sabemos como o C1 se comporta.</td><td data-l="O que fazer">Fase 0: medir antes de qualquer outra coisa.</td></tr>
+<tr><td data-l="Fragilidade"><b>Faixa de 10 cm é fina demais na altura</b></td><td data-l="Gravidade" class="g alta">alta</td><td data-l="Por quê">O feixe só acerta a faixa se o robô estiver quase perfeitamente nivelado. A 8 m, uma inclinação de 0,4° já sobe ou desce o feixe 5 cm e ele passa por fora. O robô inclina mais que isso ao frear e no piso irregular de uma quadra.</td><td data-l="O que fazer">Faixa de 30 a 40 cm de altura, centrada em 1,43 m (tabela abaixo). A Fase 0 mede a folga real.</td></tr>
+<tr><td data-l="Fragilidade"><b>Pessoas na frente dos totens</b></td><td data-l="Gravidade" class="g alta">alta em evento cheio</td><td data-l="Por quê">1,43 m é a altura do ombro e da cabeça. Num salão lotado o robô pode ficar segundos sem ver nenhum totem.</td><td data-l="O que fazer">8 a 10 totens, rodas + BNO seguram o intervalo (já seguram hoje), e o robô reduz a velocidade ou pausa se ficar sem totem por muito tempo. Medir no teste de obstrução.</td></tr>
+<tr><td data-l="Fragilidade"><b>Falsos refletores</b></td><td data-l="Gravidade" class="g media">média</td><td data-l="Por quê">Colete de segurança, faixa refletiva em tênis e mochilas, metal cromado, vidro e espelho podem parecer fita.</td><td data-l="O que fazer">Só aceitar brilho perto de onde um totem deveria estar e com a largura certa. Robôs da frota sem fita a 1,43 m. Testar com um colete.</td></tr>
+<tr><td data-l="Fragilidade"><b>Totens todos iguais</b></td><td data-l="Gravidade" class="g media">média</td><td data-l="Por quê">O robô sabe que viu "um totem", não qual. Se a disposição for simétrica, duas poses diferentes explicam a mesma vista.</td><td data-l="O que fazer">Disposição irregular (distâncias diferentes entre vizinhos). A pose das rodas diz qual é qual. Códigos de listras não funcionam: o C1 tem 1 ponto a cada 6 a 12 cm a essa distância.</td></tr>
+<tr><td data-l="Fragilidade"><b>Totem empurrado ou girado</b></td><td data-l="Gravidade" class="g media">média</td><td data-l="Por quê">Se alguém mover um totem, ele puxa a pose para o lugar errado.</td><td data-l="O que fazer">Base pesada. Com 3 ou mais vistos, o que discorda é descartado e o robô avisa. Faixa redonda (cilindro) torna o giro irrelevante.</td></tr>
+<tr><td data-l="Fragilidade"><b>Fita plana vista de lado</b></td><td data-l="Gravidade" class="g media">média</td><td data-l="Por quê">A fita devolve bem o laser até uns 45° e piora quando vista de lado. O totem reto só funciona de frente.</td><td data-l="O que fazer">Faixa em volta de um tubo (cilindro) ou o trapézio com fita nas três faces. Fase 0 mede a 0°, 30°, 45° e 60°.</td></tr>
+<tr><td data-l="Fragilidade"><b>Distância errada na fita</b></td><td data-l="Gravidade" class="g media">média</td><td data-l="Por quê">Em alguns lasers o retorno forte demais satura o sensor e a distância sai alguns centímetros errada, ou aparece um "halo" mais largo que a fita.</td><td data-l="O que fazer">Fase 0 compara com a trena. Se o erro for constante, corrige-se no software.</td></tr>
+<tr><td data-l="Fragilidade"><b>Totens pequenos de longe</b></td><td data-l="Gravidade" class="g baixa">baixa</td><td data-l="Por quê">Um totem de 60 cm a 10 m dá só 4 a 5 pontos do C1.</td><td data-l="O que fazer">Ainda dá para achar o centro. Na quadra, nenhum ponto do caminho deve ficar a mais de 8 m de 2 totens.</td></tr>
+<tr><td data-l="Fragilidade"><b>Ainda é preciso uma preparação por evento</b></td><td data-l="Gravidade" class="g baixa">baixa</td><td data-l="Por quê">O robô precisa saber onde cada totem ficou e onde estão as mesas (POIs).</td><td data-l="O que fazer">É a preparação curta por evento que você já aceitou em 25/11. Com totens ela fica mais simples e mais confiável.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Altura da faixa: quanto o robô pode inclinar antes de o feixe passar por fora</h3>
+<p>Cálculo geométrico, sem contar a largura do feixe (a Fase 0 mede). Valores em graus de inclinação do robô.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Distância até o totem</th><th class="n">Faixa 10 cm</th><th class="n">Faixa 30 cm</th><th class="n">Faixa 40 cm</th><th class="n">Pontos do C1 num totem de 60 cm</th></tr></thead>
+<tbody id="tol"></tbody>
+</table>
+</div>
+<p class="small">Pontos estimados com o C1 a 10 voltas/s e cerca de 500 pontos por volta (1 ponto a cada 0,72°). Uma tira de 5 cm sozinha a 4 m dá só 1 ponto: para o teste, use pelo menos 2 tiras lado a lado ou na vertical.</p>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>Respostas às suas perguntas</h2>
+<div class="cols">
+<div>
+<h3>5.4: As fitas dão um dado melhor? Vamos ter que mapear tudo de novo?</h3>
+<p>Elas podem dar um dado <b>que hoje não existe</b>: o ponto "isto é um totem". A distância em si não fica mais precisa. O ganho é saber em quais pontos confiar.</p>
+<p>Na sala atual <b>não é preciso refazer o mapa</b>. O mapa continua igual e os totens entram como uma lista à parte de posições. Para medir onde cada totem ficou, o robô parado na sala mapeada faz a média de muitas voltas, ou medimos com a trena. Leva minutos. Em evento, a lista de totens passa a fazer parte da preparação curta.</p>
+<h3>5.6: A parte branca e a vermelha respondem diferente?</h3>
+<p>Pode ser. O laser do C1 é infravermelho, e o vermelho deixa passar bem o infravermelho, então é provável que as duas partes brilhem parecido. Mas isso se mede, não se adivinha. Há um detalhe: o feixe é uma linha horizontal e as setas são diagonais, então ele cruza branco e vermelho alternados ao longo da largura. Se as cores responderem diferente, o totem fica "listrado" e mais difícil de ler. Nesse caso a fita definitiva deve ser de uma cor só, de preferência prata ou branca.</p>
+</div>
+<div>
+<h3>5.7: Fita também a 22 cm, no C1 de baixo?</h3>
+<p>Deixaria para depois. A 22 cm o C1 vê pés de mesa, de cadeira e de pessoas, e o totem fica tapado com muito mais frequência. Ajuda um pouco perto da base, onde o C1 de baixo já tem papel. Se a Fase 0 mostrar que a fita se destaca, testamos com 1 ou 2 totens e comparamos. O C1 de baixo continua sendo, antes de tudo, o sensor de obstáculo.</p>
+<h3>5.8: Lixeiras e obstruções</h3>
+<p>Concordo com a ordem: primeiro as mesmas lixeiras de 27/11 (abaixo de 1,43 m, então não deveriam atrapalhar nada), comparando com o Nível 1. Depois tampar 1, 2 e 3 totens e ver a pose. Acrescentei abaixo: pessoa andando na frente dos totens, colete refletivo e um totem movido de propósito.</p>
+<h3>5.1 a 5.3: Totens</h3>
+<p>O formato está bom: totens retos nas pontas e trapézios nas laterais. As melhorias estão na próxima seção.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap cols">
+<div>
+<h2>Melhorias na ideia</h2>
+<ol>
+<li><b>Faixa mais alta:</b> 30 a 40 cm de fita, de 1,25 a 1,65 m, em vez de 10 cm. É a melhoria mais importante.</li>
+<li><b>Faixa em cilindro:</b> no trapézio, um tubo de PVC de 10 a 15 cm envolto em fita na altura do C1. Ele responde igual de qualquer ângulo, tem um centro bem definido e o giro do totem não importa.</li>
+<li><b>Disposição irregular:</b> nada de simetria. Nenhum ponto do caminho a mais de 8 m de 2 totens.</li>
+<li><b>Fita de uma cor só</b> nos totens definitivos, se a Fase 0 mostrar diferença entre branco e vermelho.</li>
+<li><b>Nada refletivo no robô</b> na altura de 1,43 m, para um robô não confundir o outro.</li>
+<li><b>Base pesada</b> nos totens e um aviso no painel quando um totem parece ter mudado de lugar.</li>
+<li><b>Pausa por cegueira:</b> se ficar sem ver totem por X segundos, o robô reduz a velocidade e depois pausa, como já faz com obstáculo. O X sai do teste com pessoas.</li>
+</ol>
+</div>
+<div>
+<h2>O que isso não resolve</h2>
+<ul>
+<li>Obstáculos e desvio. Continuam com o C1 de baixo e o vigia, como hoje.</li>
+<li>A chegada à base com 10 a 16 cm de erro (proposta B). Esse problema é de manobra, não de pose: a pose estava certa nessas voltas.</li>
+<li>Um evento lotado onde ninguém sai da frente dos totens. Ali o robô vai pausar mais. Os números do teste dizem quanto.</li>
+</ul>
+<h2 style="margin-top:22px">Relação com o LiDAR 3D (25/11)</h2>
+<p>Os totens não matam a proposta do L2 ou do Mid-360. São um caminho mais barato e testável já. Se a Fase 0 der certo, vale testar os totens antes de pedir o sensor à chefia. Se der errado, o 3D volta a ser a opção principal.</p>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>Plano de testes, um passo de cada vez</h2>
+<p>Cada fase tem critério para seguir ou parar. Só passo à seguinte depois de analisarmos juntos a anterior.</p>
+
+<div class="step"><div class="k">Antes</div><div>
+<p><b>Régua do sistema atual.</b> Conferir o md5 da correção D, reiniciar o serviço, Nível 0 (8 idas e voltas, sala sem mudança) e Nível 1 (6, com lixeiras). Sem os números de hoje, não dá para dizer se a fita melhorou algo.</p>
+</div></div>
+
+<div class="step"><div class="k">Fase 0</div><div>
+<p><b>O C1 enxerga a fita? (bancada, 1 a 2 h, robô parado, serviço parado)</b> Escrevo um script separado que lê o C1 de cima cru e grava distância e qualidade. Nada muda no serviço. Alvos de 2 tiras (10 cm × 30 cm) presas num papelão ou numa cadeira na altura de 1,43 m:</p>
+<ul>
+<li>parede branca, papel preto, parte branca da fita, parte vermelha, fita inteira, metal, vidro e colete refletivo se houver;</li>
+<li>distâncias de 1, 2, 4, 6, 8, 10 e 12 m (corredor), conferidas com a trena;</li>
+<li>ângulos de 0°, 30°, 45° e 60°;</li>
+<li>subir e descer o alvo de 2 em 2 cm, para medir quantos centímetros fora do centro o feixe ainda pega a fita (é isso que define a altura da faixa).</li>
+</ul>
+<div class="crit"><b>Seguir se:</b> a qualidade na fita fica separada de tudo o mais (sem sobreposição) até pelo menos 8 m e 45°, e o erro de distância na fita é menor que 2 cm ou constante. <b>Parar se:</b> a qualidade não muda, ou só muda até 2 a 3 m.</div>
+</div></div>
+
+<div class="step"><div class="k">Fase 1</div><div>
+<p><b>Totens provisórios na sala, robô parado.</b> Com os 10 m de fita: 5 alvos de 2 tiras de 60 cm, ou menos alvos com faixa mais alta, conforme a Fase 0. Detector no script, sem mudar o serviço. Medir a posição de cada alvo e a pose que sai só dos alvos, comparando com a pose atual e a fita do chão.</p>
+<div class="crit"><b>Seguir se:</b> a pose só pelos alvos fica a menos de 5 cm da trena, nos pontos marcados no chão.</div>
+</div></div>
+
+<div class="step"><div class="k">Fase 2</div><div>
+<p><b>Replay.</b> Pequena mudança no gravador (com o seu OK) para guardar a qualidade do C1 de cima nas varreduras. Robô andando com os alvos na sala, gravando. No PC, comparo a pose dos alvos com a fusão atual, volta a volta, sem nada instalado no controle.</p>
+</div></div>
+
+<div class="step"><div class="k">Fase 3</div><div>
+<p><b>Missões com os alvos ligados à pose</b> (só com o seu OK). Na ordem, um tipo por vez:</p>
+<ol>
+<li>sala sem mudança (comparar com o Nível 0);</li>
+<li>lixeiras perto da base (comparar com o Nível 1);</li>
+<li>tampar 1, depois 2, depois 3 alvos;</li>
+<li>uma pessoa andando na frente dos alvos;</li>
+<li>colete refletivo perto do caminho;</li>
+<li>um alvo movido 30 cm sem avisar o robô (ele deve descartar e avisar).</li>
+</ol>
+</div></div>
+
+<div class="step"><div class="k">Fase 4</div><div>
+<p><b>Só então:</b> desenho final dos totens, fita a 22 cm se fizer sentido, e o teste na quadra de 14×23 m.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>O que proponho para hoje</h2>
+<ol>
+<li>Ligar o robô 2, conferir a correção D e repetir o <b>Nível 1</b> (a próxima atividade que já estava combinada).</li>
+<li>Se der tempo, a <b>Fase 0</b>: eu escrevo o script de leitura crua do C1 de cima, você prepara 2 ou 3 alvos com a fita (e um colete, se tiver) e o corredor para as distâncias longas.</li>
+</ol>
+<p class="small">Números marcados como cálculo (tolerância de inclinação, pontos por totem) saem da geometria e dos dados do C1, não de medição. O comportamento da qualidade do C1 na fita é desconhecido até a Fase 0.</p>
+</div>
+</section>
+
+<script>
+{
+const d=[2,4,6,8,10,12];
+const ang=(h,x)=>(Math.atan(h/x)*180/Math.PI).toFixed(2).replace('.',',')+'°';
+const pts=x=>Math.round(0.6/(x*0.72*Math.PI/180));
+document.getElementById('tol').innerHTML=d.map(x=>`<tr><td>${x} m</td><td class="n">±${ang(.05,x)}</td><td class="n">±${ang(.15,x)}</td><td class="n">±${ang(.20,x)}</td><td class="n">${pts(x)}</td></tr>`).join('');
+}
+</script>

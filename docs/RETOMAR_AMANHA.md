@@ -488,7 +488,33 @@ de ligar. A serial já está habilitada (`/dev/serial0` → `ttyAMA10`).
 
 ## PROMPT DE RETOMADA — colar no Claude Code no início da próxima sessão
 
-### ▶ PROMPT ATUAL (27/11/2026, ~19h) — use este
+### ▶ PROMPT ATUAL (01/12/2026, ~16h45) — use este
+
+```
+Olá! Retomando a Frota Mista v2 (robô garçom, Projeto Aluno Maker Digital), robô 2.
+
+COMO FALAR COMIGO: o terminal corta mensagens longas. No terminal, poucas linhas;
+explicações, tabelas, roteiros e análises vão para a PÁGINA PUBLICADA (Artifact),
+e o terminal só traz o link. Uma mudança por vez. Nenhum código sem o meu OK.
+Pergunte o que eu vi na bancada antes de concluir pelo log. Joystick desligado.
+
+LEIA PRIMEIRO: sua memória (MEMORY.md → "Fitas refletivas nos totens" e
+"LOCALIZAÇÃO EM EVENTO + TESTES") e docs/SESSAO_2026-12-01.md (§4 = o que falta).
+Página: https://claude.ai/artifact/S5kAnUPZzhGukDJVnJVPGu (seções #totem8 e #angulo)
+
+ESTADO: robô 2 (ssh robo2) com os commits até 3bee4bd; régua de 01/12: Nível 0 10/10,
+Nível 1 8/8, P4 6/6, 0 perdas. Fase 0 das fitas aprovada (o C1 marca a fita até 8 m).
+Script de bancada: scripts/bancada_fita_c1.py (serviço parado durante a leitura).
+
+PRÓXIMO, nesta ordem:
+1. Nivelar o C1 de cima do robô 2 (nível de bolha/celular) e anotar a inclinação.
+2. Protótipo do anel octogonal (faces de 20 cm, 20 cm de altura, 3 ou 8 faces com fita):
+   giro 0°/11°/22,5° a 4 m; alcance 2, 4, 6, 8 e ~9,5 m. Eu monto e aviso; você roda o
+   script e calcula o ângulo real pelo C1.
+3. Se passar: Fase 1 (alvos na sala, pose só pelos alvos) com o meu OK.
+```
+
+### PROMPT ANTERIOR (27/11/2026, ~19h)
 
 ```
 Olá! Retomando a Frota Mista v2 (robô garçom, Projeto Aluno Maker Digital), robô 2.
