@@ -67,6 +67,48 @@ code{overflow-wrap:anywhere}
 <p class="lead">O meio octógono (5 faces de 20 cm, faixa de 40 cm) está na parede da direita de quem entra, no meio da sala. A Fase 0 provou que o C1 marca a fita. Agora a pergunta é outra:</p>
 <div class="verdict"><b>Problema em 1 frase:</b> de qualquer ponto útil da sala, parado e andando, o robô acha o totem em quase todas as voltas, nunca o confunde com outra coisa e mede o <b>centro</b> dele (distância e direção) com erro pequeno e repetível?</div>
 
+<div class="ask">
+<h2 style="margin-bottom:8px">Conclusão até aqui (02/12, fim da tarde)</h2>
+
+<h3>1. O protótipo funcionou bem?</h3>
+<p><b>Sim, parado ele passou em tudo o que mede o totem.</b> Visto em 100% das voltas em 43 de 44 tomadas, de 0,85 a 6,6 m, inclusive quase de lado (até 79°). A fita sai com qualidade 40–54 e a parede com 16–37: o C1 separa as duas com folga. O contorno do meio octógono bate com os pontos em menos de 1 cm, o centro sai a ~3 cm da trena (o limite da própria trena) e varia 0,2 cm entre voltas. A geometria de 5 faces de 20 cm e a faixa de 40 cm estão validadas para esta sala.</p>
+
+<h3>2. O que significam os momentos em que o totem sumiu?</h3>
+<p><b>Nunca foi o totem; foi a altura do feixe.</b> O C1 varre um plano fino. Se esse plano passa acima ou abaixo da faixa, ele vê a parede atrás. Três coisas levantam ou abaixam o plano, e cada uma pesa mais quanto mais longe está o totem (1° = 7 cm a 4 m, 14 cm a 8 m):</p>
+<ul>
+<li><b>C1 torto (2,3°):</b> foi o sumiço do 10-3 F e dos rumos de trás. <b>Corrigido</b> com o calço; a rosa de rumos vira calibração de cada robô.</li>
+<li><b>Piso e rodízio (até ~2°):</b> 2 mm no rodízio bastaram para mudar o lado da faixa. Não tem calço que resolva; o BNO mede em cada volta.</li>
+<li><b>Cone do próprio C1 (~+1°):</b> igual em todas as direções; a faixa mais alta que o C1 já compensa.</li>
+</ul>
+<p>Depois do calço, nenhum sumiço até 5,3 m. O alcance seguro hoje é <b>~6 m</b>. 8 m pede faixa de 50 cm ou piso bom.</p>
+
+<h3>3. Com 5 totens nesta sala os problemas acabam?</h3>
+<p><b>Ficam muito menores, mas não acabam sozinhos.</b></p>
+<ul>
+<li><b>Resolve:</b> com 5 totens espalhados de forma irregular numa sala de 12 × 6 m, de quase qualquer ponto há 2 ou 3 a menos de 6 m. Distância curta deixa o piso quase sem efeito, e se um some (feixe, pessoa) os outros seguram a pose. Com o rumo do BNO, até 1 totem visível já dá uma pose.</li>
+<li><b>Não resolve sozinho:</b> totens iguais não dizem "quem sou eu"; o robô sabe qual é qual pela posição no mapa e pela pose anterior (a disposição irregular ajuda). Falsos refletores (o armário de ferramentas) saem pela regra de lugar conhecido. Cada robô precisa da sua rosa de rumos.</li>
+<li><b>O risco maior ainda não medido: pessoas.</b> A faixa (1,29–1,69 m) fica na altura do peito de um adulto. Num evento cheio, vários totens ficam tapados ao mesmo tempo. Hoje você passando na frente custou 1 volta; uma multidão parada é outra coisa. Isso é o T4.</li>
+</ul>
+
+<h3>4. No geral, C1 + totens com fita vai funcionar?</h3>
+<p><b>Minha avaliação: sim, como sensor está provado. Como sistema de localização, ainda falta provar.</b> Hoje medimos o "olho": ele acha o totem e mede o centro com precisão de centímetros. Faltam três provas, nesta ordem:</p>
+<ol>
+<li><b>Andando</b> (T5): o robô balança no rodízio ao acelerar e frear; o feixe sobe e desce junto.</li>
+<li><b>Com gente na frente</b> (T4): quantos totens ficam tapados e por quanto tempo.</li>
+<li><b>A pose só pelos totens</b> (T7 / Fase 1): o programa que junta 2–3 totens + BNO e devolve a posição, comparado com o localizador atual.</li>
+</ol>
+<p>Se essas três passarem, o totem é a solução barata e multiplicável para os 10 robôs. Se o balanço andando for grande, a resposta é faixa mais alta (50 cm) e usar o BNO para saber quando o feixe está fora, não abandonar a ideia.</p>
+</div>
+
+<div class="ask">
+<h2 style="margin-bottom:8px">Agora: T2, repetibilidade (~40 min)</h2>
+<p><b>Pergunta:</b> tirando e recolocando o robô no mesmo "+", o centro do totem sai igual? É o erro de "pôr o robô no lugar" mais o do C1.</p>
+<ol>
+<li>5 pontos: <b>6-2</b> (2 m) · <b>6-4</b> (4 m) · <b>8-3</b> (3,4 m na diagonal) · <b>3-5</b> (6 m) · <b>1-1</b> (rasante, 5,4 m).</li>
+<li>Em cada ponto, <b>5 vezes</b>: afaste o robô ~1 m, traga de volta com o meio da frente no "+", sempre <b>F</b> (frente para o fundo). Me avise "6-2 F vez 1", "vez 2"…</li>
+<li>Meta escrita antes: desvio padrão dos 5 centros de um mesmo ponto <b>≤ 1 cm</b> (critério do plano; o ruído do C1 sozinho é 0,2 cm).</li>
+</ol>
+</div>
 <div class="ask" style="border-color:var(--ok)">
 <h2 style="margin-bottom:8px">T1 feito: o totem foi visto em 43 de 44 tomadas, e o centro saiu a 3 cm da trena</h2>
 <p>22 pontos da grade, de 1,06 a 6,62 m do totem, cada um de frente para o fundo (F) e para a parede curta (P). 102 voltas por tomada. Sentinela na base: 2,525 m de manhã e no fim.</p>
