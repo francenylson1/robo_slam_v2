@@ -1,0 +1,11 @@
+# notas de bancada 02/12
+- T0_base_nivel tem a fita de 20x30 de ontem na parede (mancha a 2,90 m); T0_base_sem_fita20 sem ela
+- 1o T1_1-1_P (13:58, inicio 1796231121) = robô a 90° (frente para a parede do totem/porta) — EXTRA, não é P
+- 2o T1_1-1_P (inicio 1796231311) = 180° mas + embaixo do robô (~2/3) — POSIÇÃO INCERTA, descartar
+- 3o T1_1-1_P (1796231921) e 2o T1_1-1_F (1796232040) = válidos (4,47 / 5,16 m, conta 4,47/5,17); 1o T1_1-1_F (1796231030) frente talvez fora do +
+- 1-2..1-5 pulados: o robô não cabe (pontos muito perto do armário, não em cima dele)
+- pulados (mesa ou perto de mesa): 2-2,2-3,2-4, 3-2,3-3,3-4, 4-2,4-3,4-4, 5-2,5-3,5-4
+- 4-1 P: resumo ao vivo disse 2/102 (detector antigo); cru ok (totem 1,60 m q50-52, 20 pts). Script reiniciado 15:2x, md5 42515857, sessão T1b
+- 1o T1_6-4_P (1796234141) = professor passou na frente: DESCARTAR (refeito em seguida)
+- pulados (mesa ou perto): 7-4,7-5, 8-4,8-5, 9-4,9-5, 10-4,10-5, 11-4,11-5
+- pulados (mesa ou perto): 9-1,9-2, 10-1,10-2, 11-1,11-2,11-3 (só 9-3 e 10-3 livres depois do 8-1)
