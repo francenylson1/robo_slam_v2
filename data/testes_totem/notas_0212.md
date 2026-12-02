@@ -11,3 +11,4 @@
 - pulados (mesa ou perto): 9-1,9-2, 10-1,10-2, 11-1,11-2,11-3 (só 9-3 e 10-3 livres depois do 8-1)
 - T2b_calco_10-3_F (1796241141) foi com a METADE DE BAIXO TAPADA (= T2b_calco_10-3_F_baixo); visto 102/102 q44,5 → feixe na metade de cima
 - 10-3 F pós-calço: _cima (1796241302) sumiu c/ rodízio frente solto (roll 1,48); _cima_rep (1796241599) visto após professor calçar o rodízio no chão (+2 mm, roll 0,59) → 0,9° de base muda o feixe ~7 cm a 4,4 m. Desnível só nesse ponto; rodízio fica como está (altura acertada p/ tração). Rosa curta no 6-5 sem calço.
+- T2_3-5_F_v1 (2 tentativas) inválidas: 1ª totem sumiu c/ calço 2 mm; professor apertou o SUPORTE do C1 com a mão (cedia) e mexeu o robô → 2ª visto. Suporte firmado depois. Conferência com suporte firme = T2d_*
