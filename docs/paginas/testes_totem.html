@@ -68,16 +68,36 @@ code{overflow-wrap:anywhere}
 <div class="verdict"><b>Problema em 1 frase:</b> de qualquer ponto útil da sala, parado e andando, o robô acha o totem em quase todas as voltas, nunca o confunde com outra coisa e mede o <b>centro</b> dele (distância e direção) com erro pequeno e repetível?</div>
 
 <div class="ask">
-<h2 style="margin-bottom:8px">Agora: T0, preparar a régua</h2>
-<p><b>Decidido:</b> C1 nivelado; faixa de <b>1,29 a 1,69 m</b>; gravador no serviço OK (só no T5); ordem T0 → T1 → T2 hoje. O piso entra como variável: o script novo grava a <b>inclinação do BNO</b> em cada volta.</p>
-<p><b>Preciso de você, nesta ordem:</b></p>
+<h2 style="margin-bottom:8px">Agora: marcar a grade, passo a passo</h2>
+<p><b>Recebido:</b> sala de 12,13 × 5,94 m; meio do totem a 5,99 m da parede da porta; frente do robô → C1 de cima = 35,4 cm; C1 nivelado na fita da base (a 1ª tomada será lá).</p>
+
+<div class="fig" style="margin:14px 0">
+<svg id="planta" viewBox="0 0 700 400" role="img" aria-label="Planta da sala em escala com a grade de pontos de 1 em 1 metro, o totem na parede de baixo e os nomes dos pontos"></svg>
+<p class="cap">Em escala, vista de cima, como quem está na porta olhando para o fundo (a parede do totem fica embaixo no desenho). Cada ponto tem o nome que vai escrito na fita crepe. Vermelho = rasante (só a face lateral aparece). Arcos de 2, 4 e 6 m a partir do totem. O ponto mais longe da grade fica a ~7,1 m.</p>
+</div>
+
+<h3>O que é cada ponto</h3>
+<p>Nome <b>"x-y"</b>, em metros: <b>x</b> = distância da parede da porta, ao longo da sala (1 a 11); <b>y</b> = distância da parede do totem, para dentro da sala (1 a 5). Exemplo: <b>"6-4"</b> fica a 6 m da parede da porta e 4 m da parede do totem, quase na frente do totem, a 4 m dele. São até 55 pontos; pule os que caem em móvel.</p>
+
+<h3>Como marcar (2 pessoas, ~40 min)</h3>
 <ol>
-<li><b>Onde você nivelou o C1?</b> O robô volta a esse lugar na 1ª tomada: o BNO dali vira o "zero" do piso.</li>
-<li><b>Medidas com trena:</b> comprimento e largura da sala; distância do canto da porta (na parede do totem) até o <b>meio</b> do totem; distância da <b>frente do robô ao centro do C1 de cima</b>.</li>
-<li><b>Marcar a grade</b> de 1 m com fita crepe, nome = metros a partir do canto da porta: "5-3" = 5 m ao longo da parede do totem, 3 m para dentro. Pule onde há móvel.</li>
-<li>Para cada tomada o robô fica com o <b>meio da frente sobre a marca</b>; eu desconto a distância até o C1.</li>
+<li><b>Paredes compridas primeiro.</b> No rodapé da <b>parede do totem</b>, a partir da parede da porta, faça um tracinho de fita crepe a <b>1, 2, 3 … 11 m</b> (trena sempre presa no mesmo ponto, na parede da porta, sem ir somando metro a metro). Onde a mesa atrapalha, meça por cima da mesa e marque na própria mesa ou na parede.</li>
+<li>Faça o mesmo no rodapé da <b>parede em frente</b> (a da esquerda de quem entra): tracinhos a 1, 2 … 11 m da parede da porta.</li>
+<li><b>Cruzar a sala.</b> Para cada x (1 a 11), estique a trena do tracinho x da parede do totem até o tracinho x da parede em frente (5,94 m). Ao longo dela, marque no chão um <b>"+" de fita crepe</b> de ~10 cm a <b>1, 2, 3, 4 e 5 m</b> da parede do totem. O cruzamento do "+" é o ponto.</li>
+<li>Escreva o nome no "+" (ex.: <b>6-4</b>).</li>
+<li><b>Conferência:</b> a distância entre os pontos <b>1-1</b> e <b>11-5</b> tem de dar <b>10,77 m</b>, e entre <b>11-1</b> e <b>1-5</b> também. Diferença de até 3 cm está bom; mais que isso, me diga.</li>
+<li>Meça e me passe também a distância de <b>6-1</b> até a frente do totem (a face do meio). Deve dar perto de 66 cm; é a conferência do totem.</li>
 </ol>
-<p class="small">Quando o robô estiver no lugar do nivelamento, me avise: eu paro o serviço e ligo o script (bancada_totem.py, md5 1f5c1f6b…, já na Pi).</p>
+
+<h3>Como pôr o robô em cada ponto</h3>
+<ol>
+<li>Robô <b>paralelo às paredes compridas</b> (use o rejunte ou a fita do piso como guia).</li>
+<li><b>Meio da frente</b> do robô exatamente sobre o cruzamento do "+".</li>
+<li>Duas tomadas por ponto: <b>F</b> = frente para o <b>fundo</b> da sala; depois gire o robô e faça <b>P</b> = frente para a <b>porta</b>, de novo com o meio da frente no "+".</li>
+<li>Você me diz "6-4 F pronto", eu gravo 10 s e digo "pode mover". Ninguém passa entre o robô e o totem nesses 10 s.</li>
+<li>Ordem em zigue-zague para andar menos: 1-1, 1-2 … 1-5, depois 2-5, 2-4 … 2-1, e assim por diante.</li>
+</ol>
+<p class="small">Eu desconto os 35,4 cm até o C1 e corrijo o rumo pelo que o C1 vê das paredes; um robô 2 ou 3° torto não estraga a medida.</p>
 </div>
 <div class="cols" style="margin-top:18px">
 <div class="panel"><h3 style="margin-top:0">A faixa em relação ao C1</h3><p>O C1 está a 1,456 m: a faixa vai de <b>16,6 cm abaixo</b> a <b>23,4 cm acima</b> dele. Como o feixe sobe com a distância (0,7–1,7° ontem), estar mais para cima ajuda. Limite de subida: 2,2° a 6 m e <b>1,7° a 8 m</b>, justo o que medimos ontem. O alcance de 8 m depende do piso, e o T1 mede isso com o BNO.</p></div>
@@ -89,39 +109,33 @@ code{overflow-wrap:anywhere}
 <section class="band sep">
 <div class="wrap cols">
 <div class="fig">
-<svg viewBox="0 0 700 380" role="img" aria-label="Planta esquemática da sala vista de cima com o totem no meio da parede da direita, arcos de 2, 4 e 6 metros, a grade de pontos de 1 metro e a faixa rasante perto da parede">
-<defs>
-<clipPath id="sala"><rect x="20" y="20" width="660" height="300"/></clipPath>
-<pattern id="hh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line)" stroke-width="2"/></pattern>
-</defs>
-<g clip-path="url(#sala)">
-<path d="M350,320 L697,176 L697,320 Z" fill="color-mix(in srgb,var(--brick) 12%,transparent)"/>
-<path d="M350,320 L3,176 L3,320 Z" fill="color-mix(in srgb,var(--brick) 12%,transparent)"/>
-<g fill="none" stroke="var(--mute)" stroke-dasharray="5 5">
-<circle cx="350" cy="320" r="94"/><circle cx="350" cy="320" r="188"/><circle cx="350" cy="320" r="282"/><circle cx="350" cy="320" r="376"/>
-</g>
-<g id="pts"></g>
-</g>
-<rect x="20" y="20" width="660" height="300" fill="none" stroke="var(--ink)" stroke-width="3"/>
-<rect x="250" y="296" width="200" height="24" fill="url(#hh)" stroke="var(--line)"/>
-<polygon points="338,320 338,311 343,305 357,305 362,311 362,320" fill="var(--tape)" stroke="var(--ink)" stroke-width="1.5"/>
-<rect x="476" y="308" width="12" height="12" fill="#2b6fd6"/>
-<rect x="666" y="308" width="12" height="12" fill="#2b6fd6"/>
-<line x1="20" y1="110" x2="20" y2="170" stroke="var(--panel)" stroke-width="6"/>
-<circle cx="560" cy="132" r="7" fill="var(--ok)"/>
+<svg viewBox="0 0 600 330" role="img" aria-label="Robô visto de cima nas duas tomadas F e P, com o meio da frente sobre a marca e o C1 de cima 35,4 cm para trás">
 <g font-size="14" fill="var(--ink)">
-<text x="28" y="146">porta</text>
-<text x="280" y="345">totem (meio octógono)</text>
-<text x="452" y="300">coluna azul</text>
-<text x="256" y="290">mesas</text>
-<text x="356" y="222">2 m</text><text x="356" y="128">4 m</text><text x="356" y="38">6 m</text>
-<text x="590" y="290" fill="var(--brick)">rasante</text>
-<text x="28" y="290" fill="var(--brick)">rasante</text>
-<text x="572" y="122">sentinela</text>
+<text x="20" y="26" font-weight="600">Tomada F (frente para o fundo)</text>
+<text x="320" y="26" font-weight="600">Tomada P (frente para a porta)</text>
 </g>
-<text x="20" y="372" font-size="13" fill="var(--mute)">Fora de escala; colunas em posição aproximada. Pontos = grade de 1 m. Vermelho = só a face lateral aparece.</text>
+<g stroke="var(--ink)" stroke-width="2">
+<rect x="40" y="110" width="200" height="167" fill="var(--panel)"/>
+<rect x="360" y="110" width="200" height="167" fill="var(--panel)"/>
+</g>
+<g stroke="var(--brick)" stroke-width="4">
+<line x1="240" y1="180" x2="240" y2="206"/><line x1="227" y1="193" x2="253" y2="193"/>
+<line x1="360" y1="180" x2="360" y2="206"/><line x1="347" y1="193" x2="373" y2="193"/>
+</g>
+<circle cx="142" cy="193" r="8" fill="var(--ink)"/>
+<circle cx="458" cy="193" r="8" fill="var(--ink)"/>
+<g stroke="var(--mute)" stroke-dasharray="4 4"><line x1="142" y1="193" x2="240" y2="193"/><line x1="360" y1="193" x2="458" y2="193"/></g>
+<g fill="var(--ink)"><polygon points="250,140 272,150 250,160"/><polygon points="350,140 328,150 350,160"/></g>
+<g font-size="14" fill="var(--ink)">
+<text x="154" y="186">35,4</text><text x="402" y="186">35,4</text>
+<text x="100" y="222">C1 de cima</text><text x="420" y="222">C1 de cima</text>
+<text x="200" y="300">"+" no chão</text><text x="320" y="300">"+" no chão</text>
+<text x="60" y="94">porta ←</text><text x="168" y="94">→ fundo</text>
+<text x="380" y="94">porta ←</text><text x="488" y="94">→ fundo</text>
+<text x="20" y="324" font-size="13" fill="var(--mute)">Meio da frente no "+". O C1 fica 35,4 cm para trás: na F ele está do lado da porta, na P do lado do fundo.</text>
+</g>
 </svg>
-<p class="cap">Do T1 sai este desenho com as cores de verdade: em cada ponto, se o totem foi visto, a qualidade e o erro do centro.</p>
+<p class="cap">Vista de cima, fora de escala. As duas tomadas no mesmo "+" deixam o C1 em dois lugares a 70,8 cm um do outro, e mostram se virar o robô muda a qualidade (inclinação).</p>
 </div>
 <div>
 <h2>O que eu vi nas fotos</h2>
@@ -210,14 +224,35 @@ code{overflow-wrap:anywhere}
 
 <script>
 {
-const g=document.getElementById('pts');
+const s=document.getElementById('planta');
+const L=12.13,W=5.94,TX=5.99,M=40,K=(700-2*M)/L,H=W*K,Y0=30;
+const X=x=>M+x*K,Y=y=>Y0+H-y*K;
 let h='';
-for(let i=0;i<14;i++){for(let j=0;j<6;j++){
-const x=43+i*47,y=273-j*47;
-if(x>240&&x<460&&y>260)continue;
-const ang=Math.atan2(Math.abs(x-350),320-y)*180/Math.PI;
-h+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+(ang>67.5?'var(--brick)':'var(--ink)')+'"/>';
-}}
-g.innerHTML=h;
+h+=`<defs><clipPath id="cl"><rect x="${X(0)}" y="${Y(W)}" width="${L*K}" height="${H}"/></clipPath></defs>`;
+h+=`<g clip-path="url(#cl)">`;
+h+=`<path d="M${X(TX)},${Y(0)} L${X(TX+W/Math.tan(22.5*Math.PI/180))},${Y(W)} L${X(L+1)},${Y(W)} L${X(L+1)},${Y(0)}Z" fill="color-mix(in srgb,var(--brick) 12%,transparent)"/>`;
+h+=`<path d="M${X(TX)},${Y(0)} L${X(TX-W/Math.tan(22.5*Math.PI/180))},${Y(W)} L${X(-1)},${Y(W)} L${X(-1)},${Y(0)}Z" fill="color-mix(in srgb,var(--brick) 12%,transparent)"/>`;
+for(const r of [2,4,6])h+=`<circle cx="${X(TX)}" cy="${Y(0)}" r="${r*K}" fill="none" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+h+=`</g>`;
+h+=`<rect x="${X(0)}" y="${Y(W)}" width="${L*K}" height="${H}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+for(let x=1;x<=11;x++)h+=`<text x="${X(x)}" y="${Y(0)+20}" font-size="13" text-anchor="middle" fill="var(--mute)">${x}</text>`;
+for(let y=1;y<=5;y++)h+=`<text x="${X(0)-8}" y="${Y(y)+5}" font-size="13" text-anchor="end" fill="var(--mute)">${y}</text>`;
+for(let x=1;x<=11;x++)for(let y=1;y<=5;y++){
+const dx=x-TX,ang=Math.atan2(Math.abs(dx),y)*180/Math.PI;
+const c=ang>67.5?'var(--brick)':'var(--ink)';
+h+=`<line x1="${X(x)-5}" y1="${Y(y)}" x2="${X(x)+5}" y2="${Y(y)}" stroke="${c}" stroke-width="2"/><line x1="${X(x)}" y1="${Y(y)-5}" x2="${X(x)}" y2="${Y(y)+5}" stroke="${c}" stroke-width="2"/>`;
+h+=`<text x="${X(x)+4}" y="${Y(y)-6}" font-size="11" fill="${c}">${x}-${y}</text>`;
+}
+const tw=0.24*K,td=0.34*K;
+h+=`<polygon points="${X(TX)-tw},${Y(0)} ${X(TX)-tw},${Y(0)-0.2*K} ${X(TX)-0.1*K},${Y(0)-td} ${X(TX)+0.1*K},${Y(0)-td} ${X(TX)+tw},${Y(0)-0.2*K} ${X(TX)+tw},${Y(0)}" fill="var(--tape)" stroke="var(--ink)"/>`;
+
+h+=`<g font-size="13" fill="var(--ink)">`;
+h+=`<text x="${X(0)+6}" y="${Y(W)+75}">parede da porta</text>`;
+h+=`<text x="${X(TX)}" y="${Y(0)+36}" text-anchor="middle">totem (5,99 m)</text>`;
+h+=`<text x="${X(L)-6}" y="${Y(W)+75}" text-anchor="end">fundo</text>`;
+h+=`<text x="${X(0)}" y="${Y(0)+36}">parede do totem →</text>`;
+h+=`<text x="${X(TX)+4*K+4}" y="${Y(0)-8}" fill="var(--mute)">4 m</text>`;
+h+=`</g>`;
+s.innerHTML=h;
 }
 </script>
