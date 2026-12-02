@@ -1,0 +1,223 @@
+<title>Testes do totem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: documento técnico para decidir se vale testar
+   IDEA folha de projeto de escritório de planejamento: planta da sala com totens, tabelas bem riscadas
+   PICTURE planta vista de cima: robô, totens, raios do C1 a 1,43 m, alguns bloqueados por pessoas
+   COLOUR pedra #e7e4df, preto, tijolo #c8371e, painéis brancos; noite #171513
+   TYPE Schibsted Grotesk 700 + 400
+   LAYOUT título e veredito em cima, planta larga embaixo; celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#57524b,#a9a299);--line:light-dark(#c9c4bc,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#1d6b3a,#5fc386);--tape:light-dark(#e8b400,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;max-width:70ch}
+.verdict{border-left:4px solid var(--brick);background:var(--panel);padding:14px 18px;margin:16px 0 0;max-width:80ch}
+.verdict b{color:var(--brick)}
+.top{display:grid;gap:28px}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.fig{background:var(--panel);border:1px solid var(--line);padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+.cols{display:grid;gap:22px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px;max-width:72ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.g{font-weight:600;white-space:nowrap}
+.alta{color:var(--brick)}
+.media{color:#b06a00}
+:root[data-theme=dark] .media{color:#f0a640}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .media{color:#f0a640}}
+.baixa{color:var(--ok)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.step .k{font-weight:700;font-size:20px;color:var(--brick);white-space:nowrap}
+.step p,.step ul{margin-bottom:6px}
+.crit{font-size:15px;background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;margin-top:6px}
+.small{font-size:14px;color:var(--mute)}
+.sep{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+</style>
+<style>
+.ask{background:var(--panel);border:2px solid var(--brick);padding:16px 20px;margin-top:18px}
+.ask ol{margin:0;padding-left:22px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border:1px solid var(--line);background:var(--panel);margin:0 6px 4px 0;white-space:nowrap}
+.tag.r{border-color:var(--brick);color:var(--brick)}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+code{overflow-wrap:anywhere}
+</style>
+
+<section class="band">
+<div class="wrap">
+<p class="small">Robôs sem Aurora · protótipo de parede · 02/12/2026</p>
+<h1>Testes do totem: o que ele aguenta antes de virar 10</h1>
+<p class="lead">O meio octógono (5 faces de 20 cm, faixa de 40 cm) está na parede da direita de quem entra, no meio da sala. A Fase 0 provou que o C1 marca a fita. Agora a pergunta é outra:</p>
+<div class="verdict"><b>Problema em 1 frase:</b> de qualquer ponto útil da sala, parado e andando, o robô acha o totem em quase todas as voltas, nunca o confunde com outra coisa e mede o <b>centro</b> dele (distância e direção) com erro pequeno e repetível?</div>
+
+<div class="ask">
+<h2 style="margin-bottom:8px">Agora: T0, preparar a régua</h2>
+<p><b>Decidido:</b> C1 nivelado; faixa de <b>1,29 a 1,69 m</b>; gravador no serviço OK (só no T5); ordem T0 → T1 → T2 hoje. O piso entra como variável: o script novo grava a <b>inclinação do BNO</b> em cada volta.</p>
+<p><b>Preciso de você, nesta ordem:</b></p>
+<ol>
+<li><b>Onde você nivelou o C1?</b> O robô volta a esse lugar na 1ª tomada: o BNO dali vira o "zero" do piso.</li>
+<li><b>Medidas com trena:</b> comprimento e largura da sala; distância do canto da porta (na parede do totem) até o <b>meio</b> do totem; distância da <b>frente do robô ao centro do C1 de cima</b>.</li>
+<li><b>Marcar a grade</b> de 1 m com fita crepe, nome = metros a partir do canto da porta: "5-3" = 5 m ao longo da parede do totem, 3 m para dentro. Pule onde há móvel.</li>
+<li>Para cada tomada o robô fica com o <b>meio da frente sobre a marca</b>; eu desconto a distância até o C1.</li>
+</ol>
+<p class="small">Quando o robô estiver no lugar do nivelamento, me avise: eu paro o serviço e ligo o script (bancada_totem.py, md5 1f5c1f6b…, já na Pi).</p>
+</div>
+<div class="cols" style="margin-top:18px">
+<div class="panel"><h3 style="margin-top:0">A faixa em relação ao C1</h3><p>O C1 está a 1,456 m: a faixa vai de <b>16,6 cm abaixo</b> a <b>23,4 cm acima</b> dele. Como o feixe sobe com a distância (0,7–1,7° ontem), estar mais para cima ajuda. Limite de subida: 2,2° a 6 m e <b>1,7° a 8 m</b>, justo o que medimos ontem. O alcance de 8 m depende do piso, e o T1 mede isso com o BNO.</p></div>
+<div class="panel"><h3 style="margin-top:0">Quantos pontos caem no totem</h3><p>O C1 dá ~380 pontos por volta (~1° entre eles). Nos 48 cm do totem caem ~7 pontos a 4 m e só <b>3 a 4 a 8 m</b> (testei o detector nas gravações de ontem). O centro preciso sai da média de várias voltas, e o T2 mostra quantas voltas são precisas.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap cols">
+<div class="fig">
+<svg viewBox="0 0 700 380" role="img" aria-label="Planta esquemática da sala vista de cima com o totem no meio da parede da direita, arcos de 2, 4 e 6 metros, a grade de pontos de 1 metro e a faixa rasante perto da parede">
+<defs>
+<clipPath id="sala"><rect x="20" y="20" width="660" height="300"/></clipPath>
+<pattern id="hh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line)" stroke-width="2"/></pattern>
+</defs>
+<g clip-path="url(#sala)">
+<path d="M350,320 L697,176 L697,320 Z" fill="color-mix(in srgb,var(--brick) 12%,transparent)"/>
+<path d="M350,320 L3,176 L3,320 Z" fill="color-mix(in srgb,var(--brick) 12%,transparent)"/>
+<g fill="none" stroke="var(--mute)" stroke-dasharray="5 5">
+<circle cx="350" cy="320" r="94"/><circle cx="350" cy="320" r="188"/><circle cx="350" cy="320" r="282"/><circle cx="350" cy="320" r="376"/>
+</g>
+<g id="pts"></g>
+</g>
+<rect x="20" y="20" width="660" height="300" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<rect x="250" y="296" width="200" height="24" fill="url(#hh)" stroke="var(--line)"/>
+<polygon points="338,320 338,311 343,305 357,305 362,311 362,320" fill="var(--tape)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="476" y="308" width="12" height="12" fill="#2b6fd6"/>
+<rect x="666" y="308" width="12" height="12" fill="#2b6fd6"/>
+<line x1="20" y1="110" x2="20" y2="170" stroke="var(--panel)" stroke-width="6"/>
+<circle cx="560" cy="132" r="7" fill="var(--ok)"/>
+<g font-size="14" fill="var(--ink)">
+<text x="28" y="146">porta</text>
+<text x="280" y="345">totem (meio octógono)</text>
+<text x="452" y="300">coluna azul</text>
+<text x="256" y="290">mesas</text>
+<text x="356" y="222">2 m</text><text x="356" y="128">4 m</text><text x="356" y="38">6 m</text>
+<text x="590" y="290" fill="var(--brick)">rasante</text>
+<text x="28" y="290" fill="var(--brick)">rasante</text>
+<text x="572" y="122">sentinela</text>
+</g>
+<text x="20" y="372" font-size="13" fill="var(--mute)">Fora de escala; colunas em posição aproximada. Pontos = grade de 1 m. Vermelho = só a face lateral aparece.</text>
+</svg>
+<p class="cap">Do T1 sai este desenho com as cores de verdade: em cada ponto, se o totem foi visto, a qualidade e o erro do centro.</p>
+</div>
+<div>
+<h2>O que eu vi nas fotos</h2>
+<ul>
+<li><b>Coluna de ferro azul perto do totem.</b> Uma quina desse tipo deu falso refletor ontem (44–48 a 1,27 m). Aqui ela vira teste natural: a regra tem de separar a coluna do totem.</li>
+<li><b>Mesas embaixo</b> do totem: ficam abaixo do C1 de cima (não tapam a faixa), mas o robô não chega a menos de ~0,8 m da frente. A menor distância testável sai daí.</li>
+<li><b>As faces laterais só aparecem rasante</b>, de pontos perto da mesma parede, onde há mesas, lixeiras e o armário. Lá o totem vira uma face só, de 20 cm.</li>
+<li><b>A grade de fita verde e amarela</b> no piso serve de régua para marcar pontos.</li>
+<li>Monitores, a parede de ferramentas de metal, a impressora branca e vidros são candidatos a falso refletor: entram no T3.</li>
+</ul>
+<h3>O que o totem pode entregar</h3>
+<p>Um totem dá <b>distância e direção</b> do seu centro. Com o rumo do BNO, isso já é uma pose inteira. A forma do meio octógono ainda diz <b>de que lado</b> o robô está. É isso que os testes medem.</p>
+</div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap">
+<h2>Os blocos de teste</h2>
+<p>Critérios escritos <b>antes</b> de medir. Uma mudança por vez. Nada no serviço muda até o T5, e só com o seu OK.</p>
+
+<div class="step"><div class="k">T0</div><div>
+<p><span class="tag">30 min</span><span class="tag">parado</span> <b>Preparar a régua.</b> Nivelar o C1 de cima e anotar quanto estava torto. Medir o totem: alturas e posição do centro (trena a duas paredes). Marcar a grade de 1 m com fita crepe numerada e medir cada marca a partir de um canto. Escolher o <b>ponto sentinela</b> (4 m, de frente).</p>
+<p class="crit">Sem o T0 nenhum número depois vale: o erro do centro é contra a trena.</p>
+</div></div>
+
+<div class="step"><div class="k">T1</div><div>
+<p><span class="tag">~1h30</span><span class="tag">parado</span> <b>Mapa de cobertura.</b> Toda a área livre, um ponto por metro (~40–50 pontos). Em cada ponto, 10 s de frente e 10 s de costas para o totem: se a qualidade muda só por virar o robô, é inclinação do C1, não o totem.</p>
+<ul><li>Mede: voltas com o totem visto, qualidade da fita × parede ao lado, quantos pontos caem no totem, distância e direção do centro × trena.</li></ul>
+<p class="crit">Passa se, até 8 m e fora da faixa rasante: visto em ≥ 95% das voltas, fita ≥ parede + 10 de qualidade, centro com erro ≤ 3 cm e ≤ 0,5°. A faixa rasante é medida, não reprovada.</p>
+</div></div>
+
+<div class="step"><div class="k">T2</div><div>
+<p><span class="tag">50 min</span><span class="tag">parado</span> <b>Repetível?</b> 5 pontos (2, 4, 6, 8 m e 1 rasante): tirar e recolocar o robô 5 vezes; uma gravação de 2 min (ruído) e uma de 30 min no sentinela (o C1 esquenta: a medida anda?).</p>
+<p><b>Altura do feixe no totem</b> (o piso na prática): a 4, 6 e 8 m, tapar com papelão a metade de cima da faixa e depois a de baixo. Se some com a de cima tapada, o feixe bate em cima. Com o BNO, isso separa piso de C1.</p>
+<p class="crit">Passa com desvio do centro ≤ 1 cm parado e deriva &lt; 1 cm em 30 min.</p>
+</div></div>
+
+<div class="step"><div class="k">T3</div><div>
+<p><span class="tag">40 min</span><span class="tag">parado</span> <b>Caça ao falso refletor.</b> Do T1 sai de graça a lista de toda mancha de qualidade alta fora do totem. Depois, provocados a 2 e 4 m: colete refletivo, celular, monitor, lata e garrafa de alumínio, vidro, coluna azul, parede de ferramentas, adesivos.</p>
+<p class="crit">Eu escrevo a regra (largura que bate com a distância + forma de meio octógono + lugar conhecido) e conto: 0 falsos aceitos, totem nunca recusado.</p>
+</div></div>
+
+<div class="step"><div class="k">T4</div><div>
+<p><span class="tag">30 min</span><span class="tag">parado</span> <b>Tapar e mexer.</b> A 4 m: pessoa a 1 m do totem, a 1 m do robô e passando; tapar 1, 2 e 3 faces com papelão; deslocar o totem 5 e 10 cm e girá-lo 5°.</p>
+<p class="crit">Pergunta: com parte tapada o centro continua certo, ou o robô percebe que ficou incerto? Um totem fora do lugar é notado?</p>
+</div></div>
+
+<div class="step"><div class="k">T5</div><div>
+<p><span class="tag r">precisa do OK 3</span><span class="tag">~1h30</span><span class="tag">andando</span> <b>Dinâmico.</b> 5× cada: retas indo e voltando do totem em 3 velocidades, passagem de lado (o ângulo varre de 0° a rasante), giro no lugar em 3 velocidades e o trajeto real P1 → P4 → P1. Referência: a pose do localizador atual (régua de ~5 cm) e paradas em marcas medidas.</p>
+<p class="crit">Passa com totem visto em ≥ 90% das voltas andando e centro ≤ 5 cm na velocidade de serviço. No giro, medir quanto a direção escorrega dentro de uma volta do C1 e se a velocidade do BNO corrige.</p>
+</div></div>
+
+<div class="step"><div class="k">T6</div><div>
+<p><span class="tag">40 min</span><span class="tag">parado</span> <b>Condições.</b> Porta aberta com sol, luzes apagadas, bandeja com peso (o robô inclina), e o <b>robô 1</b> nos mesmos 5 pontos do T2: cada C1 dá a mesma qualidade? Para 10 robôs isso decide se o limite tem de ser por robô.</p>
+</div></div>
+
+<div class="step"><div class="k">T7</div><div>
+<p><span class="tag">no PC</span> <b>Localizar só pelo totem.</b> Com os dados do T5, calcular a pose usando apenas o totem e o BNO e comparar com o localizador. É a primeira estimativa honesta do potencial, e diz quantos totens uma sala precisa.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band sep">
+<div class="wrap cols">
+<div>
+<h2>Como os dados ficam confiáveis</h2>
+<ul>
+<li><b>Sentinela:</b> no começo e no fim de cada bloco, 10 s no ponto sentinela. Se o número mudou, algo mexeu (robô, C1, totem) e o bloco é refeito.</li>
+<li><b>Rótulo padrão</b> em toda gravação (<code>T1_p23_frente</code>), com trena e foto do ponto. O arquivo guarda cada ponto cru com a qualidade.</li>
+<li><b>md5</b> do script na Pi anotado; serviço parado nos blocos parados e conferido ao religar.</li>
+<li>Análise só depois de cada bloco, com os critérios acima; nada ajustado no meio para "passar".</li>
+<li>Robô 2 sempre; robô 1 só no T6.</li>
+</ul>
+</div>
+<div>
+<h2>O que eu preparo antes (sem mexer no serviço)</h2>
+<ol>
+<li><b>Modo grade no script de bancada:</b> fica ligado, você só diz o número do ponto e eu troco o rótulo; a tela mostra ao vivo "totem: 4,02 m, 31°, q 48, 23 pontos".</li>
+<li><b>Analisador no PC:</b> acha o totem, encaixa o meio octógono nos pontos e devolve o centro e o lado; gera o mapa de cobertura e as tabelas nesta página.</li>
+<li><b>Gravador no serviço</b> (só no T5, com o seu OK): chave desligada por padrão, só grava a qualidade junto da pose.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<script>
+{
+const g=document.getElementById('pts');
+let h='';
+for(let i=0;i<14;i++){for(let j=0;j<6;j++){
+const x=43+i*47,y=273-j*47;
+if(x>240&&x<460&&y>260)continue;
+const ang=Math.atan2(Math.abs(x-350),320-y)*180/Math.PI;
+h+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+(ang>67.5?'var(--brick)':'var(--ink)')+'"/>';
+}}
+g.innerHTML=h;
+}
+</script>
