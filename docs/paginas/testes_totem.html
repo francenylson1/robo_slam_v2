@@ -68,6 +68,38 @@ code{overflow-wrap:anywhere}
 <div class="verdict"><b>Problema em 1 frase:</b> de qualquer ponto útil da sala, parado e andando, o robô acha o totem em quase todas as voltas, nunca o confunde com outra coisa e mede o <b>centro</b> dele (distância e direção) com erro pequeno e repetível?</div>
 
 <div class="ask">
+<h2 style="margin-bottom:8px">Andamento e chances só com os 2 C1 (02/12, 19h)</h2>
+
+<h3>Como vejo o andamento</h3>
+<ul>
+<li><b>O que andou bem:</b> numa tarde, o totem foi provado como sensor (T1: 43/44, centro a ~3 cm da trena, ruído 0,2 cm) e a rosa de rumos mostrou a causa dos sumiços. O protocolo (grade, rótulos, sentinela, BNO em cada volta) gera dados confiáveis, e o analisador já existe.</li>
+<li><b>O que travou:</b> metade da tarde foi na <b>altura do feixe</b>, e a fraqueza não é o totem, é a <b>mecânica</b>: o feixe saía ~2° torto mesmo com o corpo do C1 nivelado na bolha (do próprio C1 ou da base dele), o suporte cedia com a mão, e o rodízio ou o piso mudam o robô em ~1°. O fim do dia mostrou isso: ajustes seguidos no C1, sem uma base de ajuste fino, deixaram o estado incerto.</li>
+<li><b>Lição:</b> antes de mais testes longos, o C1 precisa de uma <b>base rígida com ajuste fino</b> e de uma calibração por robô (a rosa), feita uma vez e conferida. Isso vale para os 10 robôs e também ajuda o localizador atual, cujo mapa do C1 de cima depende da mesma inclinação.</li>
+<li><b>Ritmo:</b> faltam o T2 (meia sessão), o T3 e o T4 (1 sessão), o T5 andando (1 sessão, com o gravador no serviço) e o programa da pose pelos totens (2 a 3 sessões). Dá uma decisão firme sobre o totem em <b>~1 semana de bancada</b>.</li>
+</ul>
+
+<h3>Funciona só com os 2 C1?</h3>
+<p><b>O plano dos totens já é só com os 2 C1:</b> o totem usa o C1 de cima que o robô já tem, e não entra hardware novo além da base de ajuste. A pergunta, então, é onde os 2 C1 + totens + rodas + BNO bastam:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Lugar</th><th>Como está hoje (2 C1, sem totem)</th><th>Com totens</th><th>Minha avaliação</th></tr></thead>
+<tbody>
+<tr><td data-l="Lugar"><b>Sala ou lab calmo</b></td><td data-l="Hoje">Já funciona: régua 10/10 e 8/8, chegada à base a 4–6 cm.</td><td data-l="Com totens">Marcos fixos que não dependem de móvel; o robô sabe quando está perdido.</td><td data-l="Avaliação"><b class="baixa">Alta</b></td></tr>
+<tr><td data-l="Lugar"><b>Evento com movimento normal</b></td><td data-l="Hoje">Frágil: móvel mudado e gente na frente derrubam o encaixe no mapa; o C1 de baixo perde com cadeiras.</td><td data-l="Com totens">Com 2–3 totens visíveis a menos de 6 m, a pose fica ancorada; rodas + BNO cobrem segundos sem totem.</td><td data-l="Avaliação"><b class="media">Média a alta</b>, se T4 e T5 passarem</td></tr>
+<tr><td data-l="Lugar"><b>Evento lotado</b> (gente em volta o tempo todo)</td><td data-l="Hoje">Não funciona com confiança.</td><td data-l="Com totens">A faixa fica na altura do peito: muitos totens tapados ao mesmo tempo. Ajuda, mas não resolve sozinho.</td><td data-l="Avaliação"><b class="alta">Baixa a média</b></td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><b>Para o caso lotado sobram três caminhos</b>, a medir depois do T4: (1) uma segunda faixa a 22 cm para o C1 de baixo (pernas tapam menos que troncos); (2) o C1 de cima acima das cabeças (~1,9 m), o que muda a mecânica do robô; (3) o LiDAR 3D, que continua como alternativa. Câmera e marcadores no teto seguem fora, como decidido.</p>
+
+<h3>Condições para dar certo</h3>
+<ol>
+<li>Base rígida do C1 com ajuste fino, e a rosa de rumos na calibração de cada robô.</li>
+<li>Faixa de 40 cm (50 cm se quisermos 8 m), centrada um pouco acima do C1.</li>
+<li>Totens irregulares, com 2 ou mais visíveis a menos de 6 m de qualquer ponto de trabalho.</li>
+<li>O programa que junta totens + mapa do C1 + BNO (T7 / Fase 1).</li>
+<li>Passar no T4 (pessoas) e no T5 (andando). Esses dois decidem.</li>
+</ol>
+<p><b>Resumo:</b> estou mais confiante do que ontem no totem como marco. O risco migrou para a mecânica do C1, que tem solução conhecida e barata, e para as multidões, que só o T4 vai dimensionar.</p>
+</div>
+<div class="ask">
 <h2 style="margin-bottom:8px">Conclusão até aqui (02/12, fim da tarde)</h2>
 
 <h3>1. O protótipo funcionou bem?</h3>
