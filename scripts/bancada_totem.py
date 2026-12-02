@@ -98,18 +98,17 @@ class LeitorBNO:
 
 
 # ─── manchas de qualidade alta (só para a tela) ───
-def manchas(scan, dq=8, qmin=25):
-    """Grupos de pontos vizinhos com qualidade acima da vizinhança.
+def manchas(scan, folga=8):
+    """Grupos de pontos vizinhos com qualidade acima da de uma parede comum.
+    Parede (Fase 0, 01/12): q ≈ 40 − 3·d(m) (35 a 1,5 m … 16 a 8 m); a fita
+    fica 15–20 acima. Limite = parede + folga. (Comparar com os vizinhos
+    falhou de perto: no 4-1 P o totem ocupava 20 pontos e virou "fundo".)
     Devolve [(ang_med°, dist_min mm, largura cm, n, q_med)] da maior para a menor."""
     pts = sorted((a % 360.0, d, q) for q, a, d in scan if d > 0)
     n = len(pts)
     if n < 30:
         return []
-    qs = [p[2] for p in pts]
-    alto = []
-    for i, (a, d, q) in enumerate(pts):
-        viz = [qs[(i + k) % n] for k in range(-15, 16) if k]
-        alto.append(q >= qmin and q - statistics.median(viz) >= dq)
+    alto = [q >= 40 - 3 * d / 1000.0 + folga for a, d, q in pts]
     grupos, cur = [], []
     for i in range(n):
         if alto[i] and (not cur or abs(pts[i][1] - pts[cur[-1]][1]) < 150):
@@ -129,7 +128,8 @@ def manchas(scan, dq=8, qmin=25):
         out.append((round(statistics.fmean(pts[i][0] for i in g), 2),
                     min(pts[i][1] for i in g), round(larg, 1), len(g),
                     statistics.median(pts[i][2] for i in g)))
-    return sorted(out, key=lambda m: (-m[3], m[1]))
+    # primeiro as do tamanho de um totem (12–70 cm, a mais de 0,5 m), depois o resto
+    return sorted(out, key=lambda m: (not (12 <= m[2] <= 70 and m[1] >= 500), -m[3], m[1]))
 
 
 def ler_cmd(arq, mt_ant):
