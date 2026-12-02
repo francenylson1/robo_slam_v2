@@ -96,17 +96,42 @@ code{overflow-wrap:anywhere}
 </ol>
 </div>
 
-<div class="ask">
-<h2 style="margin-bottom:8px">Agora: rosa de rumos (T2a, ~25 min)</h2>
-<p><b>Pergunta:</b> para que lado e quanto o feixe do C1 está torto? É isso que limita o alcance (a 8 m a faixa só aguenta 1,7° de subida).</p>
-<ol>
-<li>Robô no <b>6-5</b> (5 m de frente para o totem). Ele vai girar no lugar, mais ou menos sobre o "+". O rumo exato eu tiro das paredes.</li>
-<li><b>8 direções</b>, de 45 em 45°: F, F + 45°, de costas para o totem, … (eu vou dizendo).</li>
-<li>Em cada direção, 3 tomadas de 10 s: <b>aberto</b> · <b>metade de cima da faixa tapada</b> (papelão das 4 fitas de cima) · <b>metade de baixo tapada</b>.</li>
-<li>Tapado em cima e o totem some = o feixe bate em cima. Assim sai a altura do feixe em cada direção, e daí a inclinação do C1 (lado e graus) para corrigir o calço.</li>
-</ol>
-<p class="small">Depois de corrigir o C1, refazemos o 10-3 F como prova. O T2 segue com a repetibilidade (5 pontos × 5 vezes) e os 30 min no sentinela.</p>
+<div class="ask" style="border-color:var(--ok)">
+<h2 style="margin-bottom:8px">Rosa de rumos feita: o feixe do C1 sobe ~2,3° para trás e à direita</h2>
+<div class="cols">
+<div class="fig">
+<svg id="rosa" viewBox="0 0 420 400" role="img" aria-label="Robô visto de cima com a frente para cima e as direções onde o totem foi medido: em cima da faixa, embaixo, ou o feixe passando por cima"></svg>
+<p class="cap">Robô visto de cima, frente para cima. Cada ponto é a direção em que o totem estava (a ~4,6 m). Seta = para onde o feixe mais sobe.</p>
 </div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th class="n">Totem a</th><th>Cima tapado</th><th>Baixo tapado</th><th>Feixe bate</th></tr></thead>
+<tbody>
+<tr><td class="n">22°</td><td>visto</td><td>some</td><td>embaixo</td></tr>
+<tr><td class="n">85°</td><td>some</td><td>visto</td><td>em cima</td></tr>
+<tr><td class="n">108°</td><td>some</td><td>visto</td><td>em cima</td></tr>
+<tr><td class="n">136°</td><td colspan="2">some até aberto</td><td class="alta">por cima da faixa</td></tr>
+<tr><td class="n">179°</td><td colspan="2">some até aberto</td><td class="alta">por cima da faixa</td></tr>
+<tr><td class="n">267°</td><td>visto</td><td>some</td><td>embaixo</td></tr>
+<tr><td class="n">311°</td><td>visto</td><td>some</td><td>embaixo (perto da borda)</td></tr>
+<tr><td class="n">356°</td><td>visto</td><td>some</td><td>embaixo</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><b>Conta com tudo junto</b> (os 9 rumos + as 44 tomadas do T1 + o 10-3 F): só uma faixa estreita de inclinações explica todos os vistos e sumidos sem nenhuma exceção:</p>
+<ul>
+<li><b>Inclinação do C1: 1,9 a 2,6°</b>, subindo para <b>145–155°</b> (atrás e à direita), descendo para a frente-esquerda.</li>
+<li><b>Mais uma subida igual em todas as direções: +0,6 a +1,3°.</b> Esta não sai com calço: é do próprio C1 (o feixe é um cone raso). Bate com o 0,7–1,7° da Fase 0.</li>
+</ul>
+</div>
+</div>
+<h3>O que fazer</h3>
+<ol>
+<li><b>Calço:</b> levantar o lado <b>frente-esquerda</b> do C1 (ou baixar o de trás-direita) em ~2,3°. Em milímetros = distância entre os parafusos do C1 × 0,04. Exemplo: 50 mm entre os parafusos dá um calço de <b>2 mm</b>. <b>Me diga a distância entre os parafusos e como o C1 está preso.</b></li>
+<li><b>Prova:</b> refazer o 10-3 F e uma rosa curta de 4 rumos (aberto, cima, baixo). Meta: o feixe bater no mesmo lugar em todas as direções.</li>
+<li><b>Para a frota:</b> o nível de bolha no corpo do C1 não garante o feixe nivelado (hoje ele estava "nivelado" e sobrava 2,3°). A rosa de rumos vira um passo da <b>calibração de cada robô</b>, com um totem.</li>
+<li><b>Para o desenho do totem:</b> com a subida de ~+1° que não sai, a faixa deve ficar um pouco acima do C1. A de hoje (−16,6 a +23,4 cm) já está assim: com o calço feito, o feixe fica entre +8 e +18 cm a 8 m, dentro da faixa. O piso (até ~1° entre pontos) ainda pode empurrar para fora a 8 m; o teste de alcance mede isso.</li>
+</ol>
+</div>
+
 
 <details class="panel" style="margin-top:18px"><summary><b>Como pôr o robô no "+" (usado no T1)</b></summary>
 <div>
@@ -365,6 +390,24 @@ for(let y=1;y<=5;y++)h+=`<text x="${X(0)-8}" y="${Y(y)+5}" font-size="13" text-a
 const tw=0.24*K,td=0.34*K;
 h+=`<polygon points="${X(TX)-tw},${Y(0)} ${X(TX)-tw},${Y(0)-0.2*K} ${X(TX)-0.1*K},${Y(0)-td} ${X(TX)+0.1*K},${Y(0)-td} ${X(TX)+tw},${Y(0)-0.2*K} ${X(TX)+tw},${Y(0)}" fill="var(--tape)" stroke="var(--ink)"/>`;
 h+=`<g font-size="13" fill="var(--ink)"><text x="${X(TX)}" y="${Y(0)+38}" text-anchor="middle">totem</text><text x="${X(0)}" y="${Y(0)+38}">parede do totem (porta no canto esquerdo)</text><text x="${X(L)-6}" y="${Y(W)+18}" text-anchor="end">fundo →</text><text x="${X(10)+20}" y="${Y(3)+28}" fill="var(--brick)">feixe por cima</text><text x="${X(TX)+2*K+4}" y="${Y(0)-6}" fill="var(--mute)">2 m</text><text x="${X(TX)+4*K+4}" y="${Y(0)-6}" fill="var(--mute)">4 m</text></g>`;
+s.innerHTML=h;
+}
+</script>
+<script>
+{
+const s=document.getElementById('rosa');
+const cx=210,cy=200,R=150;
+const P=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+const D=[[22,'L'],[85,'U'],[108.5,'U'],[136.5,'O'],[179,'O'],[267.5,'L'],[310.8,'L'],[356.4,'L']];
+const cor={L:'#2b6fd6',U:'var(--ok)',O:'var(--brick)'};
+let h=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)"/>`;
+h+=`<rect x="${cx-25}" y="${cy-30}" width="50" height="60" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><line x1="${cx-25}" y1="${cy-30}" x2="${cx+25}" y2="${cy-30}" stroke="var(--ink)" stroke-width="6"/>`;
+const [ax,ay]=P(150,R-30),[bx,by]=P(330,R-30);
+h+=`<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--brick)"/></marker></defs>`;
+h+=`<line x1="${bx}" y1="${by}" x2="${ax}" y2="${ay}" stroke="var(--brick)" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#m)"/>`;
+for(const [a,z] of D){const [x,y]=P(a,R);h+=`<circle cx="${x}" cy="${y}" r="9" fill="${cor[z]}" stroke="var(--panel)" stroke-width="2"/>`;const [tx,ty]=P(a,R+24);h+=`<text x="${tx}" y="${ty+5}" font-size="13" text-anchor="middle" fill="var(--ink)">${Math.round(a)}°</text>`;}
+h+=`<g font-size="13" fill="var(--ink)"><text x="${cx}" y="${cy-38}" text-anchor="middle">frente</text><text x="${ax+6}" y="${ay+18}" fill="var(--brick)">sobe ~2,3°</text><text x="${bx-70}" y="${by-8}" fill="var(--brick)">desce</text></g>`;
+h+=`<g font-size="13"><circle cx="20" cy="384" r="6" fill="var(--ok)"/><text x="30" y="388" fill="var(--ink)">em cima</text><circle cx="110" cy="384" r="6" fill="#2b6fd6"/><text x="120" y="388" fill="var(--ink)">embaixo</text><circle cx="200" cy="384" r="6" fill="var(--brick)"/><text x="210" y="388" fill="var(--ink)">por cima da faixa</text></g>`;
 s.innerHTML=h;
 }
 </script>

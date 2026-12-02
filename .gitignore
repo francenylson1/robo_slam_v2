@@ -21,3 +21,6 @@ data/navegacao/
 *.map
 .DS_Store
 .cursor/
+
+# gravações cruas dos testes do totem (dezenas de MB): ficam na Pi e no PC, fora do git
+data/testes_totem/2026*.jsonl
