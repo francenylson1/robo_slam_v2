@@ -68,6 +68,29 @@ code{overflow-wrap:anywhere}
 <div class="verdict"><b>Problema em 1 frase:</b> de qualquer ponto útil da sala, parado e andando, o robô acha o totem em quase todas as voltas, nunca o confunde com outra coisa e mede o <b>centro</b> dele (distância e direção) com erro pequeno e repetível?</div>
 
 <div class="ask">
+<h2 style="margin-bottom:8px">Sim, é possível: bolha primeiro, depois milímetros por parafuso</h2>
+<p>O nível de bolha vira o <b>ponto de partida</b> conhecido. A partir dele eu meço o feixe com o totem e devolvo <b>quantos milímetros subir ou descer em cada parafuso</b> do C1, num desenho como este.</p>
+
+<div class="cols">
+<div class="fig">
+<svg id="c1calco" viewBox="0 0 420 420" role="img" aria-label="C1 visto de cima com a frente do robô para cima, os quatro parafusos A, B, C e D nos cantos e a seta para onde o feixe sobe"></svg>
+<p class="cap">C1 visto de cima, frente do robô para cima. Exemplo com a medida desta manhã (feixe subindo 2,3° para trás-direita) e parafusos a 50 mm um do outro. Os números de verdade saem da medição nova.</p>
+</div>
+<div>
+<h3>Roteiro (~35 min)</h3>
+<ol>
+<li><b>Você:</b> suporte firme, C1 nivelado na bolha nos dois sentidos (frente-trás e lado-lado). Meça a <b>distância entre os parafusos</b> do C1 (A–B e A–D) e me diga se são 4 parafusos nos cantos como no desenho, ou outro arranjo. Uma foto de cima ajuda.</li>
+<li><b>Eu:</b> rosa de rumos no 6-5, com 8 direções e as tomadas aberto, cima tapado e baixo tapado. Daí saem a inclinação (graus) e o lado.</li>
+<li><b>Eu:</b> devolvo o desenho com os milímetros de cada parafuso. Só subir (calço) ou subir e descer, como for mais fácil para você.</li>
+<li><b>Você:</b> ajusta. <b>Prova:</b> 3-5 F e 10-3 F, que falharam cada um para um lado hoje, têm de mostrar o totem os dois. Mais uma rosa curta de 4 direções.</li>
+</ol>
+<h3>A conta</h3>
+<p>Ajuste de cada parafuso = − (distância do parafuso ao centro, na direção em que o feixe sobe) × tan(inclinação). Com 2,3°, cada 10 mm de distância valem 0,4 mm de calço.</p>
+<p class="small">Precisão esperada: a rosa acerta a inclinação em ±0,35°, que dá ±0,3 mm num C1 de 50 mm. Abaixo disso quem manda é o piso (~1°), e esse o BNO mede andando.</p>
+</div>
+</div>
+</div>
+<div class="ask">
 <h2 style="margin-bottom:8px">Andamento e chances só com os 2 C1 (02/12, 19h)</h2>
 
 <h3>Como vejo o andamento</h3>
@@ -494,5 +517,30 @@ for(const [a,z] of D){const [x,y]=P(a,R);h+=`<circle cx="${x}" cy="${y}" r="9" f
 h+=`<g font-size="13" fill="var(--ink)"><text x="${cx}" y="${cy-38}" text-anchor="middle">frente</text><text x="${ax+6}" y="${ay+18}" fill="var(--brick)">sobe ~2,3°</text><text x="${bx-70}" y="${by-8}" fill="var(--brick)">desce</text></g>`;
 h+=`<g font-size="13"><circle cx="20" cy="384" r="6" fill="var(--ok)"/><text x="30" y="388" fill="var(--ink)">em cima</text><circle cx="110" cy="384" r="6" fill="#2b6fd6"/><text x="120" y="388" fill="var(--ink)">embaixo</text><circle cx="200" cy="384" r="6" fill="var(--brick)"/><text x="210" y="388" fill="var(--ink)">por cima da faixa</text></g>`;
 s.innerHTML=h;
+}
+</script>
+<script>
+{
+const s=document.getElementById('c1calco');
+const A=2.3,F0=150,S=50;              // graus, direção de subida (horário a partir da frente), mm entre parafusos
+const t=Math.tan(A*Math.PI/180),u=[Math.cos(F0*Math.PI/180),-Math.sin(F0*Math.PI/180)];
+const P={A:[S/2,S/2],B:[S/2,-S/2],C:[-S/2,-S/2],D:[-S/2,S/2]};   // x frente, y esquerda
+const adj={};for(const k in P)adj[k]=-t*(P[k][0]*u[0]+P[k][1]*u[1]);
+const mn=Math.min(...Object.values(adj));
+const cx=210,cy=215,h=110;
+const scr=k=>[cx-P[k][1]/(S/2)*h,cy-P[k][0]/(S/2)*h];
+const f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',');
+let g=`<rect x="${cx-h-20}" y="${cy-h-20}" width="${2*h+40}" height="${2*h+40}" rx="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`;
+g+=`<circle cx="${cx}" cy="${cy}" r="46" fill="none" stroke="var(--line)" stroke-width="2"/><text x="${cx}" y="${cy+5}" font-size="14" text-anchor="middle" fill="var(--mute)">C1</text>`;
+g+=`<polygon points="${cx-14},${cy-h-34} ${cx+14},${cy-h-34} ${cx},${cy-h-54}" fill="var(--ink)"/><text x="${cx+20}" y="${cy-h-38}" font-size="14" fill="var(--ink)">frente do robô</text>`;
+const a=F0*Math.PI/180,ex=cx+Math.sin(a)*95,ey=cy-Math.cos(a)*95,bx=cx-Math.sin(a)*95,by=cy+Math.cos(a)*95;
+g+=`<defs><marker id="mc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--brick)"/></marker></defs>`;
+g+=`<line x1="${bx}" y1="${by}" x2="${ex}" y2="${ey}" stroke="var(--brick)" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#mc)"/><text x="${ex-60}" y="${ey+28}" font-size="13" fill="var(--brick)">feixe sobe 2,3°</text>`;
+for(const k in P){const [x,y]=scr(k);
+g+=`<circle cx="${x}" cy="${y}" r="13" fill="var(--tape)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" font-weight="700" text-anchor="middle" fill="#111">${k}</text>`;
+const lx=x+(x<cx?-8:8),anc=x<cx?'end':'start',ly=y+(y<cy?-22:30);
+g+=`<text x="${x}" y="${ly}" font-size="14" text-anchor="middle" fill="var(--ink)">${f(adj[k])} mm</text><text x="${x}" y="${ly+16}" font-size="12" text-anchor="middle" fill="var(--mute)">calço ${(adj[k]-mn).toFixed(1).replace('.',',')}</text>`;}
+g+=`<text x="10" y="410" font-size="12" fill="var(--mute)">± = subir/descer a partir da bolha · "calço" = só subindo (o mais baixo fica 0)</text>`;
+s.innerHTML=g;
 }
 </script>
