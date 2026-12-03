@@ -123,7 +123,37 @@ code{overflow-wrap:anywhere}
 <p class="small">A coluna azul, a parede de ferramentas, o armário e os robôs colados na parede eu já leio onde estão; não precisa trazer nada.</p>
 <p><b>Critério:</b> eu escrevo a regra (largura que bate com a distância + forma de meio octógono + lugar conhecido) e conto: 0 falsos aceitos, totem nunca recusado.</p>
 </div>
+<div class="ask" style="border-color:var(--ok)">
+<h2 style="margin-bottom:8px">T4 feito (03/12, 15:45): pessoas não enganam o totem</h2>
+<div class="scroll"><table>
+<thead><tr><th>Situação (robô no 6-4, totem a 3,6 m)</th><th class="n">Totem visto</th><th>O que aconteceu</th></tr></thead>
+<tbody>
+<tr><td>Aberto (referência)</td><td class="n">100%</td><td>centro a 4,3 cm da trena, ruído 0,3 cm</td></tr>
+<tr><td>Pessoa a 1 m do totem</td><td class="n">100%</td><td>centro igual</td></tr>
+<tr><td>Pessoa tapando o totem</td><td class="n">14%</td><td>some; quando aparece, o centro está certo</td></tr>
+<tr><td>Pessoa a 1 m do robô</td><td class="n">0%</td><td>some</td></tr>
+<tr><td>Pessoa passando</td><td class="n">93%</td><td>buracos de 0,2–0,4 s; centro igual</td></tr>
+<tr><td>Colete encostado ao lado / a 1 m</td><td class="n">100%</td><td>colete recusado; centro igual</td></tr>
+<tr><td>Face do meio tapada</td><td class="n">regra 0%</td><td>sobram 2 pontos: a regra recusa (lado seguro)</td></tr>
+<tr><td>2 faces tapadas</td><td class="n">0%</td><td>some</td></tr>
+<tr><td>Totem deslocado 5 / 10 cm</td><td class="n">100%</td><td>mediu <b>5,1 / 9,3 cm</b></td></tr>
+<tr><td>Totem girado 7,5° (ponta 6,3 cm fora)</td><td class="n">100%</td><td>mediu ~8°</td></tr>
+<tr><td>De volta à marca</td><td class="n">100%</td><td>volta em 0,1 cm</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px"><b>Resposta do T4:</b> nada gerou centro errado. Pessoas e colete só fazem o totem <b>sumir</b> enquanto tapam, e as rodas e o BNO cobrem esse tempo. Totem tapado em parte é <b>recusado</b>. Um totem fora do lugar é notado com 5 cm.</p>
+</div>
 <div class="ask" style="border-color:var(--warn,#c80)">
+<h2 style="margin-bottom:8px">T6 agora: condições e robô 1 (passo a passo)</h2>
+<p><b>Parte A, robô 2 no 6-4 F</b> (sem mexer no robô). 10 s por tomada:</p>
+<ol>
+<li><b>"pronto luz apagada"</b>: todas as luzes da sala apagadas.</li>
+<li><b>"pronto porta sol"</b>: luzes acesas, porta aberta com sol entrando, se houver sol agora.</li>
+<li><b>"pronto bandeja"</b>: peso na bandeja (o mais pesado que o robô leva em serviço; diga quantos kg).</li>
+</ol>
+<p><b>Parte B, robô 1:</b> os mesmos pontos do T2 (6-2, 6-4, 8-3, 3-5, 1-1, de frente, <b>1 vez cada</b>) e a base. Mostra se cada C1 marca a fita igual. Para 10 robôs, isso decide se o limite de qualidade tem de ser por robô.</p>
+<p class="small">Antes da parte B eu preciso saber: o robô 1 tem um C1 de cima, ou só o Aurora no alto? Se tiver C1, a que altura?</p>
+</div>
+<div class="ask">
 <h2 style="margin-bottom:8px">T4 às 13:30: tapar e mexer (passo a passo)</h2>
 <p><b>Robô no 6-4 F</b> (totem a ~3,7 m, quase de frente). Não mexer no robô durante o T4. 10 s por tomada; me avise com o nome entre aspas.</p>
 <ol>
