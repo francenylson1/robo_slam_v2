@@ -53,8 +53,11 @@ def tomadas(arquivos):
     out = OrderedDict()
     for arq in arquivos:
         ant_t, ant_r, cur = None, None, None
-        for linha in open(arq, encoding="utf-8"):
-            v = json.loads(linha)
+        for linha in open(arq, encoding="utf-8", errors="ignore"):
+            try:
+                v = json.loads(linha.strip().strip(chr(0)))
+            except ValueError:
+                continue                    # linha estragada (queda de energia)
             if v["rotulo"] != ant_r or ant_t is None or v["t"] - ant_t > GAP_TOMADA_S:
                 cur = []
                 out.pop(v["rotulo"], None)
@@ -67,9 +70,10 @@ def tomadas(arquivos):
 def pose_nominal(rot):
     """(x_c1, y_c1, rumo_rad) do C1 pela trena, ou None se não é ponto da grade."""
     try:
-        _, xy, lado = rot.split("_")
+        partes = rot.split("_")          # T1_<x>-<y>_<F|P>  ou  T2_<x>-<y>_F_vN
+        xy, lado = partes[1], partes[2]
         gx, gy = (float(s) for s in xy.split("-"))
-    except ValueError:
+    except (ValueError, IndexError):
         return None
     if lado == "F":
         return gx - FRENTE_C1, gy, 0.0
