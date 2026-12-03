@@ -53,3 +53,20 @@ em 1 ponto), ~20 min depois de mexer no C1 (D).
 2. Quem vai calibrar os 10 robôs: o senhor ou alunos? Isso muda o nível de explicação na tela.
 3. Um **totem de calibração** fixo na sala (o protótipo atual) basta, ou cada escola terá o seu?
 4. O que fazer quando um passo não passa: travar o robô (não sai em missão) ou só avisar?
+
+## Respostas do professor (03/12, fim do dia)
+
+1. **Onde roda:** "em qualquer lugar". → Página web servida pelo próprio robô (o painel já
+   existe): abre na tela do robô, no celular ou no PC da mesma rede, sem custo a mais. O
+   celular é o melhor para os passos em que a pessoa fica junto do robô.
+2. **Quem calibra:** o professor calibra ~2 robôs; os **8 restantes, os alunos**. → Textos
+   simples, foto em cada passo, critério automático (o aluno não interpreta número),
+   relatório final para o professor revisar.
+3. **Totens:** ele pensa em **pelo menos 4 totens** na sala de calibração. → Com 4 totens em
+   volta, o robô parado num ponto vê 4 direções de uma vez: a rosa sai de 1–2 tomadas, sem
+   girar o robô (hoje foram 24), e a prova em lados opostos fica automática. Os mesmos 4
+   servem para provar a pose só pelos totens (T7). Cuidados: disposição irregular (não
+   simétrica), 2–6 m dos pontos de calibração, fora do sol das janelas e longe de falsos
+   refletores (armário de ferramentas).
+4. Pendente: travar o robô ou só avisar quando um passo não passa (minha sugestão: travar as
+   missões até passar, com o professor podendo liberar).
