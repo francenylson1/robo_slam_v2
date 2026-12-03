@@ -68,5 +68,5 @@ em 1 ponto), ~20 min depois de mexer no C1 (D).
    servem para provar a pose só pelos totens (T7). Cuidados: disposição irregular (não
    simétrica), 2–6 m dos pontos de calibração, fora do sol das janelas e longe de falsos
    refletores (armário de ferramentas).
-4. Pendente: travar o robô ou só avisar quando um passo não passa (minha sugestão: travar as
-   missões até passar, com o professor podendo liberar).
+4. **Decidido:** quando um passo não passa, as **missões ficam travadas até passar**; o
+   professor pode liberar.
