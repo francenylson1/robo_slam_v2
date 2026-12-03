@@ -106,10 +106,12 @@ configuração de robô novo** (item 2 acima), pelo painel, gravando no
 | 14 | **Altura do C1 de cima e frente → C1** | 1,456 m e 35,4 cm no robô 2; a faixa dos totens e a conta da pose dependem disso | trena |
 | 15 | **Setor de sombra do C1 de cima** (`C1_TOPO_SOMBRA_DEG`) | fixo em (348, 20) no settings, mas o robô 2 não tem tubo na frente: descarta 32° à toa | uma volta parada: onde o próprio robô aparece |
 | 16 | **Zero de inclinação do BNO e apoio do rodízio** | 2 mm sob o rodízio = 0,9° = feixe 7 cm mais alto/baixo a 4,4 m; na base do robô 2: pitch −0,50°, roll +0,44° | tomada parada na base (grava o zero); conferir a inclinação F × P num ponto plano |
-| 17 | **Qualidade da fita no C1 de cima** (limiar) | fita 40–54, parede ≈ 40 − 3·d(m); cada unidade de C1 pode marcar diferente | 10 s diante de um totem a 2 m e a 5 m |
+| 17 | **Qualidade da fita no C1 de cima** (limiar) | fita 40–54, parede ≈ 40 − 3·d(m); cada unidade de C1 pode marcar diferente | 10 s diante de um totem a 2 m e a 5 m; o sol na lateral do robô tira ~7 de qualidade (03/12): conferir com e sem sol |
+| 18 | **Faixa dos totens da frota: 50–60 cm** (decisão de 03/12) | com 40 cm a folga a 8 m é −1,2° / +1,7° e o feixe já sobe ~1° (cone do C1): sobra ~0,5° para o C1 torto + piso. Com **50 cm (1,25–1,75 m)** a folga vai a −1,5° / +2,1°; com **60 cm (1,22–1,82 m)** a −1,7° / +2,6° | a rosa do item 13 aceita o C1 até **~1° (faixa de 50)** ou **~1,5° (faixa de 60)**, em vez de ~0,5°: na maioria dos robôs basta bolha + prova em 2 pontos, sem mexer nos parafusos. O protótipo de 40 cm fica como está: **nada precisa ser refeito** (os testes valem; a faixa maior só dá folga) |
 
 A ordem acima é a da bancada: cada passo usa o resultado do anterior. Os itens
-12 a 17 entraram em 02/12/2026, nos testes do totem (`docs/SESSAO_2026-12-02.md`).
+12 a 17 entraram em 02/12/2026, nos testes do totem (`docs/SESSAO_2026-12-02.md`); o 18 em
+03/12/2026 (`docs/SESSAO_2026-12-03.md`).
 
 **Antes da calibração: preparar o cartão SD (decidido em 19/11).** Hoje isso é
 manual. No robô 2 (17/11) foi feito por SSH:
