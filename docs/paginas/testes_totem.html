@@ -90,6 +90,29 @@ code{overflow-wrap:anywhere}
 </div>
 </div>
 </div>
+<div class="ask" style="border-color:var(--ok)">
+<h2 style="margin-bottom:8px">Minha opinião sobre 03/12 e quando voltar às missões</h2>
+<h3>O que o dia provou</h3>
+<ul>
+<li><b>O totem é um sensor confiável parado.</b> Repetível (1–3 cm entre recolocações), não deriva (30 min, &lt; 0,1 cm), nota um totem fora do lugar com 5 cm e com o giro.</li>
+<li><b>Ele não mente.</b> No T3 e no T4, nada gerou um centro errado: celular, alumínio, monitor e vidro são recusados pela forma; pessoas e colete só fazem o totem <b>sumir</b> enquanto tapam; tapado em parte, ele é recusado. Para localizar, é a propriedade mais importante.</li>
+<li><b>A mecânica do C1 virou rotina de calibração.</b> Com parafusos, o robô 2 ficou com ~0,6° sem ajuste; o robô 1 precisou só da bolha. Os dois C1 marcam a fita igual (0–3 de diferença): um limite de qualidade serve para a frota. E a faixa de 50–60 cm da frota dá folga para isso não ser crítico.</li>
+<li><b>O que ainda pesa:</b> o <b>sol</b> (−7 de qualidade; a 8 m pode cair abaixo do piso), as <b>pessoas na linha</b> (o feixe passa na altura do ombro, então a defesa é ter 2–3 totens visíveis), a <b>sombra do Aurora</b> no robô 1 (~26° à frente) e as <b>quedas de energia da Pi do robô 2</b> (2 em 2 dias).</li>
+<li><b>O que ainda não sabemos:</b> o totem <b>com o robô andando</b> (T5) e a <b>pose só pelos totens</b> (T7). São esses dois que decidem se o totem entra na localização.</li>
+</ul>
+<p><b>Resumo:</b> foi o dia mais produtivo dos testes. Fechamos T2, T3, T4 e T6, corrigimos uma conclusão errada no mesmo dia, e o risco migrou da mecânica para o dinâmico. Estou mais confiante no totem do que ontem.</p>
+
+<h3>Quando mandar fazer missões</h3>
+<p>São duas perguntas diferentes:</p>
+<ol>
+<li><b>Missões com o localizador de hoje (mapa dos C1 + fita da base): já na próxima sessão</b>, depois de uma conferência rápida em cada robô. O C1 de cima dos dois mudou de fixação ou de nível desde que os mapas foram feitos (robô 2: velcro → parafusos; robô 1: nivelado hoje). Paredes são verticais, então o mapa deve continuar valendo, mas eu não mando missão sem provar:
+ <ul><li><b>~30 min por robô:</b> o Nível 0 (robô parado em 4–5 marcas, pose do localizador contra a trena) e uma ida e volta P1 → base.</li>
+ <li>Se passar, missões normais. Se não passar, refazer o mapa do C1 de cima com uma passada (~1 h).</li>
+ <li>Antes disso, a <b>energia da Pi do robô 2</b>: com 2 quedas em 2 dias, uma missão pode parar no meio.</li></ul></li>
+<li><b>Missões usando o totem: ~1 semana de bancada.</b> Faltam o T5 (andando, ~1 sessão, com o gravador de qualidade dentro do serviço), o programa da pose pelos totens (T7, 2–3 sessões) e a regra completa (forma + lugar + sol). O totem entra primeiro em <b>modo sombra</b> (calcula ao lado, sem comandar) e só depois ajuda a localizar.</li>
+</ol>
+<p><b>Minha sugestão para a próxima sessão:</b> 1) conferir a energia do robô 2; 2) Nível 0 + ida e volta nos dois robôs → liberar missões; 3) o resto do dia no T5.</p>
+</div>
 <div class="ask" style="border-color:var(--warn,#c80)">
 <h2 style="margin-bottom:8px">03/12: roteiro de hoje (até 19:00, almoço 12:30–13:30)</h2>
 <div class="scroll"><table>
