@@ -90,6 +90,21 @@ code{overflow-wrap:anywhere}
 </div>
 </div>
 </div>
+<div class="ask" style="border-color:var(--warn,#c80)">
+<h2 style="margin-bottom:8px">Proposta: o calibrador de robô novo (para discutir)</h2>
+<p><b>Ideia:</b> um <b>roteiro guiado no painel do robô</b> que leva quem monta o robô pelos <b>22 itens</b> do PRD §0, na ordem da bancada. Em cada passo ele <b>mede sozinho</b>, <b>diz se passou</b>, grava o valor do robô (no <code>/etc/frota.conf</code> e num histórico com data) e só então libera o passo seguinte. No fim, sai um relatório e o robô é liberado para missões.</p>
+<div class="scroll"><table>
+<thead><tr><th>Etapa</th><th>A pessoa faz</th><th>O calibrador faz</th></tr></thead>
+<tbody>
+<tr><td><b>A. Mecânica e elétrica</b></td><td>checklist com fotos: rodízio, rodas, C1 em parafusos, conector da Pi</td><td>mostra o totem ao vivo enquanto se empurra o C1; lê a bateria sob carga; vê no registro se a Pi caiu por energia</td></tr>
+<tr><td><b>B. Sensores</b></td><td>levanta o robô, gira as rodas e o robô à mão</td><td>confere roda e Hall de cada lado, sinal do BNO, fator da bateria</td></tr>
+<tr><td><b>C. Geometria</b></td><td>trena: largura, comprimento, altura do C1, frente → C1</td><td>acha a sombra do próprio robô (como a do Aurora no robô 1) e grava</td></tr>
+<tr><td><b>D. Feixe e fita</b> (com 1 totem)</td><td>nivela o C1 na bolha; põe o robô na base e em 2 pontos; tapa metade da faixa quando pedido</td><td>zero do BNO; prova em 2 pontos; se falhar, rosa e <b>milímetros por parafuso</b>; limiar da fita; lista os falsos refletores fixos da sala</td></tr>
+<tr><td><b>E. Movimento e prova final</b></td><td>põe o robô na trena e nas marcas</td><td>roda, força × velocidade, reto, giro, vigias; no fim, <b>Nível 0</b> e ida e volta</td></tr>
+</tbody></table></div>
+<p>Tempo por robô: ~2 h na primeira vez; ~10 min por dia (zero do BNO + 1 ponto); ~20 min depois de mexer no C1. Detalhes em <code>docs/CALIBRADOR.md</code>.</p>
+<p><b>Perguntas para o senhor:</b> (1) roda na tela do robô ou num celular/PC? (2) quem vai calibrar os 10 robôs: o senhor ou alunos? (3) um totem de calibração fixo na sala basta? (4) quando um passo não passa: travar o robô ou só avisar?</p>
+</div>
 <div class="ask" style="border-color:var(--ok)">
 <h2 style="margin-bottom:8px">Minha opinião sobre 03/12 e quando voltar às missões</h2>
 <h3>O que o dia provou</h3>
