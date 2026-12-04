@@ -439,12 +439,26 @@ BATTERY_READ_INTERVAL_S = 5.0
 # FROTA_BATTERY_CAL_FACTOR. Padrão = robô 1 (25/09/2026: multímetro 39,8 V ÷
 # ADS 39,09 V). Robô 2 (17/11/2026): 37,8 V ÷ 34,20 V → 1,105 (1º ponto).
 BATTERY_CAL_FACTOR     = float(os.environ.get("FROTA_BATTERY_CAL_FACTOR", "1.018") or 1.018)
-# Níveis iniciais para o pack 10S (3,3 V e 3,2 V por célula) — confirmar com o
-# professor. "baixa" só avisa; "critica" recusa e cancela missão autônoma.
-BATTERY_LOW_V          = 33.0
-BATTERY_CRITICAL_V     = 32.0
+# Níveis do ALARME DE BATERIA (aprovados pelo professor em 04/12/2026,
+# PROVISÓRIOS até a curva de descarga gravada em data/bateria/ dizer os
+# números medidos). Pack 10S: cheio ~41–42 V; o motor já perde força ~36,8 V.
+#   "baixa"    (< 36,0 V): fala a cada VOZ_COOLDOWN_S["bateria"], RECUSA missão
+#                          nova; a que está andando termina.
+#   "critica"  (< 34,5 V): cancela a missão e para; fala.
+#   "desligar" (< 33,0 V): fala, espera BATTERY_SHUTDOWN_WAIT_S (dá tempo de
+#                          ligar o carregador) e desliga a Pi com segurança.
+# Antes (24/09) eram 33/32 V, chutes nunca confirmados — e a fala dependia da
+# tela do rosto: em 02–03/12 a Pi do robô 2 caiu duas vezes sem aviso.
+BATTERY_LOW_V          = 36.0
+BATTERY_CRITICAL_V     = 34.5
+BATTERY_SHUTDOWN_V     = 33.0
+BATTERY_SHUTDOWN_WAIT_S = 60.0
 BATTERY_HYSTERESIS_V   = 0.5     # para voltar a um nível melhor, subir 0,5 V além do limite
-BATTERY_CONFIRM_READS  = 3       # leituras seguidas para mudar de nível (15 s a 5 s/leitura)
+BATTERY_CONFIRM_READS  = 12      # leituras seguidas para mudar de nível (60 s a 5 s/leitura):
+                                 # a arrancada derruba a tensão por segundos e não é bateria baixa
+# Curva de descarga: a tensão é gravada a cada BATTERY_LOG_S em
+# data/bateria/AAAA-MM-DD.csv (média/mín/máx do minuto e o nível).
+BATTERY_LOG_S          = 60.0
 BATTERY_STALE_S        = 30.0    # sem leitura boa por 30 s → nível "desconhecida"
 # Fora desta faixa a leitura é descartada: A0 solto lê ~0 V, divisor invertido
 # lê acima do fundo de escala. Nenhum dos dois é a bateria.
@@ -482,6 +496,7 @@ DATA_DIR         = os.path.join(os.path.dirname(__file__), '..', 'data')
 # sensors/scan_recorder.py. Só roda em modo REAL.
 SCAN_RECORD_ENABLED  = True
 SCAN_RECORD_DIR      = os.path.join(DATA_DIR, 'varreduras')
+BATTERY_LOG_DIR      = os.path.join(DATA_DIR, 'bateria')   # curva de descarga (04/12/2026), fora do git
 SCAN_RECORD_PERIOD_S = float(os.environ.get("FROTA_SCAN_PERIOD_S", "") or 1.0)
 # 1 varredura por segundo (~5 KB cada, ~18 MB/h — medido). 17/11/2026: por robô
 # (FROTA_SCAN_PERIOD_S=0.1 grava todas as voltas do C1, ~180 MB/h — só para testes
@@ -1097,6 +1112,7 @@ VOZ_COOLDOWN_S = {
     "licenca":  8.0,
     "cego":    30.0,
     "bateria": 180.0,
+    "bateria_critica": 180.0,
     "estop":   20.0,
     # As falas da missão são por ACONTECIMENTO (uma por evento), não por
     # estado: o rosto as toca quando o número do evento muda, sem espera.
@@ -1144,6 +1160,15 @@ VOZ_FRASES = {
         "Minha bateria está acabando.",
         "Estou ficando sem energia.",
         "Preciso de uma recarga.",
+    ],
+    # Alarme de bateria (04/12/2026): quem toca é o SERVIÇO
+    # (core/voz_servico.py), não o rosto — fala mesmo com a tela desligada.
+    "bateria_critica": [
+        "Minha bateria está muito fraca. Vou parar aqui.",
+        "Bateria muito fraca. Preciso carregar agora.",
+    ],
+    "bateria_desligar": [
+        "Minha bateria acabou. Vou desligar em um minuto.",
     ],
     "estop": [
         "Parada geral.",

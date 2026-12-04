@@ -15,6 +15,7 @@ venv/
 data/pois.json
 data/map.json
 data/varreduras/
+data/bateria/
 data/aurora/
 data/navegacao/
 *.bag
@@ -24,3 +25,8 @@ data/navegacao/
 
 # gravações cruas dos testes do totem (dezenas de MB): ficam na Pi e no PC, fora do git
 data/testes_totem/2026*.jsonl
+# gravações cruas da bancada da fita (02–03/12, ~370 MB): ficam no PC, fora do git (os resumos entram)
+data/bancada_fita/2026*.jsonl
+data/bancada_fita/robo1/
+# saída de profiler
+p.out

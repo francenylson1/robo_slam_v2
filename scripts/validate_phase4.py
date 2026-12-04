@@ -1759,6 +1759,24 @@ def test_missao():
         battery={"missao_permitida": False, "nivel": "critica"}))
     check("Bateria sem permissão no meio → cancela",
           not m_.resultado["ok"] and "bateria" in m_.resultado["texto"])
+    # 04/12/2026: na "baixa" a missão nova é recusada, mas a que anda termina.
+    m_, r_, parado = cenario("frente", lambda m, r, s: s.update(
+        battery={"missao_permitida": False, "missao_continua": True, "nivel": "baixa"}))
+    check("Bateria 'baixa' no meio → a missão segue até o fim",
+          m_.resultado and m_.resultado["ok"], m_.resultado and m_.resultado["texto"])
+    m_, r_, parado = cenario("frente", lambda m, r, s: s.update(
+        battery={"missao_permitida": False, "missao_continua": False, "nivel": "critica"}))
+    check("Bateria 'critica' no meio → cancela",
+          not m_.resultado["ok"] and "bateria" in m_.resultado["texto"])
+    m_, r_, c_, st_, n_, t_ = montar_missao(x0=3.0, y0=3.5, areas=[mesa], pois=pois)   # longe da base (2,0; 3,5)
+    st_["battery"] = {"missao_permitida": False, "missao_continua": True, "nivel": "baixa"}
+    ok_n, msg_n = ir(m_, "frente")
+    ok_b, msg_b = ir(m_, "base")
+    check("Bateria 'baixa' → recusa missão nova, mas aceita a volta à base",
+          not ok_n and "bateria" in msg_n and ok_b, f"{msg_n} | {msg_b}")
+    st_["battery"] = {"missao_permitida": False, "missao_continua": False, "nivel": "critica"}
+    ok_c, msg_c = ir(m_, "base")
+    check("Bateria 'critica' → recusa até a volta à base", not ok_c and "bateria" in msg_c, msg_c)
     m_, r_, parado = cenario("frente", lambda m, r, s: m.cancelar("PARAR", operador=True))
     check("PARAR → cancela, calado (quem parou sabe)", not m_.resultado["ok"]
           and "PARAR" in m_.resultado["texto"] and m_.fala["grupo"] == "missao_inicio" and parado)

@@ -4,11 +4,16 @@ Leitura da tensão da bateria via ADS1115 (canal A0) e divisor resistivo.
 Divisor: R1=100kΩ + R2=6.8kΩ → Vout_max=2.67V para Vbat=42V.
 Atualiza a cada BATTERY_READ_INTERVAL_S segundos em thread dedicada.
 
-NÍVEIS (24/09/2026): a Fase 4 só roda autônomo com a bateria medida. O monitor
-classifica a tensão em "ok", "baixa", "critica" ou "desconhecida":
-  - "baixa" só avisa; "critica" e "desconhecida" negam missão autônoma
-    (missao_permitida = False). Sem leitura não há autonomia: fail-closed para
-    a missão, fail-soft para o resto (o joystick não depende disto);
+NÍVEIS (24/09/2026; alarme de 04/12/2026): a Fase 4 só roda autônomo com a
+bateria medida. O monitor classifica a tensão em "ok", "baixa", "critica",
+"desligar" ou "desconhecida":
+  - missão NOVA só com "ok" (missao_permitida); a que já está andando segue
+    com "ok" ou "baixa" (missao_continua) e é cancelada a partir de "critica".
+    Sem leitura não há autonomia: fail-closed para a missão, fail-soft para o
+    resto (o joystick não depende disto);
+  - quem fala e quem desliga a Pi é o core/alarme_bateria.py, olhando o nível;
+  - entrar em "desligar" exige a confirmação SEMPRE, mesmo logo depois do boot
+    (uma leitura ruim na partida não pode desligar o robô);
   - mudar entre níveis conhecidos exige BATTERY_CONFIRM_READS leituras seguidas
     (a tensão cede sob carga do motor e volta), e voltar a um nível melhor
     exige BATTERY_HYSTERESIS_V além do limite;
@@ -17,6 +22,7 @@ classifica a tensão em "ok", "baixa", "critica" ou "desconhecida":
     BATTERY_STALE_S o nível vira "desconhecida".
 """
 
+import os
 import time
 import threading
 import logging
@@ -29,8 +35,8 @@ from config.settings import (
     BATTERY_R1_OHM, BATTERY_R2_OHM,
     BATTERY_MAX_V, BATTERY_MIN_V,
     BATTERY_READ_INTERVAL_S, BATTERY_CAL_FACTOR,
-    BATTERY_LOW_V, BATTERY_CRITICAL_V, BATTERY_HYSTERESIS_V,
-    BATTERY_CONFIRM_READS, BATTERY_STALE_S,
+    BATTERY_LOW_V, BATTERY_CRITICAL_V, BATTERY_SHUTDOWN_V, BATTERY_HYSTERESIS_V,
+    BATTERY_CONFIRM_READS, BATTERY_STALE_S, BATTERY_LOG_S,
     BATTERY_VALID_MIN_V, BATTERY_VALID_MAX_V,
 )
 
@@ -66,7 +72,7 @@ class BatteryMonitor:
     # (a 5s por leitura, ~1 linha a cada 5 minutos), mais a recuperação.
     _ERR_REPEAT = 60
 
-    def __init__(self):
+    def __init__(self, pasta_log: str | None = None):
         self.voltage_v   = 0.0
         self.percent     = 0.0
         self._running    = False
@@ -79,6 +85,11 @@ class BatteryMonitor:
         self._candidato    = None   # nível que está sendo confirmado
         self._confirmacoes = 0
         self._last_ok_ts   = None   # time.monotonic() da última leitura válida
+        # Curva de descarga (04/12/2026): uma linha por BATTERY_LOG_S com a
+        # média/mín/máx das leituras boas do intervalo. None = não grava.
+        self.pasta_log     = pasta_log
+        self._amostras     = []
+        self._log_t0       = None
 
         if SMBUS_OK and GPIO_AVAILABLE:
             try:
@@ -118,6 +129,7 @@ class BatteryMonitor:
             self.voltage_v = vbat
             self.percent   = self._voltage_to_percent(vbat)
             self._registrar_leitura(vbat, agora)
+            self._amostras.append(vbat)
             if self._err_streak:
                 log.info(f"[BatteryMonitor] Leitura restabelecida após "
                          f"{self._err_streak} falha(s).")
@@ -129,27 +141,62 @@ class BatteryMonitor:
             self._err_streak += 1
             if self._err_streak == 1 or self._err_streak % self._ERR_REPEAT == 0:
                 log.warning(f"[BatteryMonitor] Erro de leitura ({self._err_streak}x): {e}")
+        self._gravar_curva(agora)
         return self.get_status(agora)
+
+    def _gravar_curva(self, agora: float, quando: float | None = None):
+        """Fecha o intervalo de BATTERY_LOG_S: uma linha no CSV do dia.
+        Nunca derruba a leitura: falha de disco só vai para o log."""
+        if self.pasta_log is None:
+            return
+        if self._log_t0 is None:
+            self._log_t0 = agora
+            return
+        if agora - self._log_t0 < BATTERY_LOG_S:
+            return
+        self._log_t0 = agora
+        amostras, self._amostras = self._amostras, []
+        quando = time.time() if quando is None else quando
+        lt = time.localtime(quando)
+        try:
+            os.makedirs(self.pasta_log, exist_ok=True)
+            arq = os.path.join(self.pasta_log, time.strftime("%Y-%m-%d", lt) + ".csv")
+            novo = not os.path.exists(arq)
+            with open(arq, "a", encoding="utf-8") as f:
+                if novo:
+                    f.write("hora,v_media,v_min,v_max,leituras,nivel\n")
+                if amostras:
+                    f.write(f"{time.strftime('%H:%M:%S', lt)},"
+                            f"{sum(amostras) / len(amostras):.2f},{min(amostras):.2f},"
+                            f"{max(amostras):.2f},{len(amostras)},{self.nivel(agora)}\n")
+                else:
+                    f.write(f"{time.strftime('%H:%M:%S', lt)},,,,0,{self.nivel(agora)}\n")
+        except OSError as e:
+            log.warning(f"[BatteryMonitor] Não gravou a curva de descarga: {e}")
 
     # ─────────────────────────────────────────
     # NÍVEL DA BATERIA (24/09/2026)
     # ─────────────────────────────────────────
+    _ORDEM = ("ok", "baixa", "critica", "desligar")
+
     def _classificar(self, vbat: float) -> str:
-        """Nível da tensão, com histerese a favor do nível atual."""
+        """Nível da tensão, com histerese a favor do nível atual: para sair de
+        um nível para um MELHOR, a tensão tem de passar o limite + histerese."""
         h = BATTERY_HYSTERESIS_V
-        lim_crit  = BATTERY_CRITICAL_V + (h if self._nivel == "critica" else 0.0)
-        lim_baixa = BATTERY_LOW_V + (h if self._nivel in ("baixa", "critica") else 0.0)
-        if vbat < lim_crit:
-            return "critica"
-        if vbat < lim_baixa:
-            return "baixa"
+        pior = self._ORDEM.index(self._nivel) if self._nivel in self._ORDEM else 0
+        limites = (("desligar", BATTERY_SHUTDOWN_V, 3),
+                   ("critica",  BATTERY_CRITICAL_V, 2),
+                   ("baixa",    BATTERY_LOW_V,      1))
+        for nome, lim, idx in limites:
+            if vbat < lim + (h if pior >= idx else 0.0):
+                return nome
         return "ok"
 
     def _registrar_leitura(self, vbat: float, agora: float):
         with self._lock:
             self._last_ok_ts = agora
             cand = self._classificar(vbat)
-            if self._nivel == "desconhecida":
+            if self._nivel == "desconhecida" and cand != "desligar":
                 self._mudar_nivel(cand, vbat)
                 return
             if cand == self._nivel:
@@ -170,7 +217,7 @@ class BatteryMonitor:
         self._candidato, self._confirmacoes = None, 0
 
     def nivel(self, agora: float | None = None) -> str:
-        """ok / baixa / critica / desconhecida (sem leitura boa há BATTERY_STALE_S)."""
+        """ok / baixa / critica / desligar / desconhecida (sem leitura boa há BATTERY_STALE_S)."""
         agora = time.monotonic() if agora is None else agora
         with self._lock:
             if self._last_ok_ts is None or agora - self._last_ok_ts > BATTERY_STALE_S:
@@ -179,7 +226,12 @@ class BatteryMonitor:
             return self._nivel
 
     def missao_permitida(self, agora: float | None = None) -> bool:
-        """Missão autônoma só com a bateria medida e acima do nível crítico."""
+        """Missão NOVA só com a bateria medida e "ok" (04/12/2026: na "baixa"
+        o robô recusa missão nova — decisão do professor)."""
+        return self.nivel(agora) == "ok"
+
+    def missao_continua(self, agora: float | None = None) -> bool:
+        """A missão que já está andando segue até o fim com "ok" ou "baixa"."""
         return self.nivel(agora) in ("ok", "baixa")
 
     # ─────────────────────────────────────────
@@ -242,5 +294,6 @@ class BatteryMonitor:
             "voltage_v":        round(self.voltage_v, 2),
             "percent":          round(self.percent, 1),
             "nivel":            nivel,
-            "missao_permitida": nivel in ("ok", "baixa"),
+            "missao_permitida": nivel == "ok",
+            "missao_continua":  nivel in ("ok", "baixa"),
         }

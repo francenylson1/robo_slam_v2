@@ -57,12 +57,22 @@ def limpar(destino: str) -> None:
             os.remove(os.path.join(destino, nome))
 
 
-def gerar(piper: str, modelo: str, destino: str) -> int:
+def gerar(piper: str, modelo: str, destino: str, so: list | None = None) -> int:
+    """so = só estas chaves, sem apagar as outras (04/12/2026: gerar uma fala
+    nova sem regravar as 84 que já foram ouvidas e aprovadas)."""
     os.makedirs(destino, exist_ok=True)
-    limpar(destino)
+    if so:
+        for chave in so:
+            for nome in os.listdir(destino):
+                if nome.startswith(f"{chave}_") and nome.endswith(".wav"):
+                    os.remove(os.path.join(destino, nome))
+    else:
+        limpar(destino)
     erros = 0
 
     for chave, frases in VOZ_FRASES.items():
+        if so and chave not in so:
+            continue
         print(f"  {chave}  ({len(frases)} variações)")
         for i, texto in enumerate(frases, start=1):
             nome  = f"{chave}_{i:02d}.wav"
@@ -114,6 +124,8 @@ def main() -> int:
     p.add_argument("--piper", default=PIPER_PADRAO, help="binário do piper")
     p.add_argument("--vozes", default=VOZES_PADRAO, help="pasta dos modelos .onnx")
     p.add_argument("--destino", default=AUDIO_DIR, help="onde gravar os .wav")
+    p.add_argument("--so", nargs="+", metavar="CHAVE",
+                   help="gerar só estas chaves (não mexe nas outras)")
     p.add_argument("--ouvir", action="store_true",
                    help="apenas tocar os arquivos já gerados")
     args = p.parse_args()
@@ -136,7 +148,12 @@ def main() -> int:
 
     print(f"Voz: {args.voz}")
     print(f"Destino: {destino}\n")
-    erros = gerar(args.piper, modelo, destino)
+    if args.so:
+        faltam = [c for c in args.so if c not in VOZ_FRASES]
+        if faltam:
+            print(f"Chave(s) que não existem no VOZ_FRASES: {faltam}")
+            return 2
+    erros = gerar(args.piper, modelo, destino, so=args.so)
 
     print()
     if erros:

@@ -213,7 +213,8 @@ class Missao:
             return False, self.indisponivel
         if not self.disponivel:
             return False, "este robô não tem localização"
-        impedimento = self._impedimento_de_largada()
+        impedimento = self._impedimento_de_largada(
+            para_base=(nome == self.base_poi["nome"]))
         if impedimento:
             return False, impedimento
         pts, poi, motivo = self.planejar(nome)
@@ -279,7 +280,7 @@ class Missao:
         return bool(p is not None and pl_ is not None and getattr(pl_, "portas", None)
                     and pl_.na_porta(p.x_m, p.y_m))
 
-    def _impedimento_de_largada(self):
+    def _impedimento_de_largada(self, para_base: bool = False):
         st = self.state
         if st.get("fleet_estop"):
             return "E-Stop geral da frota acionado"
@@ -292,7 +293,12 @@ class Missao:
         if not self.heading.healthy:
             return "o BNO (rumo) está sem sinal"
         bat = st.get("battery") or {}
-        if bat.get("missao_permitida") is False:
+        # 04/12/2026: na "baixa" recusa missão nova — MENOS a volta à base,
+        # que é justamente o que se quer com a bateria acabando.
+        pode = bat.get("missao_permitida")
+        if para_base and bat.get("missao_continua") is True:
+            pode = True
+        if pode is False:
             return f"bateria não permite missão ({bat.get('nivel', '?')})"
         return None
 
@@ -354,7 +360,10 @@ class Missao:
         if bno is None:
             return "o BNO (rumo) ficou sem sinal", FALA_PERDIDO
         bat = self.state.get("battery") or {}
-        if bat.get("missao_permitida") is False:
+        # 04/12/2026: na "baixa" a missão que já anda termina; cancela a partir
+        # da "critica" (missao_continua). A missão NOVA usa missao_permitida.
+        continua = bat.get("missao_continua", bat.get("missao_permitida"))
+        if continua is False:
             return f"bateria ({bat.get('nivel', '?')})", None
         if self._clock() - m["inicio"] > m["limite_s"]:
             return f"tempo esgotado ({m['limite_s']:.0f} s)", FALA_PRESO

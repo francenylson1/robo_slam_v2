@@ -183,10 +183,14 @@
       return "Não estou enxergando";
     }
 
-    if (dados.bateria > 0 && dados.bateria < 20) {
+    // Alarme de bateria (04/12/2026): a expressão segue o NÍVEL do monitor
+    // (baixa/critica/desligar). A VOZ é do serviço (core/alarme_bateria.py),
+    // que fala mesmo com esta tela desligada — aqui fica calada para não
+    // falar duas vezes.
+    if (["baixa", "critica", "desligar"].indexOf(dados.bateria_nivel) >= 0) {
       set(COR.sono, {olhoX: 0, olhoY: 0.22, abertura: 0.4,
                      boca: 0.15, larguraBoca: 0.75, sobrancelha: 0});
-      vozAtual = "bateria";
+      vozAtual = "";
       return "Preciso carregar";
     }
 

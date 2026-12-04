@@ -374,6 +374,122 @@ def test_battery():
 # A Fase 4 só roda autônomo com a bateria medida. Aqui se prova a lógica com
 # um relógio controlado: confirmação, histerese, leitura absurda e leitura velha.
 # ─────────────────────────────────────────────
+def test_battery_alarme():
+    """Alarme de bateria (04/12/2026): níveis novos, curva de descarga em CSV,
+    falas e o desligar da Pi — tudo com relógio de mentira, sem desligar nada."""
+    import tempfile
+    from config.settings import (BATTERY_SHUTDOWN_V, BATTERY_LOW_V, BATTERY_CRITICAL_V,
+                                 BATTERY_CONFIRM_READS, BATTERY_HYSTERESIS_V,
+                                 BATTERY_SHUTDOWN_WAIT_S, BATTERY_LOG_S,
+                                 BATTERY_READ_INTERVAL_S, VOZ_COOLDOWN_S)
+    from core.alarme_bateria import AlarmeBateria
+    from core.voz_servico import VozServico
+    section("1c. Alarme de bateria — fala sem a tela, recusa, desliga a Pi, curva")
+
+    check("Limites aprovados em 04/12: 36,0 / 34,5 / 33,0 V",
+          (BATTERY_LOW_V, BATTERY_CRITICAL_V, BATTERY_SHUTDOWN_V) == (36.0, 34.5, 33.0))
+    check("Mudar de nível exige ~1 min (a arrancada não dispara o alarme)",
+          BATTERY_CONFIRM_READS * BATTERY_READ_INTERVAL_S >= 60.0,
+          f"{BATTERY_CONFIRM_READS} × {BATTERY_READ_INTERVAL_S:g} s")
+
+    n = BATTERY_CONFIRM_READS
+    t = [5000.0]
+    falas, desligou = [], []
+    pasta = tempfile.mkdtemp(prefix="bat_")
+    bat = BatteryMonitor(pasta_log=pasta)
+    al = AlarmeBateria(bat, falas.append, lambda: desligou.append(t[0]),
+                       clock=lambda: t[0])
+
+    def ler(v, k=1):
+        bat.set_mock_voltage(v)
+        for _ in range(k):
+            t[0] += BATTERY_READ_INTERVAL_S
+            bat.read_once(agora=t[0])
+            al.passo(t[0])
+        return bat.nivel(t[0])
+
+    # Boot com uma leitura ruim de 32 V (como o 36,5 V do robô 1 em 04/12):
+    # não pode desligar a Pi nem falar "vou desligar".
+    ler(32.0)
+    check("Boot com 1 leitura abaixo de 33 V → NÃO vai direto para 'desligar'",
+          bat.nivel(t[0]) == "desconhecida" and not falas and not desligou,
+          bat.nivel(t[0]))
+    check("Boot normal (38 V) → ok, calado", ler(38.0) == "ok" and not falas)
+
+    ler(35.5, n)
+    check("Entrou na 'baixa' → fala 'bateria' na hora, pelo serviço",
+          bat.nivel(t[0]) == "baixa" and falas == ["bateria"], str(falas))
+    ler(35.5, int(VOZ_COOLDOWN_S["bateria"] / BATTERY_READ_INTERVAL_S) - 2)
+    check("Na 'baixa' não repete antes do silêncio de 3 min", falas == ["bateria"], str(falas))
+    ler(35.5, 3)
+    check("Depois de 3 min repete a fala", falas == ["bateria", "bateria"], str(falas))
+
+    ler(34.0, n)
+    check("Entrou na 'critica' → fala 'bateria_critica'",
+          bat.nivel(t[0]) == "critica" and falas[-1] == "bateria_critica", str(falas))
+
+    ler(32.5, n)
+    check("Entrou em 'desligar' → fala 'bateria_desligar' uma vez, ainda NÃO desliga",
+          bat.nivel(t[0]) == "desligar" and falas[-1] == "bateria_desligar"
+          and falas.count("bateria_desligar") == 1 and not desligou, str(falas))
+    t_ent = t[0]
+    ler(32.5, int(BATTERY_SHUTDOWN_WAIT_S / BATTERY_READ_INTERVAL_S) - 1)
+    check(f"Antes de {BATTERY_SHUTDOWN_WAIT_S:g} s não desliga", not desligou)
+    ler(32.5, 2)
+    check(f"Depois de {BATTERY_SHUTDOWN_WAIT_S:g} s desliga a Pi UMA vez",
+          len(desligou) == 1 and desligou[0] - t_ent >= BATTERY_SHUTDOWN_WAIT_S,
+          str(desligou))
+    ler(32.5, 20)
+    check("Não manda desligar de novo", len(desligou) == 1)
+
+    # Carregador ligado a tempo: desiste de desligar.
+    t2 = [9000.0]
+    f2, d2 = [], []
+    b2 = BatteryMonitor()
+    a2 = AlarmeBateria(b2, f2.append, lambda: d2.append(1), clock=lambda: t2[0])
+
+    def ler2(v, k=1):
+        b2.set_mock_voltage(v)
+        for _ in range(k):
+            t2[0] += BATTERY_READ_INTERVAL_S
+            b2.read_once(agora=t2[0])
+            a2.passo(t2[0])
+    ler2(38.0); ler2(32.5, n)
+    ler2(BATTERY_SHUTDOWN_V + BATTERY_HYSTERESIS_V + 1.0, n)
+    ler2(BATTERY_SHUTDOWN_V + BATTERY_HYSTERESIS_V + 1.0,
+         int(BATTERY_SHUTDOWN_WAIT_S / BATTERY_READ_INTERVAL_S) + 2)
+    check("Carregador ligado antes do prazo (tensão sobe) → NÃO desliga",
+          not d2 and b2.nivel(t2[0]) != "desligar", b2.nivel(t2[0]))
+
+    # Curva de descarga: uma linha por minuto no CSV do dia.
+    arqs = sorted(os.listdir(pasta))
+    linhas = open(os.path.join(pasta, arqs[0]), encoding="utf-8").read().splitlines() if arqs else []
+    check("Grava a curva de descarga em data/bateria/AAAA-MM-DD.csv",
+          len(arqs) == 1 and arqs[0].endswith(".csv")
+          and linhas and linhas[0] == "hora,v_media,v_min,v_max,leituras,nivel",
+          str(arqs))
+    seg = t[0] - 5000.0
+    esperado = int(seg // BATTERY_LOG_S)
+    check("Uma linha por minuto, com média/mín/máx e o nível",
+          abs((len(linhas) - 1) - esperado) <= 1
+          and all(len(l.split(",")) == 6 for l in linhas[1:]),
+          f"{len(linhas) - 1} linhas para {seg:.0f} s")
+    check("Sem pasta (padrão) não grava nada", BatteryMonitor().pasta_log is None)
+
+    # Voz pelo serviço: sorteia sem repetir a última e acha os .wav do rosto.
+    tocou = []
+    import random
+    voz = VozServico(tocar_fn=tocou.append, sorteio=random.Random(1))
+    seq = [voz.falar("bateria") for _ in range(6)]
+    check("A voz do serviço acha os .wav da 'bateria' e não repete a última",
+          all(seq) and all(a != b for a, b in zip(seq, seq[1:])) and len(tocou) == 6,
+          str(seq))
+    check("Existem os .wav das falas novas (bateria_critica, bateria_desligar)",
+          bool(voz.arquivos("bateria_critica")) and bool(voz.arquivos("bateria_desligar")))
+    check("Fala sem arquivo não derruba nada (devolve None)",
+          voz.falar("nao_existe") is None)
+
+
 def test_battery_levels():
     import sensors.battery_monitor as bm_mod
     from config.settings import (BATTERY_LOW_V, BATTERY_CRITICAL_V,
@@ -400,8 +516,11 @@ def test_battery_levels():
     check(f"Uma leitura a {abaixo:.1f} V (tensão cedendo sob carga) → segue ok",
           ler(abaixo) == "ok")
     ler(38.0)
-    check(f"{n} leituras seguidas a {abaixo:.1f} V → baixa, missão ainda permitida",
-          ler(abaixo, n) == "baixa" and bat.missao_permitida(t[0]) is True)
+    check(f"{n} leituras seguidas a {abaixo:.1f} V → baixa: recusa missão NOVA, "
+          f"a que anda continua (04/12)",
+          ler(abaixo, n) == "baixa" and bat.missao_permitida(t[0]) is False
+          and bat.missao_continua(t[0]) is True
+          and bat.get_status(t[0])["missao_continua"] is True)
     quase = BATTERY_LOW_V + BATTERY_HYSTERESIS_V - 0.2
     check(f"Histerese: {quase:.1f} V não devolve a ok",
           ler(quase, n + 2) == "baixa")
@@ -409,8 +528,9 @@ def test_battery_levels():
     check(f"{volta:.1f} V por {n} leituras → ok", ler(volta, n) == "ok")
 
     crit = BATTERY_CRITICAL_V - 0.5
-    check(f"{crit:.1f} V por {n} leituras → critica, missão NEGADA",
+    check(f"{crit:.1f} V por {n} leituras → critica, missão NEGADA e a que anda cancela",
           ler(crit, n) == "critica" and bat.missao_permitida(t[0]) is False
+          and bat.missao_continua(t[0]) is False
           and bat.get_status(t[0])["missao_permitida"] is False)
     quase_c = BATTERY_CRITICAL_V + BATTERY_HYSTERESIS_V - 0.2
     check(f"Histerese: {quase_c:.1f} V segue critica", ler(quase_c, n + 2) == "critica")
@@ -1194,6 +1314,7 @@ def main():
     test_regra_zero()
     test_battery()
     test_battery_levels()
+    test_battery_alarme()
     test_bumper()
     test_heading()
     test_loop()

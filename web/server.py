@@ -448,6 +448,7 @@ def create_app(motors, state: dict, pose_source=None, parado_fn=None,
             "nearest_m":   l.get("nearest_m"),
             "lidar_ok":    l.get("healthy", False),
             "bateria":     b.get("percent", 0.0),
+            "bateria_nivel": b.get("nivel"),   # 04/12: a expressão segue o alarme
             "modo":        state.get("mode", "?"),
             "fleet_estop": state.get("fleet_estop", False),
             "fala":        (state.get("missao") or {}).get("fala"),

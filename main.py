@@ -58,7 +58,7 @@ from config.settings import (
     HEADING_KP_PCT, HEADING_KI_PCT, HEADING_INTEGRAL_MAX, HEADING_TRIM_PCT,
     HEADING_MAX_CORR_PCT, HEADING_INVERT,
     HEADING_STRAIGHT_TOL_PCT, HEADING_ASSIST_ENABLED,
-    SCAN_RECORD_ENABLED, SCAN_RECORD_DIR, SCAN_RECORD_PERIOD_S, SCAN_RECORD_MAX_MB,
+    SCAN_RECORD_ENABLED, SCAN_RECORD_DIR, BATTERY_LOG_DIR, SCAN_RECORD_PERIOD_S, SCAN_RECORD_MAX_MB,
     AURORA_ROBOTS, AURORA_IP, AURORA_MAPA, AURORA_MAPA_SHA256, AURORA_FITA,
     AURORA_FITA_TOL_M, AURORA_FITA_TOL_DEG, AURORA_POLL_S,
     AURORA_RECONNECT_BACKOFF_S, AURORA_PARTIDA_LIMITE_S, AURORA_BRACO_M,
@@ -78,6 +78,8 @@ from core.control_loop    import run_control_loop
 from core.heading_assist import HeadingAssist
 from core.watchdog        import HardwareWatchdog
 from core.rodas_paradas   import RodasParadas
+from core.alarme_bateria  import AlarmeBateria
+from core.voz_servico     import VozServico
 from fleet.link            import FleetLink
 from sensors.battery_monitor import BatteryMonitor
 from sensors.safety_bumper   import SafetyBumper
@@ -117,7 +119,11 @@ state = {
 # INSTÂNCIAS
 # ─────────────────────────────────────────────
 motors   = MotorDriver()
-battery  = BatteryMonitor()
+battery  = BatteryMonitor(pasta_log=BATTERY_LOG_DIR)   # curva de descarga (04/12/2026)
+# Alarme de bateria (04/12/2026): fala pelo próprio serviço e desliga a Pi
+# antes do corte. Não depende da tela do rosto.
+voz_servico = VozServico()
+alarme   = AlarmeBateria(battery, voz_servico.falar)
 bumper   = SafetyBumper()
 heading  = HeadingLock()
 watchdog = HardwareWatchdog()
@@ -460,6 +466,7 @@ def shutdown(sig=None, frame=None):
         sombra.stop()
     if recorder is not None:
         recorder.stop()
+    alarme.stop()
     battery.stop()
     heading.stop()
     pose_source.stop()
@@ -478,6 +485,7 @@ signal.signal(signal.SIGTERM, shutdown)
 if __name__ == "__main__":
     log.info("[main] Iniciando subsistemas...")
     battery.start()
+    alarme.start()
     if recorder is not None:
         recorder.start()
     bumper.start()
