@@ -1,0 +1,29 @@
+{
+  "mapa": "lab_metade_20260925.stcm",
+  "mapa_sha256": "bfc257994ee362c454441603039270d1c7ff7e024794408530090ded1a7a5d51",
+  "res": 0.05,
+  "min_x": -6.95,
+  "min_y": -6.55,
+  "max_y": 7.0,
+  "largura_px": 260,
+  "altura_px": 271,
+  "eixo_paredes_deg": 38.1,
+  "paredes": [
+    {
+      "eixo_deg": 38.1,
+      "posicoes_m": [
+        -3.38,
+        2.62
+      ]
+    },
+    {
+      "eixo_deg": 128.1,
+      "posicoes_m": [
+        -5.474,
+        -4.874,
+        6.626
+      ]
+    }
+  ],
+  "gerada_em": "2026-09-29 10:46:34"
+}

@@ -1,0 +1,17 @@
+2636 voltas do laser do Aurora com pose válida (16:11–16:58); pontos por volta: mediana 2026
+  paradas (< 1 cm/s e < 1°/s): 1010; andando: 1626
+
+1. braço do laser: frente +2.5 cm, esquerda -3.0 cm, giro -0.4°, sentido anti-horário (encaixe médio 0.806; sem braço: 0.781)
+
+2-3. localização (erro da origem do laser contra o gabarito):
+volta inteira do Aurora (referência)         n=200 pts  2020 | mediana  9.8 cm, p90  13.2 cm, máx  16.7, ≤10 cm  53% | rumo med 0.6°, p90 1.0°
+C1: 275 pts, 12 m                            n=200 pts   275 | mediana  9.6 cm, p90  13.2 cm, máx  16.6, ≤10 cm  52% | rumo med 0.6°, p90 1.0°
+C1: 275 pts, 10 m                            n=200 pts   274 | mediana  9.5 cm, p90  12.9 cm, máx  16.8, ≤10 cm  54% | rumo med 0.6°, p90 1.0°
+C1: 275 pts, 8 m                             n=200 pts   232 | mediana  9.5 cm, p90  13.2 cm, máx  17.2, ≤10 cm  55% | rumo med 0.6°, p90 1.1°
+C1: 275 pts, 8 m, ruído do C1                n=200 pts   210 | mediana  9.4 cm, p90  13.8 cm, máx  17.3, ≤10 cm  56% | rumo med 0.6°, p90 1.1°
+  só andando (≥3 cm/s ou ≥5°/s)              n= 89 pts   209 | mediana  9.4 cm, p90  13.9 cm, máx  18.0, ≤10 cm  57% | rumo med 0.6°, p90 1.1°
+C1: 8 m, ruído, quase perdido (±1 m/±30°)    n= 60 pts   216 | mediana  8.0 cm, p90  12.8 cm, máx  15.3, ≤10 cm  60% | rumo med 0.6°, p90 1.2°
+parado: só 1,45 m (8 m, ruído)               n=120 pts   206 | mediana  9.5 cm, p90  13.3 cm, máx  15.9, ≤10 cm  51% | rumo med 0.6°, p90 1.1°
+parado: 22 cm + 1,45 m (8 m, ruído)          n=120 pts   483 | mediana 11.3 cm, p90  14.7 cm, máx  16.0, ≤10 cm  46% | rumo med 0.7°, p90 1.2°
+
+Gravado: data/teste_c1_145/resultado_c1_145_real.json

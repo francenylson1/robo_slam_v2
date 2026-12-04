@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaliação de 04/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: avaliação franca do dia e do projeto, para o professor ler com calma
+   IDEA caderno de bordo da frota: placar do dia, depois a escada até a excelência
+   PICTURE placar dos dois robôs (barras de missões chegadas × canceladas) + escada de 5 degraus
+   COLOUR pedra #e7e4df, preto, tijolo #c8371e, verde-musgo só para "chegou"; noite #171513
+   TYPE Schibsted Grotesk 700 + 400 (mesma família das outras páginas do projeto)
+   LAYOUT veredito em cima com o placar ao lado; seções empilhadas; celular empilha tudo */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#57524b,#a9a39a);--line:light-dark(#cfc9c0,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#3d6b35,#86b97a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;max-width:68ch}
+.verdict{border-left:4px solid var(--brick);background:var(--panel);padding:14px 18px;margin:16px 0 0;max-width:72ch}
+.top{display:grid;gap:28px}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+.cols{display:grid;gap:22px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px;max-width:72ch}
+.score .row{margin:0 0 18px}
+.score .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:6px}
+.score .lab span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:flex;height:30px;border:1px solid var(--line);background:var(--bg)}
+.bar i{display:block;height:100%}
+.bar .c{background:var(--ok)}.bar .x{background:var(--brick)}
+.cap{font-size:14px;color:var(--mute);margin:6px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.stairs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.stairs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);padding:14px 16px;max-width:none}
+.stairs .k{font-size:28px;font-weight:700;line-height:1;color:var(--brick)}
+.stairs li.done .k{color:var(--ok)}
+.stairs b{display:block}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.nav a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Os dois robôs trabalharam juntos e chegaram em 103 de 108 missões</h1>
+    <p class="lead">Avaliação de 04/12/2026: o dia, o estágio do projeto e a pergunta se vamos ter uma frota com navegação de excelência.</p>
+    <div class="verdict"><b>Resposta curta:</b> sim, dá para chegar à excelência, e o caminho está claro. Hoje os erros foram todos do lado seguro: o robô parou e esperou, nunca bateu. O que falta é <b>precisão</b> (chegar e girar sem sobrar 10–15 cm) e <b>um mapa medido e atual</b>. Isso é engenharia conhecida, não sorte.</div>
+  </div>
+  <div class="panel score">
+    <div class="row">
+      <div class="lab"><span>Robô 1 (Aurora)</span><span>57 de 58</span></div>
+      <div class="bar" role="img" aria-label="Robô 1: 57 chegaram, 1 cancelada"><i class="c" style="width:98.3%"></i><i class="x" style="width:1.7%"></i></div>
+      <p class="cap">1 cancelada (14:49, parou a 40 cm de uma área antes de girar)</p>
+    </div>
+    <div class="row">
+      <div class="lab"><span>Robô 2 (C1)</span><span>46 de 50</span></div>
+      <div class="bar" role="img" aria-label="Robô 2: 46 chegaram, 4 canceladas"><i class="c" style="width:92%"></i><i class="x" style="width:8%"></i></div>
+      <p class="cap">3 paradas por margem (vão M10–M5 e mesas) e 1 perda de localização</p>
+    </div>
+    <p class="cap">Missões pedidas pelo operador das 07:00 às 19:00, contadas no registro de cada robô. Verde = chegou; tijolo = cancelada. Nenhuma colisão.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <nav class="nav scroll"><a href="#dia">O dia</a><a href="#mapa">Remapear?</a><a href="#estagio">Estágio</a><a href="#excelencia">Excelência</a><a href="#segunda">Segunda</a></nav>
+</div></section>
+
+<section class="band" id="dia"><div class="wrap">
+  <h2>O dia: muita coisa resolvida, e o melhor momento foi o que não estava no plano</h2>
+  <div class="cols">
+    <div class="panel">
+      <h3>O que ficou pronto</h3>
+      <ul>
+        <li><b>Energia do robô 2 explicada:</b> era bateria descarregada com o painel desligado, não defeito.</li>
+        <li><b>Alarme de bateria nos dois robôs:</b> baixa 36,0 V, crítica 34,5 V, desligar 33,0 V. Fala pelo serviço (não depende da tela) e grava a tensão a cada minuto.</li>
+        <li><b>Robô 1 atualizado</b> do código de 13/11 para o atual, sem regressão.</li>
+        <li><b>Nível 0 nos dois robôs</b>, medido com trena: robô 2 9/9 limpas; robô 1 8 com trena + 3 depois da atualização.</li>
+        <li><b>Estratégia esquerda/direita</b> do senhor, com 18 POIs nos dois robôs (a última cópia foi a nav v53 do robô 2).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>O cruzamento</h3>
+      <p>Os lados ficaram trocados sem querer e os robôs se cruzaram. Um parou, esperou, pediu licença, e os dois chegaram aos seus POIs. Isso não foi ensaiado. É a prova de que a regra de obstáculo (pausar sem cancelar, replanejar de onde está) funciona <b>com dois robôs reais</b>, que era uma das maiores dúvidas da frota.</p>
+      <p>No registro: robô 2 parado 4 s às 18:53 (outro robô a 49 cm) e robô 1 parado 6 s às 18:56 (18 cm). Os dois seguiram sozinhos.</p>
+    </div>
+  </div>
+  <h3>O que deu errado, e por quê</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>O que o senhor viu</th><th>Causa no registro</th><th>Correção</th></tr></thead>
+    <tbody>
+      <tr><td>Robô 1 travou no giro saindo do fim-esq-1</td><td>Parou 12–16 cm depois do ponto (deslize) e meio virado para a M4; o C1 de baixo viu algo a 17 cm, ~23 cm fora da M4 do mapa</td><td>POI afastado (resolveu); mapa novo; corrigir o deslize</td></tr>
+      <tr><td>Robô 2 travou no giro do fim-esq-1 (fim do dia)</td><td>Obstáculo a 19 cm girando; esperou 21 s e seguiu</td><td>Mesmo canto, mesmo mapa antigo</td></tr>
+      <tr><td>Robô 2 parou 4 min no mesa-dir-1 e depois se perdeu</td><td>Viu a madeira lateral a 29 cm já a 7 cm do ponto; ao replanejar, girou com uma roda quase parada</td><td>Obstáculo dentro da tolerância = "chegou"</td></tr>
+      <tr><td>Robô 2 fez outro caminho</td><td>No giro, o centro andou ~21 cm; a reta nova cortava a margem da M5, então replanejou. Não foi o robô 1: o planejador só usa o mapa</td><td>Medir o eixo de giro do robô 2</td></tr>
+      <tr><td>Robô 2 cancelou no vão M10–M5</td><td>Mesas do robô 1 copiadas por cima das de 19/11 (erro meu, desfeito)</td><td>Mesas de 19/11 de volta nos dois</td></tr>
+      <tr><td>"Salvei" e não mudou (2×)</td><td>O editor não salvou</td><td>Conferir a versão sempre; melhoria no editor</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="mapa"><div class="wrap">
+  <h2>Remapear na segunda: concordo, é o passo certo</h2>
+  <p>O senhor tem razão. Hoje, três vezes, a explicação acabou em "a mesa real não está onde o mapa diz": a M4, a madeira lateral e o canto do fim-esq-1. Com o mapa antigo, cada problema novo tem duas explicações possíveis (o robô ou o mapa), e passamos o tempo adivinhando. Com um mapa medido, sobra uma só. Foi o que aprendemos em outubro com a planta borrada (erro de 50–80 cm).</p>
+  <div class="panel">
+    <h3>Para o mapa novo valer de verdade</h3>
+    <ol>
+      <li><b>Mesas no lugar definitivo antes de mapear</b>, e uma foto de cada uma. Se mudar depois, o mapa fica velho de novo.</li>
+      <li><b>Os dois mapas do C1</b> (cima e baixo), com o robô 1 no joystick: o Aurora dá a pose de referência.</li>
+      <li><b>Mesas desenhadas sobre o traço fino, conferidas com a trena</b>, sempre a partir de dois pontos fixos, como em 19/11.</li>
+      <li><b>Mapear com os totens ou sem?</b> Proponho testar os dois: localizar com e sem as fitas no lugar e comparar o erro na fita. Decidimos pelos números.</li>
+      <li><b>Depois, refazer o Nível 0</b> nos dois robôs com trena, para ter a régua nova.</li>
+    </ol>
+    <p>O mapa novo <b>não resolve tudo</b>: o deslize depois do "chegou" e o eixo de giro do robô 2 são do robô, não do mapa. Mas com o mapa certo eles ficam fáceis de enxergar e medir.</p>
+  </div>
+</div></section>
+
+<section class="band" id="estagio"><div class="wrap">
+  <h2>Estágio do projeto: o robô já trabalha; falta deixá-lo preciso e repetível</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Parte</th><th>Como está</th><th>Avaliação</th></tr></thead>
+    <tbody>
+      <tr><td>Localização pelo Aurora (robô 1)</td><td>Acompanha a trena com 1–4 cm de diferença; 0 perdas hoje</td><td>Boa</td></tr>
+      <tr><td>Localização pelo C1 (robô 2)</td><td>Funciona; erra ±3–6 cm na base, perdeu 1× com roda travada</td><td>Boa, com ressalvas (depende do mapa)</td></tr>
+      <tr><td>Planejar e seguir rotas</td><td>Rotas com margem, replaneja quando precisa</td><td>Boa</td></tr>
+      <tr><td>Segurança (obstáculo, margem, perda)</td><td>Sempre do lado seguro; pausa sem cancelar; 0 colisões</td><td>Muito boa</td></tr>
+      <tr><td>Dois robôs juntos</td><td>Primeiro teste real hoje: cruzaram e esperaram</td><td>Promissora</td></tr>
+      <tr><td>Precisão de chegada</td><td>Robô 1 passa 8–17 cm da base; deslize de ~15 cm</td><td>A melhorar (prioridade)</td></tr>
+      <tr><td>Giro</td><td>O centro do robô 2 anda ~21 cm; o robô 1 sofre perto de mesa</td><td>A melhorar</td></tr>
+      <tr><td>Mapa e mesas</td><td>Antigo; as mesas mudaram</td><td>Refazer segunda</td></tr>
+      <tr><td>Energia</td><td>Alarme pronto; baterias novas em 2027; o ADS do robô 1 desvia</td><td>Controlada</td></tr>
+      <tr><td>Robô novo / frota de 10</td><td>Calibração em 22 itens, proposta do calibrador escrita</td><td>Planejada, não feita</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="excelencia"><div class="wrap">
+  <h2>Vamos ter uma frota com navegação de excelência? Sim, subindo esta escada</h2>
+  <p>Excelência para um garçom em evento, em números que dá para medir: <b>99 de 100 missões chegam</b>, a <b>menos de 5 cm</b> do ponto, <b>sem o operador precisar adivinhar</b> por que algo parou, e um <b>robô novo entra calibrado em uma tarde</b>. Hoje estamos em 98% no robô 1 e 92% no robô 2, com chegadas de 5–17 cm.</p>
+  <ol class="stairs">
+    <li class="done"><span class="k">✓</span><div><b>O robô sabe onde está e não bate</b>Localização nos dois tipos de robô, segurança, pausa sem cancelar e dois robôs juntos. Feito e provado hoje.</div></li>
+    <li><span class="k">1</span><div><b>Mapa medido e atual</b>Segunda-feira. Tira a dúvida "robô ou mapa" de todas as análises.</div></li>
+    <li><span class="k">2</span><div><b>Chegar no ponto</b>Descontar o deslize depois do "chegou" e tratar o obstáculo dentro da tolerância como chegada. É o maior ganho em precisão, e vale nos dois robôs.</div></li>
+    <li><span class="k">3</span><div><b>Girar no lugar</b>Medir o eixo de giro de cada robô e o planejador passa a prever o deslocamento. Acabam os replanejamentos e os giros perto das mesas.</div></li>
+    <li><span class="k">4</span><div><b>Cada robô igual ao outro</b>O calibrador: os 22 itens viram um roteiro guiado, e o robô só recebe missões depois de passar. Mais a segunda fita, uma base para cada robô.</div></li>
+    <li><span class="k">5</span><div><b>Pronto para evento</b>Protocolo de montagem (mapa, totens, Nível 0) e o teste T5 com pessoas andando.</div></li>
+  </ol>
+  <div class="verdict" style="margin-top:18px"><b>O maior risco, com franqueza:</b> a frota de 10 será de robôs com C1, e o C1 é menos preciso que o Aurora. A qualidade da frota vai depender de três coisas: mapa bem feito, totens bem nivelados e calibração de cada robô. Hoje o robô 2 mostrou que o C1 dá conta (46 de 50, e as 4 falhas com causa conhecida). Mas ele não perdoa mapa errado. Por isso o mapa de segunda é tão importante.</div>
+</div></section>
+
+<section class="band" id="segunda"><div class="wrap">
+  <h2>Segunda, 07/12</h2>
+  <div class="cols">
+    <div class="panel">
+      <ol>
+        <li><b>Remapear</b> (passos acima), com a decisão sobre os totens pelos números.</li>
+        <li><b>Animação no robô 2</b>, como a do robô 1.</li>
+        <li><b>Sliders</b> com os setores: Secretaria de Educação do DF, UNIEB, SUBEB, CRE Recanto das Emas e NTE Recanto das Emas. O senhor traz a logo da Secretaria.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <p><b>Depois do mapa, nesta ordem:</b> deslize na chegada, obstáculo dentro da tolerância, eixo de giro do robô 2, validar POI contra as paredes no editor, segunda fita e a fiação do ADS do robô 1.</p>
+      <p class="cap">Registro completo do dia: docs/SESSAO_2026-12-04.md.</p>
+    </div>
+  </div>
+</div></section>
+
+</body>
+</html>

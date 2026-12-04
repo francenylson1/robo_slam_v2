@@ -1,0 +1,137 @@
+{
+ "quando": "2026-10-02 12:46:15",
+ "status": "0",
+ "mapas": [
+  "<slamtec_aurora_sdk.data_types.MapDesc object at 0x7ffedc2727b0>"
+ ],
+ "download_s": 3.0,
+ "download_ok": true,
+ "download_mb": 24.3,
+ "download_sha": "8c660c0aa575cee5fdfdf3ea5bbee0d5991420770530a35aa1450bb4a06a10db",
+ "igual_ao_enviado": false,
+ "sincronizar_s": 0.5,
+ "global": {
+  "total_kf_count": 96,
+  "total_kf_count_fetched": 96,
+  "totalMapCount": 1,
+  "totalMPCount": 4176
+ },
+ "grade_0.05_s": 0.1,
+ "grade_0.05_m": [
+  13.0,
+  13.55
+ ],
+ "grade_0.02_s": 0.2,
+ "grade_0.02_m": [
+  12.84,
+  13.36
+ ],
+ "keyframes_s": 0.0,
+ "keyframes": 97,
+ "loop_closures": 1,
+ "kf_campos": [
+  "fixed",
+  "id",
+  "map_id",
+  "position",
+  "rotation",
+  "timestamp"
+ ],
+ "kf_exemplos": [
+  {
+   "position": [
+    -0.07082562893629074,
+    -0.10295720398426056,
+    0.052103009074926376
+   ],
+   "rotation": [
+    -0.01252148300409317,
+    -0.0011851191520690918,
+    -0.8706619739532471,
+    -0.491720974445343
+   ],
+   "id": 0,
+   "map_id": 1,
+   "timestamp": 458.06451000100003,
+   "fixed": true
+  },
+  {
+   "position": [
+    -0.09529557079076767,
+    -0.06933682411909103,
+    0.053363457322120667
+   ],
+   "rotation": [
+    -0.011513450182974339,
+    -0.0010272563667967916,
+    -0.86884605884552,
+    -0.4949474036693573
+   ],
+   "id": 262,
+   "map_id": 1,
+   "timestamp": 597.797838915,
+   "fixed": true
+  },
+  {
+   "position": [
+    -0.19434060156345367,
+    0.10781459510326385,
+    0.05027839541435242
+   ],
+   "rotation": [
+    -0.013195859268307686,
+    0.003475367557257414,
+    -0.7965498566627502,
+    -0.6044187545776367
+   ],
+   "id": 267,
+   "map_id": 1,
+   "timestamp": 600.4645046420001,
+   "fixed": true
+  }
+ ],
+ "pose_por_fase": {
+  "inicio": {
+   "consultas": 50,
+   "erros": 0,
+   "consulta_max_ms": 0.5217199995968258,
+   "sem_pose_nova_max_ms": 0.0
+  },
+  "download": {
+   "consultas": 31,
+   "erros": 0,
+   "consulta_max_ms": 0.17985100021178368,
+   "sem_pose_nova_max_ms": 0.0
+  },
+  "depois_download": {
+   "consultas": 30,
+   "erros": 0,
+   "consulta_max_ms": 0.1206659999297699,
+   "sem_pose_nova_max_ms": 0.0
+  },
+  "sincronizar": {
+   "consultas": 5,
+   "erros": 0,
+   "consulta_max_ms": 0.09657400005380623,
+   "sem_pose_nova_max_ms": 100.14456499993685
+  },
+  "grade_0.05": {
+   "consultas": 1,
+   "erros": 0,
+   "consulta_max_ms": 0.08199900003091898,
+   "sem_pose_nova_max_ms": 0.0
+  },
+  "grade_0.02": {
+   "consultas": 1,
+   "erros": 0,
+   "consulta_max_ms": 0.07757300045341253,
+   "sem_pose_nova_max_ms": 0.0
+  },
+  "fim": {
+   "consultas": 20,
+   "erros": 0,
+   "consulta_max_ms": 0.09225800022250041,
+   "sem_pose_nova_max_ms": 0.0
+  }
+ }
+}

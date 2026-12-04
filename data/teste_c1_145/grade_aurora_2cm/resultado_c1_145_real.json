@@ -1,0 +1,111 @@
+{
+ "braco": [
+  0.030000000000000013,
+  -0.03500000000000003,
+  -0.40000000000000013,
+  1
+ ],
+ "voltas": 2636,
+ "paradas": 1010,
+ "res": [
+  {
+   "nome": "volta inteira do Aurora (referência)",
+   "n": 200,
+   "pts": 2020.5,
+   "mediana_cm": 8.8,
+   "p90_cm": 14.2,
+   "max_cm": 18.9,
+   "ate10_pct": 61,
+   "rumo_med": 0.6,
+   "rumo_p90": 0.9
+  },
+  {
+   "nome": "C1: 275 pts, 12 m",
+   "n": 200,
+   "pts": 275.0,
+   "mediana_cm": 8.6,
+   "p90_cm": 14.2,
+   "max_cm": 19.1,
+   "ate10_pct": 60,
+   "rumo_med": 0.6,
+   "rumo_p90": 0.9
+  },
+  {
+   "nome": "C1: 275 pts, 10 m",
+   "n": 200,
+   "pts": 274.0,
+   "mediana_cm": 8.7,
+   "p90_cm": 13.7,
+   "max_cm": 18.4,
+   "ate10_pct": 62,
+   "rumo_med": 0.6,
+   "rumo_p90": 0.9
+  },
+  {
+   "nome": "C1: 275 pts, 8 m",
+   "n": 200,
+   "pts": 231.5,
+   "mediana_cm": 8.5,
+   "p90_cm": 14.2,
+   "max_cm": 18.5,
+   "ate10_pct": 64,
+   "rumo_med": 0.6,
+   "rumo_p90": 1.1
+  },
+  {
+   "nome": "C1: 275 pts, 8 m, ruído do C1",
+   "n": 200,
+   "pts": 210.0,
+   "mediana_cm": 8.7,
+   "p90_cm": 14.3,
+   "max_cm": 18.9,
+   "ate10_pct": 62,
+   "rumo_med": 0.6,
+   "rumo_p90": 1.0
+  },
+  {
+   "nome": "  só andando (≥3 cm/s ou ≥5°/s)",
+   "n": 89,
+   "pts": 209.0,
+   "mediana_cm": 8.5,
+   "p90_cm": 13.9,
+   "max_cm": 19.5,
+   "ate10_pct": 63,
+   "rumo_med": 0.6,
+   "rumo_p90": 0.9
+  },
+  {
+   "nome": "C1: 8 m, ruído, quase perdido (±1 m/±30°)",
+   "n": 60,
+   "pts": 216.5,
+   "mediana_cm": 7.7,
+   "p90_cm": 14.0,
+   "max_cm": 15.2,
+   "ate10_pct": 68,
+   "rumo_med": 0.6,
+   "rumo_p90": 1.1
+  },
+  {
+   "nome": "parado: só 1,45 m (8 m, ruído)",
+   "n": 120,
+   "pts": 206.5,
+   "mediana_cm": 9.4,
+   "p90_cm": 13.9,
+   "max_cm": 15.5,
+   "ate10_pct": 56,
+   "rumo_med": 0.6,
+   "rumo_p90": 1.0
+  },
+  {
+   "nome": "parado: 22 cm + 1,45 m (8 m, ruído)",
+   "n": 120,
+   "pts": 483.0,
+   "mediana_cm": 10.4,
+   "p90_cm": 15.1,
+   "max_cm": 16.0,
+   "ate10_pct": 49,
+   "rumo_med": 0.7,
+   "rumo_p90": 1.1
+  }
+ ]
+}
