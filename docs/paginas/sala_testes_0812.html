@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala para testes avançados</title>
+<meta name="claude:search" content="Proposta de distâncias entre mesas, paredes e armários de uma sala de testes para robôs de serviço que andam em dupla. Traz o corte de um corredor de mão dupla com dois robôs, uma planta-exemplo da sala com corredores, bases e totens, e uma tabela de medidas mínimas e recomendadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: folha de projeto da sala, direta, números primeiro.
+   IDEA: prancha de arquitetura: corte do corredor + planta cotada.
+   PICTURE: corte transversal do corredor de 2 m com dois robôs se cruzando, e planta da sala.
+   COLOUR and TYPE: cobalto (cotas), magenta (totens/fita), cinza (mesas); Space Grotesk + Inter.
+   LAYOUT: faixa, AGORA, corte, tabela de regras, planta-exemplo, cuidados, perguntas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mut:light-dark(#5b6170,#9aa2b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dbea,#26304d);--mesa:light-dark(#c9ced8,#3a4258);--cob:#1240e0;--cobt:light-dark(#1240e0,#7d9bff);--fita:#d6336c;--ok:light-dark(#dff3e4,#13301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:22px;margin-top:1.8em}
+.strip{background:var(--cob);color:#fff;padding:22px max(5vw,16px)}
+.strip p{margin:.2em 0 0;opacity:.88}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+.agora{background:var(--zone);border-left:4px solid var(--cob);padding:16px 20px;margin-bottom:24px}
+.agora p{margin:.35em 0}
+svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--mut);margin:.4em 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto}
+li{margin:.35em 0}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="strip">
+  <h1>Corredor de 2 m para dois robôs se cruzarem, 1,20 m onde passa um só</h1>
+  <p>Proposta de distâncias para arrumar a sala antes do mapa novo · 08/12/2026 · sala de 12,13 × 5,94 m</p>
+</div>
+
+<div class="band">
+  <div class="agora" id="pdf" style="border-left-color:#e6a800">
+    <p><b>VERIFICAÇÃO DO SEU DESENHO (espaco-meses-armarios.pdf)</b></p>
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Planta da sala conforme o desenho do professor"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--cobt)"/></marker></defs><rect x="70" y="60.0" width="849" height="416" fill="none" stroke="currentColor" stroke-width="5"/><rect x="74" y="472" width="63" height="8" fill="var(--bg)" stroke="currentColor"/><text x="105" y="498" font-size="13" fill="currentColor" text-anchor="middle" >porta</text><rect x="70" y="126" width="42" height="276" fill="var(--mesa)" /><text x="91" y="266" font-size="12" fill="currentColor" text-anchor="middle" transform="rotate(-90 91 266)">armário</text><rect x="70" y="60" width="77" height="52" fill="var(--mesa)" /><text x="108" y="91" font-size="11" fill="currentColor" text-anchor="middle" >arm.</text><rect x="231" y="204" width="83" height="139" fill="var(--mesa)" /><text x="272" y="276" font-size="13" fill="currentColor" text-anchor="middle" >ilha 1</text><rect x="413" y="277" width="83" height="69" fill="var(--mesa)" /><text x="454" y="315" font-size="13" fill="currentColor" text-anchor="middle" >ilha 2</text><rect x="588" y="60" width="331" height="133" fill="var(--mesa)" /><text x="756" y="126" font-size="13" fill="currentColor" text-anchor="middle" >mesas na parede</text><rect x="798" y="193" width="121" height="283" fill="var(--mesa)" /><text x="859" y="336" font-size="13" fill="currentColor" text-anchor="middle" >mesas</text><rect x="581" y="371" width="217" height="105" fill="var(--mesa)" /><text x="690" y="427" font-size="13" fill="currentColor" text-anchor="middle" >mesas na parede</text><rect x="528" y="437" width="52" height="38" fill="var(--mesa)" /><polygon points="474,476 474,462 484,452 498,452 508,462 508,476" fill="var(--fita)"/><text x="491" y="437" font-size="14" fill="var(--fita)" text-anchor="middle" font-weight="700">A</text><polygon points="276,60 276,74 266,84 252,84 242,74 242,60" fill="var(--fita)"/><text x="259" y="101" font-size="14" fill="var(--fita)" text-anchor="middle" font-weight="700">C</text><polygon points="919,280 905,280 895,270 895,256 905,247 919,247" fill="var(--fita)"/><text x="910" y="234" font-size="14" fill="var(--fita)" text-anchor="end" font-weight="700">B?</text><line x1="273" y1="204" x2="273" y2="84" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="284" y="133" font-size="13" fill="var(--cobt)" text-anchor="start" font-weight="700">1,56 no totem C</text><line x1="469" y1="452" x2="469" y2="346" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="392" y="406" font-size="13" fill="var(--cobt)" text-anchor="middle" font-weight="700">1,44–1,50 no totem A</text><line x1="168" y1="343" x2="168" y2="474" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="175" y="406" font-size="13" fill="var(--cobt)" text-anchor="start" font-weight="700">1,90</text><line x1="314" y1="301" x2="413" y2="301" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="363" y="292" font-size="13" fill="var(--cobt)" text-anchor="middle" font-weight="700">1,42</text><line x1="496" y1="277" x2="588" y2="193" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="528" y="220" font-size="13" fill="var(--cobt)" text-anchor="end" font-weight="700">1,50</text><line x1="496" y1="346" x2="581" y2="371" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="542" y="339" font-size="13" fill="var(--cobt)" text-anchor="middle" font-weight="700">1,8</text><line x1="665" y1="371" x2="665" y2="193" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="673" y="283" font-size="13" fill="var(--cobt)" text-anchor="start" font-weight="700">≈2,5 · mão dupla</text><circle cx="210" cy="105" r="12" fill="#e6a800"/><text x="210" y="110" font-size="14" font-weight="700" fill="#111" text-anchor="middle">1</text><circle cx="525" cy="413" r="12" fill="#e6a800"/><text x="525" y="418" font-size="14" font-weight="700" fill="#111" text-anchor="middle">2</text><circle cx="882" cy="238" r="12" fill="#e6a800"/><text x="882" y="243" font-size="14" font-weight="700" fill="#111" text-anchor="middle">3</text><circle cx="556" cy="252" r="12" fill="#e6a800"/><text x="556" y="257" font-size="14" font-weight="700" fill="#111" text-anchor="middle">4</text></svg>
+    <p class="cap">Redesenhado na escala a partir do seu PDF (posições aproximadas: o PDF foi feito sobre o meu desenho, que tem escala). Números em amarelo = pontos de atenção abaixo.</p>
+    <p><b>O que está bom:</b> a circulação fecha em <b>anel</b> (corredor de cima → área aberta da direita → corredor de baixo), então dois robôs nunca ficam presos num corredor sem saída. A área aberta entre as mesas de cima e as de baixo tem ~2,5 m: boa para cruzar. Mesas encostadas nas paredes e servidas pelo meio: certo.</p>
+    <ol>
+      <li><b>Totem C estreita o corredor de cima.</b> O totem sai 34 cm da parede e fica bem na altura da ilha 1: ali o corredor de 1,90 vira <b>~1,56 m</b>. Dois robôs não se cruzam nesse ponto (passam um de cada vez). Solução simples: puxar a ilha 1 uns 35 cm para baixo <i>não dá</i> (o corredor de baixo perde); melhor <b>trocar o C de lugar</b> para um trecho da parede onde não há ilha na frente (por exemplo x ≈ 6,5–7, antes das mesas de cima), ou aceitar este trecho como mão única.</li>
+      <li><b>Totem A também estreita o corredor de baixo.</b> A ilha 2 fica de frente para o A: sobra <b>~1,44–1,50 m</b> entre o totem e a ilha. É mão única nesse ponto. E a mesinha encostada ao lado do A (x ≈ 6,5–7,3) estreita mais um pouco a passagem para a direita. Confira com a trena a distância totem A ↔ ilha 2.</li>
+      <li><b>Totem B ficou atrás das mesas do fundo?</b> No desenho, a parede do fundo está toda ocupada por mesas. A mesa (75 cm) não tapa a fita (1,16–1,72 m), então o robô ainda vê o B por cima dela, <b>desde que nada alto fique em cima da mesa</b> (monitor, impressora 3D, caixa). Onde o B está agora?</li>
+      <li><b>Passagens diagonais:</b> ilha 2 ↔ mesas de cima <b>1,50 m</b> (mão única) e ilha 2 ↔ mesas de baixo <b>~1,8 m</b> (mão dupla no limite). Funcionam, mas são os pontos onde os dois robôs vão se encontrar com mais frequência: nos testes de cruzamento, mande um por cima e outro por baixo da ilha 2.</li>
+    </ol>
+    <p><b>Totens no mapa:</b> como os robôs vão passar a 1–1,5 m dos totens A e C, eles entram no mapa novo como <b>áreas</b> (com a margem de 50 cm), senão o planejador pode traçar rota raspando neles.</p>
+    <p><b>Ainda falta:</b> as bases não estão no desenho. Onde ficam (em qual corredor) e para que lado o robô olha? Com o desenho, a área livre perto da porta é pequena (giro da porta 1,20 m); o fim do corredor de baixo, perto da porta, só serve se as bases ficarem fora do giro da porta.</p>
+  </div>
+
+  <div class="agora" id="arrumacao" style="border-left-color:var(--fita)">
+    <p><b>SUA ARRUMAÇÃO (08/12): avaliação</b></p>
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Planta com a arrumação de 08/12"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--cobt)"/></marker></defs><rect x="70" y="60.0" width="849" height="416" fill="none" stroke="currentColor" stroke-width="5"/><rect x="74" y="472" width="63" height="8" fill="var(--bg)" stroke="currentColor"/><path d="M74,476 A63,63 0 0 0 136,413" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><text x="105" y="497" font-size="13" fill="currentColor" text-anchor="middle" >porta</text><rect x="70" y="253" width="35" height="139" fill="var(--mesa)" stroke="currentColor"/><text x="88" y="323" font-size="12" fill="currentColor" text-anchor="middle" transform="rotate(-90 88 323)">armário</text><rect x="70" y="204" width="35" height="49" fill="var(--mesa)" stroke="currentColor" stroke-dasharray="4 3" fill-opacity=".5"/><text x="88" y="229" font-size="11" fill="currentColor" text-anchor="middle" transform="rotate(-90 88 229)">0,70</text><rect x="232" y="253" width="83" height="139" fill="var(--mesa)" /><text x="274" y="318" font-size="13" fill="currentColor" text-anchor="middle" >ilha 1</text><text x="274" y="336" font-size="12" fill="var(--mut)" text-anchor="middle" >1,18 × 1,98</text><rect x="414" y="288" width="83" height="69" fill="var(--mesa)" /><text x="456" y="318" font-size="13" fill="currentColor" text-anchor="middle" >ilha 2</text><text x="456" y="336" font-size="12" fill="var(--mut)" text-anchor="middle" >1,18 × 0,985</text><line x1="122" y1="476" x2="122" y2="392" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="130" y="439" font-size="14" font-weight="700" fill="var(--cobt)" text-anchor="start">1,20 (porta)</text><line x1="105" y1="234" x2="232" y2="234" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="169" y="226" font-size="14" font-weight="700" fill="var(--cobt)" text-anchor="middle">1,82 · mão dupla (limite)</text><line x1="315" y1="269" x2="414" y2="269" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m3)" marker-end="url(#m3)"/><text x="365" y="261" font-size="14" font-weight="700" fill="var(--cobt)" text-anchor="middle">1,42 · mão única</text><rect x="574" y="423" width="133" height="52" fill="var(--mesa)" fill-opacity=".55"/><text x="640" y="455" font-size="12" fill="currentColor" text-anchor="middle" >mesas encostadas ~1,90 (onde?)</text><rect x="420" y="60" width="133" height="52" fill="var(--mesa)" fill-opacity=".55"/><text x="486" y="91" font-size="12" fill="currentColor" text-anchor="middle" >mesas encostadas ~1,90 (onde?)</text><polygon points="474,476 474,462 484,452 498,452 508,462 508,476" fill="var(--fita)"/><text x="491" y="441" font-size="14" fill="var(--fita)" text-anchor="middle" font-weight="700">A</text><polygon points="276,60 276,74 266,84 252,84 242,74 242,60" fill="var(--fita)"/><text x="259" y="105" font-size="14" fill="var(--fita)" text-anchor="middle" font-weight="700">C</text><polygon points="919,280 905,280 895,270 895,256 905,247 919,247" fill="var(--fita)"/><text x="882" y="269" font-size="14" fill="var(--fita)" text-anchor="end" font-weight="700">B</text><text x="88" y="528" font-size="12" fill="var(--mut)" text-anchor="start" >parede curta (sem totem) →</text></svg>
+    <p class="cap">Desenho a partir da sua descrição. O que eu <b>supus</b> e precisa confirmar: profundidade do armário (desenhei 50 cm), comprimento do armário (desenhei igual à ilha, 1,98 m), posição da ilha 2 (centrada na ilha 1) e onde ficam as mesas encostadas.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Trecho</th><th>Medida</th><th>Avaliação</th></tr></thead>
+      <tbody>
+        <tr><td>Corredores principais</td><td class="n">1,90–2,00 m</td><td><b>Aprovados para mão dupla.</b> Com 1,90 sobram 30 cm entre os corpos; com desvio dos dois robôs para o mesmo lado, pode entrar a zona lenta por um instante (fica devagar, não para).</td></tr>
+        <tr><td>Armário ↔ ilha 1</td><td class="n">1,82 m</td><td><b>Mão dupla no limite.</b> Sobram 22 cm entre os corpos do robô 2. Passa, mas espere a zona lenta com frequência. Se der para afastar a ilha 8 cm (1,90), fica igual aos outros.</td></tr>
+        <tr><td>Ilha 1 ↔ ilha 2</td><td class="n">1,42 m</td><td><b>Mão única, bom.</b> Passa um robô com folga. Nos testes de dois robôs, não mande os dois para este trecho em sentidos contrários: um vai esperar o outro sem fim.</td></tr>
+        <tr><td>Abertura da porta</td><td class="n">1,20 m</td><td><b>Certo deixar livre.</b> Não colocar POI nem base na área de giro da porta. Perto da porta (1 m) o sistema desliga a zona lenta e segue as regras da porta, então essa área deve ficar fora dos caminhos comuns.</td></tr>
+        <tr><td>Vão de 70 cm (armário fixo)</td><td class="n">0,70 m</td><td>Se é um vão vazio, é a medida que “não serve”: o robô não entra e o planejador não usa. Tudo bem se for só nicho do armário; no mapa marcamos como área.</td></tr>
+        <tr><td>Armário em si</td><td class="n">—</td><td>Fica na parede sem totem: <b>não tapa nenhum totem</b>. Se for o armário de ferramentas do T1 (deu falso refletor), deixar portas e objetos brilhantes fechados na altura de 1,44 m.</td></tr>
+        <tr><td>Mesas encostadas</td><td class="n">~1,90 m</td><td>Ok. Só conferir 1,90–2,00 entre a frente delas e qualquer ilha onde os dois robôs passam (ou 1,20 se só um passa).</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Bases (100 cm à frente da atual, lado a lado):</b> boa ideia para carregar. Distância de <b>1,00 m de centro a centro</b> (mínimo 0,90): com o robô 2 de 50 cm ficam 50 cm entre eles para a sua mão e os cabos. Na frente de cada base, <b>1,50 m livres em reta</b> para o robô chegar pelo eixo da fita. Atenção: <b>cada base precisa da sua fita no chão</b>. Hoje os dois robôs usam a mesma fita (fita-01m); a “segunda fita por robô” já estava na lista técnica e vira obrigatória com duas bases. A fita nova entra no mapa novo.</p>
+    <p><b>Para fechar a planta cotada, me mande:</b> 1) profundidade e comprimento do armário; 2) a ilha 2 fica centrada na ilha 1 ou alinhada com algum lado?; 3) em quais paredes estão as mesas encostadas (de que x até que x); 4) onde fica a base hoje (distância das duas paredes mais próximas) e para que lado o robô olha quando está nela.</p>
+  </div>
+
+  <div class="agora">
+    <p><b>Resumo em uma regra:</b> entre mesa, parede ou armário, ou se deixa <b>espaço de corredor</b> (1,20 m para um robô, 2,00 m para dois) ou se <b>encosta</b>. Vão de 30 a 100 cm não serve para nada: o robô não passa e o planejador não usa.</p>
+    <p>As contas vêm das medidas que o sistema já usa: robô de 60 cm de comprimento e até <b>50 cm de largura</b> (robô 2), giro que varre <b>36,6 cm</b> de raio, <b>margem de 50 cm</b> entre o centro do robô e qualquer mesa, e zona lenta de <b>15 cm</b> de cada lado do corpo.</p>
+  </div>
+
+  <h2>Corte do corredor de mão dupla (visto de frente)</h2>
+  <svg viewBox="0 0 900 330" role="img" aria-label="Corte de um corredor de 2 metros com dois robôs lado a lado">
+    <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--cobt)"/></marker></defs>
+    <!-- escala 350 px/m, corredor de 2 m de x=100 a x=800 -->
+    <rect x="20" y="150" width="80" height="120" fill="var(--mesa)"/><text x="60" y="140" font-size="14" fill="currentColor" text-anchor="middle">mesa</text>
+    <rect x="800" y="150" width="80" height="120" fill="var(--mesa)"/><text x="840" y="140" font-size="14" fill="currentColor" text-anchor="middle">mesa</text>
+    <line x1="20" y1="270" x2="880" y2="270" stroke="currentColor" stroke-width="2"/>
+    <!-- robô 1 centro a 0,55 m: x=292,5 ; largura 0,50 = 175 px -->
+    <rect x="205" y="120" width="175" height="150" rx="10" fill="var(--cob)" fill-opacity=".85"/>
+    <text x="292" y="200" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">vai →</text>
+    <rect x="520" y="120" width="175" height="150" rx="10" fill="var(--fita)" fill-opacity=".85"/>
+    <text x="607" y="200" font-size="15" font-weight="600" fill="#fff" text-anchor="middle">← volta</text>
+    <line x1="292" y1="100" x2="292" y2="275" stroke="currentColor" stroke-dasharray="4 3"/>
+    <line x1="607" y1="100" x2="607" y2="275" stroke="currentColor" stroke-dasharray="4 3"/>
+    <!-- cotas -->
+    <line x1="100" y1="300" x2="800" y2="300" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+    <text x="450" y="322" font-size="16" font-weight="700" fill="var(--cobt)" text-anchor="middle">2,00 m entre mesas</text>
+    <line x1="100" y1="80" x2="292" y2="80" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+    <text x="196" y="70" font-size="14" font-weight="600" fill="var(--cobt)" text-anchor="middle">0,55 m</text>
+    <line x1="292" y1="80" x2="607" y2="80" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+    <text x="450" y="70" font-size="14" font-weight="600" fill="var(--cobt)" text-anchor="middle">0,90 m entre os centros</text>
+    <line x1="607" y1="80" x2="800" y2="80" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+    <text x="704" y="70" font-size="14" font-weight="600" fill="var(--cobt)" text-anchor="middle">0,55 m</text>
+    <line x1="380" y1="240" x2="520" y2="240" stroke="currentColor" stroke-width="1.5" marker-start="url(#m)" marker-end="url(#m)"/>
+    <text x="450" y="232" font-size="13" fill="currentColor" text-anchor="middle">40 cm livres</text>
+    <text x="450" y="30" font-size="14" fill="var(--mut)" text-anchor="middle">cada robô na sua faixa (POIs de esquerda e de direita, como em 04/12)</text>
+  </svg>
+  <p class="cap">0,55 m = margem de 50 cm + 5 cm de folga. Com 40 cm entre os corpos, mesmo com 10 cm de desvio de cada robô sobram 20 cm, acima da zona lenta de 15 cm: os dois passam sem frear. O mesmo corte vale para um robô parado servindo uma mesa e outro passando ao lado.</p>
+
+  <h2>Medidas propostas</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Onde</th><th>Mínimo</th><th>Recomendado</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td>Corredor de <b>mão dupla</b> (1 vai, 1 volta)</td><td class="n">1,80 m</td><td class="n">2,00 m</td><td>2 × 0,55 de margem + 0,90 entre os centros. Com 1,80 cada robô fica colado na margem (cancela abaixo de 42 cm).</td></tr>
+      <tr><td>Corredor de <b>mão única</b> (passa 1 robô)</td><td class="n">1,10 m</td><td class="n">1,20 m</td><td>2 × 0,50 de margem já dá 1,00 m, sem nenhuma folga para o desvio de 0–8 cm que medimos.</td></tr>
+      <tr><td>Mesa até <b>parede ou armário</b>, se o robô passa ali</td><td class="n">1,10 m</td><td class="n">1,20 m</td><td>Mesma regra da mesa. Atenção: hoje o editor confere POI só contra mesa, não contra parede (caso do arm-esq a 37 cm em 04/12).</td></tr>
+      <tr><td>Mesa até parede, se o robô <b>não</b> passa ali</td><td class="n">0</td><td class="n">0 (encostar)</td><td>Vão estreito confunde o C1 de baixo e convida a pessoa a ficar no meio.</td></tr>
+      <tr><td><b>Cruzamento ou curva</b> de corredores</td><td class="n">1,80 × 1,80 m</td><td class="n">2,00 × 2,00 m</td><td>O robô 2 anda ~21 cm de lado ao girar; dois robôs podem chegar juntos ao cruzamento.</td></tr>
+      <tr><td><b>Fim de corredor</b> (onde o robô dá meia-volta)</td><td class="n">1,20 m</td><td class="n">evitar</td><td>Corredor sem saída com dois robôs = um espera o outro sem fim (a pausa não cancela). Melhor fechar em anel.</td></tr>
+      <tr><td><b>Bases</b>, lado a lado</td><td class="n">0,90 m</td><td class="n">1,00 m</td><td>Centro a centro. E <b>1,50 m livres em reta</b> na frente de cada fita, fora do corredor de passagem, para chegar pelo eixo da fita.</td></tr>
+      <tr><td>Robô parado <b>servindo</b> uma mesa</td><td class="n">—</td><td class="n">na faixa</td><td>O POI fica a 0,55 m da mesa, dentro da faixa do próprio lado: num corredor de 2 m o outro robô continua passando.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Planta-exemplo (para discutir, não para montar ainda)</h2>
+  <svg viewBox="0 0 1000 560" role="img" aria-label="Planta-exemplo da sala com corredor central de 2 metros">
+    <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--cobt)"/></marker></defs>
+    <!-- escala 70 px/m, origem x=70, y=60; y do desenho = 60+(5,94-y)*70 ; parede do A embaixo -->
+    <rect x="70" y="60" width="849" height="416" fill="none" stroke="currentColor" stroke-width="5"/>
+    <rect x="66" y="413" width="8" height="63" fill="var(--bg)" stroke="currentColor"/><text x="82" y="455" font-size="13" fill="currentColor">porta</text>
+    <!-- corredor central y 1,97..3,97 -> desenho 198..338 -->
+    <rect x="72" y="198" width="845" height="140" fill="var(--ok)"/>
+    <text x="560" y="262" font-size="16" font-weight="700" fill="currentColor" text-anchor="middle">corredor de mão dupla · 2,00 m</text>
+    <text x="560" y="284" font-size="13" fill="var(--mut)" text-anchor="middle">faixa de ida ↑ e de volta ↓ (POIs esq/dir)</text>
+    <!-- mesas lado do A (embaixo): faixa y 0..1,97 -> 338..476; ilhas com corredores transversais de 1,2 m (84 px) -->
+    <g fill="var(--mesa)">
+      <rect x="250" y="352" width="168" height="124"/>
+      <rect x="600" y="352" width="168" height="124"/>
+      <rect x="300" y="60" width="168" height="124"/>
+      <rect x="600" y="60" width="168" height="124"/>
+    </g>
+    <text x="334" y="420" font-size="13" fill="currentColor" text-anchor="middle">mesas</text>
+    <text x="684" y="420" font-size="13" fill="currentColor" text-anchor="middle">mesas</text>
+    <text x="384" y="126" font-size="13" fill="currentColor" text-anchor="middle">mesas</text>
+    <text x="684" y="126" font-size="13" fill="currentColor" text-anchor="middle">mesas</text>
+    <!-- totens -->
+    <polygon points="474,476 474,462 484,452 498,452 508,462 508,476" fill="var(--fita)"/><text x="491" y="446" font-size="14" font-weight="700" fill="var(--fita)" text-anchor="middle">A</text>
+    <polygon points="238,60 238,74 248,84 262,84 272,74 272,60" fill="var(--fita)"/><text x="255" y="102" font-size="14" font-weight="700" fill="var(--fita)" text-anchor="middle">C</text>
+    <polygon points="919,246 905,246 895,256 895,270 905,280 919,280" fill="var(--fita)"/><text x="886" y="268" font-size="14" font-weight="700" fill="var(--fita)" text-anchor="end">B</text>
+    <!-- bases -->
+    <rect x="96" y="220" width="42" height="30" fill="var(--cob)"/><rect x="96" y="290" width="42" height="30" fill="var(--cob)"/>
+    <text x="150" y="240" font-size="13" fill="currentColor">base 1</text><text x="150" y="310" font-size="13" fill="currentColor">base 2</text>
+    <!-- cotas -->
+    <line x1="950" y1="198" x2="950" y2="338" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m2)" marker-end="url(#m2)"/>
+    <text x="960" y="272" font-size="14" font-weight="700" fill="var(--cobt)">2,0</text>
+    <line x1="418" y1="500" x2="600" y2="500" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m2)" marker-end="url(#m2)"/>
+    <text x="509" y="524" font-size="14" font-weight="700" fill="var(--cobt)" text-anchor="middle">passagem transversal (≥ 1,2)</text>
+    <line x1="40" y1="338" x2="40" y2="476" stroke="var(--cobt)" stroke-width="2" marker-start="url(#m2)" marker-end="url(#m2)"/>
+    <text x="34" y="412" font-size="14" font-weight="700" fill="var(--cobt)" text-anchor="end">1,97</text>
+  </svg>
+  <p class="cap">Largura 5,94 m = 2,00 de corredor + 1,97 para mesas de cada lado. As ilhas de mesas ficam encostadas na parede (sem corredor atrás) e são servidas pelo corredor central e pelas passagens transversais de 1,20 m. Um corredor de parede de 1,20 m nos dois lados não cabe junto com o central: 1,20 + mesa 0,80 + 2,00 + 0,80 + 1,20 = 6,00 m, 6 cm a mais que a sala. As bases ficam no fim do corredor, chegando em reta pelo eixo das fitas, longe da porta. Tamanho e quantidade de mesas aqui são só exemplo.</p>
+
+  <h2>Cuidados que valem para qualquer arrumação</h2>
+  <ul>
+    <li><b>Linha dos totens a 1,44 m livre.</b> Mesa (75 cm) não atrapalha; armário alto, painel, banner, cabide, pessoa parada atrapalham. Do corredor principal o robô precisa ver pelo menos 2 totens a até ~7 m.</li>
+    <li><b>Nada brilhante perto da altura do C1</b> (o armário de ferramentas deu falso refletor no T1). Impressão sempre fosca.</li>
+    <li><b>Robô 1 e o tubo do Aurora:</b> andando para o fundo, o B fica justamente na frente, escondido. Na arrumação nova vale pensar num 4º totem perto do fundo, fora do eixo do corredor (por exemplo na parede oposta, x ≈ 9,5 m). Proponho com números depois do mapa.</li>
+    <li><b>Mesa com lateral vazada</b> a 22 cm (só pernas): o C1 de baixo vê pouco, como a M10. Se der, use as de lateral fechada nas bordas do corredor.</li>
+    <li><b>Sol:</b> a fita perdeu 7 de q com sol direto (03/12). Cortina fechada nos testes de comparação.</li>
+    <li><b>Software, não espaço:</b> o espaço deixa os dois robôs passarem, mas quem escolhe a faixa são os POIs de esquerda e direita. Se os dois mirarem a mesma faixa, um espera o outro e pede licença (funcionou em 04/12). Corredor sem saída continua sendo o caso que trava.</li>
+  </ul>
+
+  <div class="agora" style="margin-top:28px">
+    <p><b>Para eu desenhar a planta de verdade, cotada, preciso de:</b></p>
+    <ol>
+      <li>Quantas mesas e o tamanho de cada tipo (comprimento × largura).</li>
+      <li>Onde ficam os armários e o que não pode sair do lugar (tomadas, pia, quadro, janelas).</li>
+      <li>Onde você quer as bases e os pontos de serviço (quais mesas são atendidas).</li>
+    </ol>
+    <p>Com isso faço a planta, confiro a visão dos totens em cada trecho de corredor e só então você arruma a sala e remapeamos.</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Três totens — varredura 08/12</title>
+<meta name="claude:search" content="Relatório de uma varredura do LiDAR de cima de um robô de serviço parado, procurando três totens com fita refletiva. Mostra um desenho visto de cima com os pontos da sala, os totens destacados e o setor cego, e uma tabela de intensidades de duas varreduras, antes e depois de girar o robô.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: folha de bancada, objetiva, resultado primeiro.
+   IDEA: folha de dados de ensaio: faixa de título, desenho medido, tabela.
+   PICTURE: a sala vista pelo C1 de cima, de cima, com os totens em magenta e o setor cego.
+   COLOUR and TYPE: cobalto na faixa, branco, preto, magenta para a fita; Space Grotesk + Inter.
+   LAYOUT: faixa, AGORA, desenho + números, tabela, hipóteses, próximo passo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mut:light-dark(#5b6170,#9aa2b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dbea,#26304d);--cob:#1240e0;--fita:#d6336c;--cego:#e6a800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:22px;margin-top:1.6em}
+.strip{background:var(--cob);color:#fff;padding:22px max(5vw,16px)}
+.strip p{margin:.2em 0 0;opacity:.85}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:auto}
+.agora{background:var(--zone);border-left:4px solid var(--cob);padding:16px 20px;margin-bottom:24px}
+.agora p{margin:.3em 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;aspect-ratio:1/1;max-height:640px;border:1px solid var(--line);background:var(--zone)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.big div{border:1px solid var(--line);padding:12px}
+.big b{display:block;font:600 clamp(26px,4vw,36px)/1 "Space Grotesk",sans-serif}
+.big span{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+ol li,ul li{margin:.35em 0}
+.small{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="strip">
+  <h1>Os 3 totens funcionam: posição do robô com erro de 3–5 cm na marca, e o tubo do Aurora é o que mais atrapalha</h1>
+  <p>Robô 1, C1 de cima, 08/12/2026: 2 varreduras na base + 10 gravações em 5 pontos da grade (1-1, 3-4, 6-2, 8-3, 10-3) · 155 voltas cada · serviço parado só durante cada gravação e religado</p>
+</div>
+
+<div class="band">
+  <div class="agora" style="border-left-color:#1240e0" id="resultado-trena">
+    <p><b>RESULTADO COM A TRENA (1 = 6,01 m · 2 = 2,698 m · 3 = 3,034 m)</b></p>
+    <p>Refiz a conta da posição do robô usando só os 3 totens nas posições da trena (centro encaixado, totens até 8 m):</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ponto</th><th>Totens usados</th><th>Erro da posição × marca do chão</th><th>Concordância entre os totens</th><th>Observação</th></tr></thead>
+      <tbody><tr><td>1-1 G</td><td>A C</td><td class="n">26 cm</td><td class="n">6 cm</td><td>girado à mão</td></tr><tr><td>3-4 F</td><td>A C</td><td class="n">16 cm</td><td class="n">4 cm</td><td>C a só 1,56 m</td></tr><tr><td>6-2 F</td><td>A B C</td><td class="n">5 cm</td><td class="n">2 cm</td><td></td></tr><tr><td>8-3 F</td><td>A C</td><td class="n">3 cm</td><td class="n">5 cm</td><td></td></tr><tr><td>8-3 G</td><td>A B C</td><td class="n">20 cm</td><td class="n">4 cm</td><td>girado à mão</td></tr><tr><td>10-3 F</td><td>A C</td><td class="n">4 cm</td><td class="n">2 cm</td><td></td></tr><tr><td>10-3 G</td><td>A B C</td><td class="n">19 cm</td><td class="n">3 cm</td><td>girado à mão</td></tr></tbody>
+    </table></div>
+    <ul>
+      <li><b>Robô posto na marca de frente (F), longe de totem muito perto: erro de 3 a 5 cm</b> (6-2, 8-3, 10-3). É o tamanho do erro de colocar o robô à mão na marca.</li>
+      <li><b>Nos pontos girados à mão, o erro sobe para 19–26 cm, quase todo para o mesmo lado (+16 a +18 cm em y).</b> É o giro: o robô gira em torno das rodas, não da frente, então a frente sai do “+”. Os totens “perceberam” esse deslocamento.</li>
+      <li><b>3-4 F (16 cm):</b> o C estava a só 1,56 m. Perto assim o robô vê 2–3 faces de lado e o encaixe fica menos firme. Vale a regra: totem a menos de ~2 m pesa menos.</li>
+      <li><b>“Concordância entre os totens” de 2 a 6 cm</b> em todos os pontos: é quanto as distâncias medidas aos totens discordam entre si depois do melhor encaixe. Não depende de onde o robô foi posto, por isso é a melhor medida da <b>precisão dos próprios totens</b>.</li>
+      <li><b>Pelo meio da face</b> (o jeito antigo) a concordância fica em 18–33 cm, e o erro chega a 35 cm. Fica decidido o <b>centro encaixado</b>.</li>
+      <li>As posições que o robô tinha calculado para os totens (página abaixo) erravam 12 cm (A), 5 cm (C) e 6 cm (B), porque saíram do robô posto à mão. As da trena entram como lista oficial.</li>
+    </ul>
+    <p><b>Conclusão para o mapeamento:</b> os 3 totens dão posição com erro de poucos centímetros quando o robô vê 2 ou 3 deles entre ~2 e 7 m. Pode remapear com eles no lugar; a lista dos totens é esta: <b>A (6,01; 0) · C (2,698; 5,94) · B (12,13; 3,034)</b>, em metros a partir da parede curta da porta (x) e da parede do A (y).</p>
+  </div>
+
+  <div class="agora" style="border-left-color:#1240e0" id="medir">
+    <p><b>As 3 medidas de trena (desenho visto de cima) — feitas</b></p>
+    <svg viewBox="0 0 1000 560" style="width:100%;height:auto;display:block" role="img" aria-label="Planta da sala com as três medidas de trena">
+<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1240e0"/></marker></defs>
+<rect x="70" y="60.0" width="849.1" height="415.8" fill="none" stroke="currentColor" stroke-width="5"/>
+<rect x="66" y="412.8" width="8" height="63.0" fill="var(--bg)" stroke="currentColor"/>
+<text x="80" y="449.3" font-size="14" fill="currentColor">porta</text>
+<text x="56" y="267.9" font-size="15" font-weight="600" fill="currentColor" text-anchor="middle" transform="rotate(-90 56 267.9)">parede curta (da porta) = ZERO</text>
+<text x="494.55" y="521.8" font-size="15" font-weight="600" fill="currentColor" text-anchor="middle">parede do 1º totem (A)</text>
+<text x="614.55" y="46.0" font-size="15" font-weight="600" fill="currentColor" text-anchor="middle">parede oposta</text>
+<text x="935.1" y="327.9" font-size="15" font-weight="600" fill="currentColor" text-anchor="middle" transform="rotate(90 935.1 327.9)">parede do fundo</text>
+<polygon points="482.3,475.8 482.3,461.8 492.1,451.9 506.1,451.9 515.9,461.8 515.9,475.8" fill="#d6336c" fill-opacity=".25" stroke="#d6336c" stroke-width="3"/>
+<polygon points="279.3,60.0 279.3,74.0 269.5,83.9 255.5,83.9 245.7,74.0 245.7,60.0" fill="#d6336c" fill-opacity=".25" stroke="#d6336c" stroke-width="3"/>
+<polygon points="919.1,284.7 905.1,284.7 895.2,274.9 895.2,260.9 905.1,251.1 919.1,251.1" fill="#d6336c" fill-opacity=".25" stroke="#d6336c" stroke-width="3"/>
+<text x="499.09999999999997" y="442.00000000000006" font-size="18" font-weight="700" fill="#d6336c" text-anchor="middle">A</text>
+<text x="262.5" y="107.79999999999998" font-size="18" font-weight="700" fill="#d6336c" text-anchor="middle">C</text>
+<text x="881.3000000000001" y="273.9" font-size="18" font-weight="700" fill="#d6336c" text-anchor="end">B</text>
+<line x1="499.09999999999997" y1="441.8" x2="499.09999999999997" y2="487.8" stroke="#1240e0" stroke-dasharray="4 3"/>
+<line x1="262.5" y1="94.0" x2="262.5" y2="48.0" stroke="#1240e0" stroke-dasharray="4 3"/>
+<line x1="885.1" y1="267.9" x2="931.1" y2="267.9" stroke="#1240e0" stroke-dasharray="4 3"/>
+<line x1="74" y1="497.8" x2="499.09999999999997" y2="497.8" stroke="#1240e0" stroke-width="3" marker-end="url(#pt)" marker-start="url(#pt)"/>
+<rect x="214.20000000000005" y="473.8" width="140" height="22" fill="var(--bg)"/>
+<text x="284.20000000000005" y="490.8" font-size="16" font-weight="700" fill="#1240e0" text-anchor="middle">medida 1 (≈ 6,1 m)</text>
+<line x1="74" y1="38.0" x2="262.5" y2="38.0" stroke="#1240e0" stroke-width="3" marker-end="url(#pt)" marker-start="url(#pt)"/>
+<text x="165.9" y="82.0" font-size="16" font-weight="700" fill="#1240e0" text-anchor="middle">medida 2 (≈ 2,8 m)</text>
+<line x1="941.1" y1="471.8" x2="941.1" y2="267.9" stroke="#1240e0" stroke-width="3" marker-end="url(#pt)" marker-start="url(#pt)"/>
+<text x="905.1" y="384.80000000000007" font-size="16" font-weight="700" fill="#1240e0" text-anchor="end">medida 3 (≈ 3,0 m)</text>
+<text x="905.1" y="404.80000000000007" font-size="13" fill="currentColor" text-anchor="end">a partir da parede do A</text>
+</svg>
+    <p class="small">Valores com “≈” são o que o robô calculou, só para você conferir se está medindo o lugar certo. Posição da porta aproximada.</p>
+    <ol>
+      <li><b>Medida 1, totem A:</b> trena encostada na parede do A, da <b>parede curta da porta</b> (zero) até o <b>meio do totem A</b>.</li>
+      <li><b>Medida 2, totem C:</b> trena encostada na parede oposta, também da <b>parede curta da porta</b> até o <b>meio do totem C</b>.</li>
+      <li><b>Medida 3, totem B:</b> trena encostada na parede do fundo, da <b>parede do totem A</b> até o <b>meio do totem B</b>.</li>
+    </ol>
+    <p><b>Onde é o “meio do totem”:</b> é o meio da face do centro (a face da frente, a que fica paralela à parede). É o mesmo ponto onde a linha pontilhada azul toca a parede no desenho: totem de 5 faces de 20 cm, a face do meio tem 10 cm para cada lado desse ponto.</p>
+    <p>Me mande os 3 números assim: <b>“1 = …, 2 = …, 3 = …”</b>.</p>
+  </div>
+
+  <div class="agora">
+    <p><b>CONCLUSÃO DA VOLTA PELA SALA (5 pontos, 10 gravações)</b></p>
+    <ol>
+      <li><b>Os totens são vistos com folga.</b> Em todas as gravações a fita deu q 35–55 contra 20–35 da parede, sem nenhum falso refletor na sala. Totem que estava à vista apareceu em 89–100% das voltas.</li>
+      <li><b>O que mais esconde totem é o tubo do Aurora no robô 1.</b> De frente para o fundo (F), o robô viu 3 de 3 só no 6-2. Em 1-1, 3-4, 8-3 e 10-3 um totem caiu atrás do tubo (o B três vezes, o A uma). Girado ~45°, viu 3 de 3 em todos os pontos onde girou. O robô 2 não tem esse tubo.</li>
+      <li><b>Distância boa: até ~7 m.</b> Com os totens entre 2 e 5,5 m as distâncias entre eles batem com a trena em 1–8 cm. A 7 m e com face de lado chega a 14–17 cm. A 11 m, 35 cm: lá longe o totem serve para ser visto, não para medir.</li>
+      <li><b>Qual ponto do totem usar:</b> o robô deve achar o <b>centro da base</b> encaixando a forma do meio octógono, e não o meio da face que ele vê. Prova: pelo encaixe, os três centros caem em cima das paredes (A a 6 cm da parede do protótipo, B a 5 cm da parede do fundo, C a 6 cm da parede oposta). Pelo meio da face, eles “flutuam” 30 cm para dentro da sala, e mudam conforme o lado de onde o robô olha.</li>
+      <li><b>Posição do robô só pelos totens</b> (cada ponto calculado com os totens medidos nos <i>outros</i> pontos): erro de <b>7 a 16 cm</b> em relação à marca do chão, com o centro encaixado (com o meio da face: 7–32 cm). Parte desse erro não é do totem: o “mapa dos totens” saiu do robô posto à mão nas marcas, com rumo errado em até 3,7°, e no giro à mão a frente sai do “+”.</li>
+    </ol>
+    <p><b>Posição dos totens que o robô calculou</b> (x a partir da parede curta da porta, y a partir da parede do protótipo; centro da base):</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Totem</th><th>x</th><th>y</th><th>Parede</th></tr></thead>
+      <tbody>
+        <tr><td>A (protótipo)</td><td class="n">6,13 m</td><td class="n">0,06 m</td><td>do protótipo (em 02/12 a trena deu x = 5,99)</td></tr>
+        <tr><td>B (fundo)</td><td class="n">12,18 m</td><td class="n">2,97 m</td><td>fundo (sala tem 12,13 m)</td></tr>
+        <tr><td>C (parede oposta)</td><td class="n">2,75 m</td><td class="n">5,88 m</td><td>oposta (sala tem 5,94 m)</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Para o mapeamento novo, minha recomendação:</b></p>
+    <ul>
+      <li>Remapear <b>com os 3 totens no lugar</b>, sem mexer neles depois. No mapa do C1 eles são só um pequeno volume na parede; a posição deles fica numa lista à parte, como combinado em 01/12.</li>
+      <li>Essa lista deve vir da <b>trena</b>, não do robô: 3 medidas simples (próximo passo abaixo). Com ela recalculo os 10 pontos de hoje e fica separado quanto do erro é do totem e quanto é da colocação à mão.</li>
+      <li>Usar no cálculo só totem a até ~7 m, e o centro encaixado.</li>
+      <li>Para o robô 1, a sala precisa de mais um totem perto do fundo, fora do eixo do corredor (o B fica justamente na frente quando ele anda para o fundo). Isso eu proponho depois do recálculo, com números.</li>
+    </ul>
+    <p><b>PRÓXIMO PASSO (seu, com a trena):</b> para cada totem, a distância da <b>parede curta da porta até o meio do totem</b> (o x), medida junto à parede onde ele está. Para o B, que fica no fundo, meça da <b>parede do protótipo até o meio dele</b> (o y). São 3 números: x do A, x do C e y do B.</p>
+  </div>
+
+  <div class="agora" style="border-left-color:var(--cego)" id="pontos">
+    <p><b>Resultados por ponto</b></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Ponto</th><th>Totens vistos</th><th>Detalhe</th></tr></thead>
+      <tbody>
+        <tr><td>1-1 F</td><td class="n">1 de 3</td><td>B a <b>11,5 m</b>, q 49–53, em 91% das voltas (bom resultado para essa distância). A deve estar a ~10°, <b>atrás do tubo do Aurora</b>. C não aparece: tem um objeto a <b>30 cm à esquerda</b> e atrás do robô (de 220° a 295°, na altura do C1) que tapa esse lado. Próximo: girar ~30° para a esquerda (1-1 G).</td></tr>
+        <tr><td>1-1 G (girado ~56° para a esquerda)</td><td class="n">3 de 3</td><td>C a 5,23 m, q 52–54, 90% das voltas · A a 5,15 m, q 38–45 (face de lado, 33 cm), 100% · B a 11,3 m, q 49–51, 91%. <b>Distâncias entre totens:</b> A–C 6,31 m (trena 6,30, ok) · A–B 6,63 m (trena 6,25, <b>+38 cm</b>) · B–C 9,54 m (trena 9,20, <b>+34 cm</b>). Os dois pares com erro são os que usam o B a 11 m: <b>a 11 m a posição do totem já erra ~35 cm</b>. Confirma a regra de projeto de 01/12: totem só conta até ~8 m.</td></tr>
+        <tr><td>3-4 F</td><td class="n">2 de 3</td><td>C a <b>1,56 m</b> à esquerda, q 52–53, 100% · A a 5,05 m, q 37–42 (face bem de lado), 100% · B (a ~9,5 m) cai <b>atrás do tubo do Aurora</b>: nessa direção só aparece parede a 9,8 m com q 12–14. A–C deu 6,16 m (trena 6,30, −14 cm). Suspeita: eu marco o meio da face que o robô vê, não o centro do totem; com o C a 1,5 m e o A de lado, isso puxa os dois pontos para perto do robô. Vou recalcular no fim encaixando a forma inteira do totem.</td></tr>
+        <tr><td>6-2 F</td><td class="n"><b>3 de 3</b></td><td>A a 1,71 m à direita, q 52–53 · C a 4,51 m atrás-esquerda, q 51–55 · B a 6,37 m à frente, q 50–55. Todos em 100% das voltas, sem girar. Distâncias: A–B 6,44 (trena 6,25, +19 cm) · A–C 6,14 (6,30, −16 cm) · B–C 9,28 (9,20, +8 cm). Os erros mudam de ponto para ponto conforme a face que o robô vê, o que reforça a suspeita do “meio da face × centro do totem”.</td></tr>
+        <tr><td>8-3 F</td><td class="n">2 de 3</td><td>A a 3,01 m atrás-direita, q 47–48 · C a 5,31 m atrás-esquerda, q 54 · B (a ~4,3 m, à frente) <b>atrás do tubo do Aurora</b>. A–C 6,28 m (trena 6,30, −2 cm). Próximo: girar ~45° (8-3 G).</td></tr>
+        <tr><td>8-3 G (girado ~45° para a esquerda)</td><td class="n"><b>3 de 3</b></td><td>B a 4,20 m, q 54–55 · A a 2,92 m, q 46–48 · C a 5,49 m, q 53–55 (96% das voltas). <b>Melhor ponto até agora:</b> A–B 6,30 (trena 6,25, +5 cm) · A–C 6,29 (6,30, −1 cm) · B–C 9,28 (9,20, +8 cm). Com os 3 totens entre 3 e 5,5 m, as distâncias batem com a trena.</td></tr>
+        <tr><td>10-3 F</td><td class="n">2 de 3</td><td>A a 4,29 m atrás-direita, q 35–44 (face bem de lado, 28 cm) · C a 7,09 m atrás-esquerda, q 53–54 (96%) · B a ~2,4 m à frente, só a pontinha aparece na beira do tubo do Aurora (2 pontos, não conta). A–C 6,44 m (trena 6,30, +14 cm: C a 7 m e A de lado). Próximo: girar ~45° (10-3 G).</td></tr>
+        <tr><td>10-3 G (girado ~45° para a esquerda)</td><td class="n"><b>3 de 3</b></td><td>B a 2,21 m, q 53 · A a 4,28 m, q 38–46 · C a 7,24 m, q 53–54 (89%). A–B 6,26 (trena 6,25, +1 cm) · B–C 9,27 (9,20, +7 cm) · A–C 6,47 (6,30, +17 cm: C a 7 m e A de lado).</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="agora" style="border-left-color:var(--fita)">
+    <p><b>Trena × robô (distância entre os centros dos totens):</b></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Par</th><th>Trena</th><th>Robô</th><th>Diferença</th></tr></thead>
+      <tbody>
+        <tr><td>A–B</td><td class="n">6,25 m</td><td class="n">6,26 m</td><td class="n">+1 cm</td></tr>
+        <tr><td>A–C</td><td class="n">6,30 m</td><td class="n">6,28 m</td><td class="n">−2 cm</td></tr>
+        <tr><td>B–C</td><td class="n">9,20 m</td><td class="n">9,26 m</td><td class="n">+6 cm</td></tr>
+      </tbody>
+    </table></div>
+    <p>Dois pares batem com 1–2 cm, dentro do que medimos no T1 (mediana 3 cm). O B–C ficou 6 cm acima. Pode ser a trena (9,2 m é difícil de esticar reto, de centro a centro) ou o jeito como calculo o centro: hoje uso o meio da face que o robô vê, e não o centro do hexágono. Vou separar as duas coisas na volta pela sala: se o erro do B–C aparecer igual de outros pontos, é a trena; se mudar com o ponto, é o cálculo do centro.</p>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="fig"><svg id="s" role="img" aria-label="Sala vista de cima pelo C1 do robô 1"></svg></div>
+      <div class="leg">
+        <span><i style="background:var(--mut)"></i>parede e móveis (pontos comuns)</span>
+        <span><i style="background:var(--fita)"></i>fita refletiva</span>
+        <span><i style="background:var(--cego);opacity:.6"></i>ponto cego do robô 1 (353°–14°)</span>
+      </div>
+      <p class="small">2ª varredura (robô girado). Desenho com a frente do robô para cima. Ângulos do próprio C1, contados no sentido horário a partir da frente. Grade de 1 m.</p>
+    </div>
+    <div>
+      <div class="big">
+        <div><b>3/3</b><span>totens vistos (girado)</span></div>
+        <div><b>100%</b><span>das voltas viram os 3</span></div>
+        <div><b>21°</b><span>de ponto cego, bem na frente</span></div>
+      </div>
+      <h2 style="margin-top:0">Intensidades (q, de 0 a 63)</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Totem</th><th>Varredura</th><th>Ângulo</th><th>Dist.</th><th>q fita</th><th>q parede</th><th>Pontos/volta</th><th>Largura vista</th></tr></thead>
+        <tbody>
+          <tr><td>A (protótipo)</td><td>14:46</td><td class="n">102°</td><td class="n">2,50 m</td><td class="n">49–52</td><td class="n">27–28</td><td class="n">11</td><td class="n">35 cm</td></tr>
+          <tr><td>A (protótipo)</td><td>15:02</td><td class="n">173°</td><td class="n">2,43 m</td><td class="n">47–49</td><td class="n">~27</td><td class="n">12</td><td class="n">36 cm</td></tr>
+          <tr><td>B (fundo)</td><td>14:46</td><td class="n">217°</td><td class="n">4,75 m</td><td class="n">52–54</td><td class="n">20–25</td><td class="n">8</td><td class="n">48 cm</td></tr>
+          <tr><td>B (fundo)</td><td>15:02</td><td class="n">283°</td><td class="n">5,01 m</td><td class="n">53–55</td><td class="n">20–25</td><td class="n">8</td><td class="n">50 cm</td></tr>
+          <tr><td>C (parede oposta)</td><td>14:46</td><td colspan="6">escondido atrás do tubo do Aurora (ponto cego 353°–14°)</td></tr>
+          <tr><td>C (parede oposta)</td><td>15:02</td><td class="n">60°</td><td class="n">4,93 m</td><td class="n">52–55</td><td class="n">~22</td><td class="n">7</td><td class="n">43 cm</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Nomes A/B/C pela distância e pelo lado: confira se o “A” a ~2,5 m é mesmo o protótipo da parede. Distâncias entre os totens medidas pelo robô (2ª varredura): A–B 6,26 m · A–C 6,28 m · B–C 9,26 m. Vale conferir com a trena: é o primeiro teste de exatidão dos totens novos.</p>
+      <p>Os 3 totens estão <b>muito bem marcados</b>: a fita dá <b>mais que o dobro</b> da parede ao lado e passou pela regra do totem (forma + largura) em <b>todas as voltas</b>. Os dois novos, a ~5 m, dão q 52–55, mais alto até que a Fase 0 a 4 m (47–49): faces de 56 cm bem de frente. Nenhum falso refletor apareceu na sala (nada fora dos totens passa de q 30).</p>
+    </div>
+  </div>
+
+  <h2>1ª varredura (14:46): como procurei o terceiro</h2>
+  <ul>
+    <li><b>Toda a volta, grau a grau.</b> Fora dos 2 totens, nada passa de q 30. O único ponto “quase” foi a 173°, 6,6 m, q 29–30, 1 ponto só, em 28% das voltas: é parede (a fita a 6 m daria 44–46 e vários pontos).</li>
+    <li><b>O ponto cego.</b> Entre 353° e 14° (21°, bem na frente do robô) o C1 só vê o suporte do Aurora a 11 cm (q 49, aquele objeto colado). Lá fora, à frente, a parede está a ~5,6 m. <b>Se o terceiro totem estiver nessa direção, o robô 1 nunca o verá parado nessa posição.</b></li>
+    <li><b>Passagem de alguém.</b> Entre 160° e 186° apareceram leituras de vez em quando a 3,7–4,7 m (pessoa andando). Isso só tapa por instantes; não explica sumir em todas as voltas.</li>
+  </ul>
+
+  <h2>Hipóteses que eu tinha levantado (a 1ª se confirmou)</h2>
+  <ol>
+    <li><b>Está no ponto cego do robô 1</b> (à frente, ±10°). É o mesmo caso do 1-1 F de 03/12, em que o totem caiu a 9° e o robô 1 ficou cego. O robô 2 não tem esse suporte e veria.</li>
+    <li><b>Alguma coisa entre o robô e ele</b> na altura de 1,44 m (pessoa parada, armário, tela, outro totem na linha).</li>
+    <li><b>O feixe passa acima ou abaixo da fita.</b> Com 56 cm de faixa centrada a 1,44 m isso só aconteceria muito longe (passa de 10 m) ou se a faixa não estiver mesmo na altura do C1 de cima (1,438 m).</li>
+    <li><b>Face muito de lado</b> para o robô: com hexágono, o pior ângulo é 30°, que ainda dá q ~45. Não explica sumir de vez.</li>
+  </ol>
+
+  <p class="small">Arquivos crus: data/bancada_fita/robo1/20261208_144644_TRES_TOTENS_0812.jsonl e 20261208_150242_TRES_TOTENS_GIRO_0812.jsonl, mais 20261208_15*_P_&lt;ponto&gt;_&lt;F|G&gt;.jsonl (10 gravações da volta pela sala) (no PC e na Pi). Análise com a mesma regra do T3 (scripts/falso_refletor.py).</p>
+</div>
+
+<script>
+{
+const P=[[14.4,4.31,23],[15.1,4.36,23],[15.8,4.4,13],[17.1,4.47,1],[18.0,4.57,2],[18.6,4.62,3],[19.3,4.67,5],[20.0,4.72,6],[20.7,4.79,8],[21.4,4.85,9],[22.1,4.91,9],[22.8,4.97,11],[23.4,5.04,11],[24.1,5.1,11],[24.8,5.18,12],[25.6,5.25,12],[26.3,5.33,14],[26.9,5.44,12],[27.7,5.57,13],[28.4,5.65,13],[29.0,5.74,10],[29.8,5.86,2],[30.5,6.0,2],[31.1,6.12,4],[31.9,6.18,5],[32.5,6.18,6],[33.2,6.15,6],[34.0,6.12,7],[34.7,6.08,8],[35.4,6.03,9],[36.1,5.99,10],[36.8,5.96,8],[37.6,5.9,5],[38.3,5.86,11],[38.9,5.85,12],[39.6,5.81,12],[40.3,5.78,13],[41.0,5.75,14],[41.7,5.72,14],[42.4,5.69,15],[43.1,5.66,15],[43.8,5.63,16],[44.5,5.6,17],[45.2,5.58,17],[45.9,5.56,17],[46.6,5.53,9],[47.3,5.51,20],[48.0,5.5,20],[48.7,5.48,21],[49.4,5.46,21],[50.0,5.45,21],[50.7,5.43,21],[51.4,5.41,21],[52.1,5.4,21],[52.9,5.38,22],[53.5,5.37,22],[54.2,5.36,22],[54.9,5.35,22],[55.6,5.34,22],[56.3,5.33,22],[56.8,5.32,19],[58.0,5.03,41],[58.4,4.99,45],[59.1,4.94,55],[59.8,4.92,55],[60.5,4.91,55],[61.2,4.92,56],[61.9,4.94,52],[62.6,4.99,39],[64.0,5.26,23],[64.7,5.27,23],[65.4,5.27,23],[66.0,5.27,23],[66.8,5.27,23],[67.5,5.27,23],[68.2,5.28,23],[68.8,5.28,23],[69.5,5.28,23],[70.3,5.29,23],[71.0,5.3,22],[71.7,5.3,23],[72.4,5.31,23],[73.1,5.32,23],[73.8,5.33,16],[74.5,5.33,19],[75.2,5.35,22],[75.9,5.37,22],[76.6,5.38,22],[77.3,5.39,22],[78.0,5.41,22],[78.7,5.42,21],[79.4,5.44,21],[80.1,5.46,21],[80.8,5.48,21],[81.4,5.48,8],[82.1,5.5,12],[82.9,5.54,20],[83.6,5.56,20],[84.3,5.58,20],[85.0,5.61,19],[85.8,5.64,19],[86.4,5.67,19],[87.1,5.7,19],[87.8,5.72,19],[88.5,5.75,19],[89.2,5.79,19],[89.9,5.81,19],[90.6,5.83,19],[91.3,5.83,15],[92.0,5.73,12],[92.7,5.6,8],[93.5,5.47,14],[94.2,5.34,14],[94.9,5.23,15],[95.5,5.12,15],[96.2,5.02,16],[96.9,4.92,16],[97.6,4.83,17],[98.3,4.74,17],[99.0,4.65,18],[99.7,4.57,18],[100.3,4.52,11],[101.3,2.88,11],[101.8,2.89,10],[102.5,2.91,11],[103.3,2.94,11],[104.0,2.97,12],[104.6,3.0,11],[105.3,3.03,9],[106.0,3.06,14],[106.7,3.1,11],[107.5,3.13,15],[108.1,3.17,20],[108.8,3.2,19],[109.6,3.24,8],[110.3,3.29,8],[111.0,3.33,9],[111.6,3.37,9],[112.4,3.41,9],[113.1,3.46,15],[113.8,3.48,26],[114.4,3.46,25],[115.2,3.42,25],[115.9,3.38,25],[116.6,3.35,26],[117.3,3.32,26],[118.0,3.29,26],[118.7,3.26,26],[119.4,3.23,26],[120.1,3.2,26],[120.8,3.17,26],[121.5,3.15,26],[122.2,3.12,26],[122.9,3.1,26],[123.5,3.08,26],[124.3,3.06,26],[125.0,3.03,26],[125.7,3.01,26],[126.4,2.99,26],[127.8,2.83,28],[128.5,2.81,27],[129.2,2.79,27],[129.9,2.8,22],[130.6,2.85,32],[131.3,2.87,30],[132.0,2.85,27],[132.7,2.83,26],[133.4,2.82,26],[134.1,2.8,26],[134.8,2.79,26],[135.5,2.78,26],[136.2,2.77,26],[136.9,2.75,26],[137.5,2.74,26],[138.2,2.73,26],[138.9,2.73,26],[139.6,2.72,27],[140.3,2.71,27],[141.1,2.7,27],[141.8,2.69,28],[142.4,2.68,28],[143.1,2.68,28],[143.8,2.67,28],[144.5,2.67,28],[145.2,2.66,29],[145.9,2.65,29],[146.6,2.65,29],[147.3,2.65,29],[148.0,2.64,30],[148.7,2.64,30],[149.4,2.64,31],[150.1,2.64,31],[150.8,2.63,31],[151.6,2.63,31],[152.2,2.63,31],[152.9,2.63,31],[153.6,2.63,32],[154.3,2.63,32],[155.0,2.63,32],[155.7,2.63,32],[156.4,2.63,32],[157.1,2.63,32],[157.8,2.63,32],[158.5,2.63,31],[159.2,2.64,31],[159.9,2.64,31],[160.6,2.64,31],[161.3,2.65,31],[162.0,2.65,31],[162.7,2.65,31],[163.4,2.66,30],[164.1,2.66,31],[164.8,2.67,30],[165.5,2.67,31],[166.2,2.68,31],[166.9,2.69,31],[167.7,2.69,33],[169.2,2.5,44],[169.8,2.47,44],[170.5,2.46,47],[171.2,2.44,49],[171.9,2.42,49],[172.6,2.41,49],[173.3,2.4,50],[174.0,2.4,50],[174.7,2.41,49],[175.4,2.42,47],[176.1,2.44,46],[176.8,2.45,45],[177.5,2.46,34],[178.1,2.5,31],[178.8,2.58,20],[179.8,2.89,26],[180.3,2.91,26],[181.0,2.93,26],[181.7,2.94,25],[182.4,2.96,25],[183.1,2.98,26],[183.8,3.0,25],[184.5,3.03,25],[185.2,3.05,26],[185.9,3.08,26],[186.6,3.1,26],[187.3,3.12,26],[188.0,3.15,26],[188.7,3.18,26],[189.4,3.2,26],[190.1,3.23,26],[190.8,3.26,26],[191.5,3.29,26],[192.1,3.32,26],[192.8,3.34,26],[193.5,3.37,26],[194.2,3.4,26],[194.9,3.44,25],[195.6,3.47,25],[196.3,3.51,25],[197.0,3.55,22],[197.4,3.57,6],[198.4,0.56,5],[199.1,0.55,6],[200.5,0.51,23],[201.1,0.52,13],[201.9,0.53,9],[202.6,0.54,9],[203.3,0.54,9],[203.9,0.55,8],[205.2,0.59,7],[206.2,4.21,13],[206.8,4.27,17],[207.6,4.34,19],[208.3,4.41,19],[209.0,4.48,18],[209.7,4.56,18],[210.4,4.65,17],[211.1,4.74,17],[211.7,4.83,16],[212.4,4.92,16],[213.1,5.02,15],[213.8,5.12,15],[214.5,5.22,14],[215.2,5.33,15],[215.9,5.45,13],[216.7,5.57,13],[217.4,5.7,12],[218.1,5.85,11],[218.8,5.99,11],[219.5,6.15,15],[220.2,6.29,12],[220.9,6.4,13],[221.4,6.53,9],[222.0,6.63,8],[222.9,7.0,7],[223.8,7.28,22],[224.4,7.3,17],[225.1,7.28,17],[225.8,7.25,17],[226.5,7.22,17],[227.2,7.19,17],[227.9,7.17,17],[228.6,7.14,17],[229.3,7.11,17],[230.0,7.09,18],[230.7,7.07,18],[231.4,7.04,18],[232.0,7.03,17],[233.0,6.33,22],[233.5,6.34,22],[234.2,6.32,23],[234.9,6.31,23],[235.5,6.3,23],[236.3,6.29,23],[236.9,6.28,23],[237.6,6.27,24],[238.4,6.26,24],[239.1,6.25,24],[239.6,6.24,14],[240.6,6.84,28],[241.1,6.85,26],[241.8,6.84,25],[242.5,6.83,20],[243.2,6.83,26],[243.9,6.83,22],[244.7,6.83,24],[245.4,6.83,28],[246.1,6.79,19],[246.8,6.79,24],[247.4,6.83,24],[248.1,6.84,19],[248.8,6.83,17],[249.5,6.84,23],[250.2,6.86,20],[250.9,6.87,18],[251.6,6.88,21],[252.3,6.89,18],[253.1,6.9,21],[253.7,6.92,20],[254.4,6.93,18],[255.1,6.93,14],[255.8,6.92,6],[256.5,6.92,8],[257.3,6.97,19],[257.9,7.02,19],[258.6,7.03,10],[259.6,6.62,3],[260.3,6.65,4],[261.5,6.5,20],[262.1,6.51,20],[262.8,6.54,20],[263.6,6.56,20],[264.3,6.59,20],[264.9,6.61,20],[265.6,6.64,20],[266.3,6.67,20],[267.0,6.71,19],[267.6,6.73,10],[268.2,6.79,6],[270.0,6.47,16],[270.5,6.47,4],[271.2,6.52,0],[271.9,6.58,1],[272.6,6.63,1],[273.3,6.66,12],[274.0,6.69,8],[274.5,6.76,8],[275.5,6.08,12],[276.1,5.98,13],[276.8,5.9,13],[277.5,5.9,12],[278.2,5.96,12],[278.9,5.93,13],[279.9,5.09,34],[280.3,5.06,37],[281.1,5.0,54],[281.8,4.99,55],[282.4,4.99,56],[283.1,5.0,56],[283.8,5.02,55],[284.5,5.05,53],[285.2,5.09,43],[285.9,5.11,25],[286.6,5.07,19],[287.3,4.99,19],[288.1,4.92,19],[288.8,4.85,20],[289.4,4.8,21],[290.2,4.74,21],[290.9,4.68,21],[291.6,4.63,21],[291.9,4.6,14],[293.0,4.25,24],[293.7,4.22,24],[294.4,4.24,24],[295.1,4.28,24],[295.8,4.31,26],[296.5,4.3,25],[297.2,4.26,24],[297.9,4.22,24],[298.6,4.18,24],[299.3,4.14,25],[300.0,4.11,25],[300.7,4.07,24],[301.4,4.03,26],[302.1,4.01,25],[302.8,3.97,25],[303.5,3.94,25],[304.2,3.91,25],[304.9,3.88,25],[305.6,3.86,25],[306.3,3.8,23],[307.0,3.76,26],[307.7,3.74,25],[308.4,3.71,25],[309.1,3.69,25],[309.8,3.67,25],[310.5,3.65,25],[311.2,3.63,25],[311.9,3.61,25],[312.6,3.59,25],[313.3,3.56,25],[314.0,3.55,26],[314.7,3.54,25],[315.4,3.52,25],[316.1,3.5,25],[316.8,3.49,25],[317.5,3.48,25],[318.2,3.46,26],[318.9,3.45,26],[319.6,3.44,26],[320.3,3.43,26],[321.0,3.41,26],[321.7,3.4,26],[322.4,3.4,27],[323.1,3.39,27],[323.8,3.38,27],[324.5,3.38,27],[325.2,3.37,28],[325.9,3.36,28],[326.6,3.36,28],[327.3,3.35,28],[328.0,3.35,28],[328.7,3.34,28],[329.4,3.34,28],[330.1,3.33,29],[330.8,3.33,29],[331.5,3.33,29],[332.2,3.33,29],[332.9,3.33,29],[333.6,3.33,29],[334.3,3.32,29],[335.0,3.32,29],[335.7,3.32,29],[336.4,3.33,29],[337.1,3.32,28],[337.7,3.33,27],[338.4,3.35,29],[339.1,3.38,29],[339.8,3.38,28],[340.6,3.38,28],[341.3,3.39,28],[341.9,3.39,28],[342.6,3.4,28],[343.3,3.4,28],[344.0,3.41,28],[344.7,3.42,28],[345.4,3.42,27],[346.1,3.43,27],[346.8,3.44,27],[347.5,3.45,27],[348.2,3.46,27],[348.9,3.47,27],[349.6,3.48,27],[350.3,3.49,26],[351.1,3.5,26],[351.8,3.52,26],[352.4,3.53,20],[352.9,3.54,19]];
+const T=[{a:173.1,d:2.43,n:"A · 2,43 m · q 47–49"},{a:282.8,d:5.01,n:"B · 5,01 m · q 53–55"},{a:60.3,d:4.93,n:"C · 4,93 m · q 52–55"}];
+const s=document.getElementById("s");
+const R=7.4;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,c=Math.min(W,H)/2,k=c/R;
+  const X=(a,d)=>W/2+d*k*Math.sin(a*Math.PI/180), Y=(a,d)=>H/2-d*k*Math.cos(a*Math.PI/180);
+  let g="";
+  for(let m=-7;m<=7;m++){g+=`<line x1="${W/2+m*k}" y1="0" x2="${W/2+m*k}" y2="${H}" stroke="currentColor" stroke-opacity=".08"/><line x1="0" y1="${H/2+m*k}" x2="${W}" y2="${H/2+m*k}" stroke="currentColor" stroke-opacity=".08"/>`;}
+  const a1=353,a2=374,rr=R*1.1;
+  g+=`<path d="M${W/2},${H/2} L${X(a1,rr)},${Y(a1,rr)} A${rr*k},${rr*k} 0 0 1 ${X(a2,rr)},${Y(a2,rr)} Z" fill="var(--cego)" fill-opacity=".22"/>`;
+  g+=P.map(([a,d,q])=>{const f=q>=40;return `<circle cx="${X(a,d)}" cy="${Y(a,d)}" r="${f?4:1.8}" fill="${f?"var(--fita)":"var(--mut)"}" fill-opacity="${f?1:.75}"/>`}).join("");
+  g+=`<rect x="${W/2-6}" y="${H/2-9}" width="12" height="18" fill="var(--cob)"/><path d="M${W/2-6},${H/2-9} L${W/2},${H/2-17} L${W/2+6},${H/2-9}Z" fill="var(--cob)"/>`;
+  const small=W<520;
+  g+=`<text x="${W/2+10}" y="${H/2+24}" font-size="13" fill="currentColor">robô 1</text>`;
+  g+=`<text x="${W/2+8}" y="${Y(0,R*.95)}" font-size="13" fill="var(--cego)">${small?"cego":"ponto cego (Aurora)"}</text>`;
+  T.forEach(t=>{const x=X(t.a,t.d),y=Y(t.a,t.d);const left=x<W/2;
+    g+=`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="var(--fita)" stroke-width="2"/>`;
+    g+=`<text x="${left?x-18:x+18}" y="${y+28}" font-size="13" font-weight="600" text-anchor="${left?"start":"end"}" fill="currentColor">${small?t.n.split(" · ")[0]+" · "+t.n.split(" · ")[1]:t.n}</text>`;});
+  s.innerHTML=g;s.style.color=getComputedStyle(document.body).color;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
